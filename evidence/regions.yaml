@@ -1,0 +1,20 @@
+# regions.yaml - rebuilt from the 300-paper pass (2026-10-29).
+# A region is a part of the body that the app colours on the 3D figure.
+# Every injury type below is named in at least one opened paper; the ids beside it are the papers.
+# There is no shoulder region: shoulder injuries are in the papers (e.g. vadamalai2026case) but the app has no
+# shoulder metric, so they are a known scope gap, not a hidden claim.
+lower_back:
+  label: Lower back
+  joints: [mid_hip, mid_shoulder]
+  injury_types:
+    - "lumbar bone stress injury (stress reaction or stress fracture)"   # alway2019, alway2021, foster1989, ferdinands2010, sims2021, kato2024, ball2019, bell2023, orchard2016
+    - "lumbar disc degeneration"   # elliott2002a, aginsky2008, ranson2007thesis, farhart2023, morton2014
+    - "side strain (internal oblique, opposite the bowling arm)"   # alway2026abdomen, ooi2026, orchard2016, orchard2002report, orchard2010lsf, sporthealth2015
+front_leg:
+  label: Front leg (landing)
+  joints: [front_hip, front_knee, front_ankle]
+  injury_types:
+    - "hamstring strain"   # orchard2017hamstring, orchard2002report, orchard2011report, wcsmc2015, raman2024
+    - "posterior ankle impingement"   # wcsmc2015, vanderwall2015, ooi2026, walter2019thesis, dennis2008
+    - "front-knee pain (patellofemoral)"   # jahanzaib2026, forrest2020, wcsmc2015, orchard2002report, raman2024
+    - "lower-limb bone stress injury (shin or foot)"   # feros2024, scott_tibia, orchard2016, sporthealth2015, epifano2021thesis

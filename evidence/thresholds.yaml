@@ -1,0 +1,425 @@
+# thresholds.yaml  (M2 evidence pack, fresh build 2026-10-29)
+#
+# HOW TO READ THIS FILE
+# - One block per metric the app computes (names match src/bowlrisk/metrics/compute.py).
+# - Every number below comes from a paper in sources.csv. "source" is the source_id and "p" is the PDF page index
+#   (not the printed page number). Where a number is quoted second-hand (paper A reports what paper B found),
+#   the entry says "via" and the first-hand paper is NOT assumed to have been read.
+# - Per the reviewer's instruction (relayed by the student) the papers are treated as the primary reference and
+#   there is NO A/B/C grading of papers. The one-letter field `evidence` exists only because score.py needs a
+#   letter to set a weight. It is a weight code, not a grade:
+#       B = scored metric measured directly from 2D video, bands taken from numbers in the papers
+#       C = estimated or proxy quantity (monocular 3D estimate, user-entered load index): counts less
+#   `evidence_note` repeats this on every block.
+# - Where papers DISAGREE the block says contested: true and lists both sides under `conflicts`. The app should show
+#   "papers disagree" beside the level instead of hiding it.
+# - `bands` are the app's reading of the numbers. Where no published line matches the app's own angle convention the
+#   bands are left null, so score.py falls back to percentiles within the user's own data and says "relative".
+# - Sentences the app may show must stay "indicative, not a diagnosis" (see DECISIONS.md).
+#
+# ANGLE CONVENTION WARNING (read before comparing with any paper)
+#   The app's angles are 2D image-plane angles from a phone video. The papers mostly use 3D marker or IMU angles,
+#   often with 180 deg = anatomical neutral (Alway 2021; Lucente 2022) and sometimes 0 deg = neutral.
+#   Shoulder alignment is 180 = side-on in some papers and "less than 210 = side-on" in others, 270 = front-on in
+#   Persad's top-down figure. Dennis (2005 thesis) front knee 198 deg at front-foot impact appears to run the other
+#   way (180 = straight, larger = more bent). Never copy a paper's number into a band without checking its convention.
+#
+# Fields the loader (score.py) reads: region, direction, evidence, bands, angle_error_deg, timing_uncertainty,
+# reference, sources. Everything else is documentation for people and for the app's evidence cards.
+
+shoulder_rot_2d_deg:
+  region: lower_back
+  direction: higher_riskier
+  evidence: B
+  evidence_note: "Weight code only (not a grade). Directly measured in 2D, but the literature on this metric is split (see conflicts)."
+  contested: true
+  view: [back, front]
+  measurement: direct_2d
+  angle_error_deg: null            # fill from reports/angle_errors.csv (M6)
+  timing_uncertainty: null         # fill from reports/metric_sensitivity.csv (M8)
+  convention: >
+    App value = absolute difference between apparent shoulder rotation at back-foot contact and at front-foot contact,
+    from the shoulder-width / torso-length ratio of one camera (arccos of the ratio). It cannot tell the direction of
+    the twist. Papers define shoulder counter-rotation (SCR) as shoulder alignment at back-foot contact (BFC) minus the
+    MINIMUM shoulder alignment between BFC and front-foot contact (Portus 2004 method; Ferdinands 2010; Alway 2021),
+    or as BFC to FFC from an overhead camera (Foster 1989), or maximum minus minimum angle (Aginsky 2008). The same bowler
+    gives 41 deg measured from back-foot impact and 34 deg from back-foot flat (Ranson 2008 via worthington2010 p26).
+  bands: {low: [0, 30], moderate: [30, 40], high: [40, 180]}
+  bands_note: >
+    Edges are the two most-used lines: 30 deg (the mixed-action rule in the UK and Australian classification: Portus 2004;
+    Ranson 2008; Ferdinands 2010) and 40 deg (Foster 1989; Portus 2004 stress-fracture group mean 41; Sims 2021 used 40).
+    They are group-level lines from lab or high-speed measurements; applying them to a phone-video estimate is an
+    approximation and the true error is unknown until M6 is run.
+  reference: dataset
+  sources: [foster1989, ranson2007thesis, worthington2010, farhart2023, senington2018a, ferdinands2010, alway2021, sims2021, stuelcken2010]
+  literature:
+    - {source: foster1989, p: "4", value: "more than 40 deg from BFC to FFC (overhead camera): 17 bowlers, 6 stress fractures and 7 soft-tissue back injuries; uninjured bowlers rotated about 16 deg", population: "82 male Australian high-performance bowlers, mean 16.8 y"}
+    - {source: farhart2023, p: "12", value: "Portus 2004: SCR 41 deg in the stress-fracture group vs 19 deg in no-trunk-injury group (p = 0.01)", population: "42 elite male bowlers, mean 22.4 y"}
+    - {source: ranson2007thesis, p: "29, 131-133", value: "mixed if SCR over 30 deg or separation 30 deg or more at BFC; published mixed-action cut-offs run from 10 to 40 deg", population: "thesis review"}
+    - {source: ferdinands2010, p: "1", value: "stress fractures and bone responses more common when SCR exceeded 44 deg, lumbar compression 8 BW and compression x flexion torque 20 BW2.m (abstract only, 13 bowlers)", population: "13 young Cricket NSW bowlers, 17.4 y"}
+    - {source: farhart2023, p: "32", value: "'excessive' SCR defined as above 10 (Elliott 1992/1993), 20 (Burnett; Elliott and Khangure), 30 (Alway, Stuelcken, Portus) or 40 deg (Sims)", population: "review"}
+    - {source: senington2018a, p: "13-14", value: "pooled OR 11.9 (95% CI 3.0-46.9) for injury when SCR over 40 deg vs under 40; OR 0.2 (0.03-1.1) for low back PAIN, i.e. no pain link", population: "review of Foster 1989 and Portus-type studies"}
+    - {source: arun2025, p: "11-12", value: "abstract quotes SCR above 25 deg; the figure is not traceable to a primary injury result", population: "systematic review"}
+    - {source: elliott2002a, p: "1-2", value: "mixed action = shoulder alignment over 190 deg with SCR over 20 deg; 'safe' actions side-on or front-on with SCR under 20 deg; mixed share of a group fell 80.5% to 33% over three years after coaching", population: "adolescent coaching study"}
+  conflicts:
+    - claim: "Higher SCR goes with lumbar injury (Foster 1989; Portus 2004; Ferdinands 2010; Elliott)"
+      against:
+        - {source: alway2021, p: "12-13", value: "SCR 43 +/- 14 injured vs 40 +/- 20 uninjured; mixed-action label did not separate groups (50 elite English bowlers, 39 injured)"}
+        - {source: lucente2022, p: "7", value: "median SCR 32 injured vs 36 non-injured, p = 0.791 (43 injured vs 28 non-injured elite Australian bowlers)"}
+        - {source: sims2021, p: "5", value: "SCR 40 deg or less: 15 injured/65 uninjured; over 40: 19/54; p = 0.281 (youth bowlers)"}
+        - {source: dennis2005thesis, p: "223-224", value: "SCR not linked to back, trunk or lower limb injury, p = 0.860 (2D video, adult bowlers)"}
+        - {source: ranson2007thesis, p: "171-172", value: "SCR 41 (no injury) vs 40 (acute stress injury), p = 0.8"}
+        - {source: schaefer2017thesis, p: "84-85", value: "SCR, separation and trunk lateral flexion did not differ between junior bowlers with and without a lumbar stress abnormality"}
+        - {source: dennis2008, p: "5", value: "no technique measure, SCR included, was an independent injury predictor"}
+        - {source: stuelcken2010, p: "5", value: "in 26 elite female bowlers LBP history was LESS common as SCR rose (100% at 10-20 deg, 25% at 50-60 deg)"}
+    - claim: "SCR is a 2D shoulder-line measure, not true spine motion"
+      against:
+        - {source: senington2020thesis, p: "167-172", value: "SCR correlated only moderately (rs about -0.46) with true thoracic lateral flexion; much of it is whole-body rotation, which carries less spinal load"}
+        - {source: farhart2023, p: "32", value: "mixed and non-mixed bowlers did not differ in 3D lower trunk extension, lateral flexion or rotation percentages; one lateral plus one overhead camera risks perspective error"}
+  measurement_notes:
+    - {source: senington2020thesis, p: "136-137", value: "IMU SCR repeatability ICC 0.72, SEM 2.7, minimal detectable change 7.4 deg"}
+    - {source: ranson2007thesis, p: "139-141", value: "3D SCR repeatable (ICC 0.86-0.97) except SCR at back-foot flat (relative SEM 13.4%); within-bowler SD 2.8 deg"}
+
+shoulder_rot_3d_deg:
+  region: lower_back
+  direction: higher_riskier
+  evidence: C
+  evidence_note: "Weight code only (not a grade). C = a monocular 3D estimate that has not been checked against the student's own labels."
+  contested: true
+  view: [any]
+  measurement: inferred_3d
+  angle_error_deg: null
+  timing_uncertainty: null
+  convention: >
+    App value = absolute wrapped change of the shoulder-line angle about the vertical axis between BFC and FFC,
+    taken from a monocular world-coordinate pose estimate. It is NOT the minimum-based SCR of the papers.
+  bands: {low: null, moderate: null, high: null}
+  bands_note: "No published line applies to a monocular estimate. Percentile fallback inside the student's own data; label 'relative'. See shoulder_rot_2d_deg for the paper lines."
+  reference: dataset
+  sources: [foster1989, ranson2007thesis, worthington2010, mutawa2025decept, ojapalo2025alphapose]
+  literature:
+    - {source: mutawa2025decept, p: "whole paper", value: "single-bowler OpenPose study; the paper's own clip count is inconsistent (100 vs 54)"}
+    - {source: ojapalo2025alphapose, p: "whole paper", value: "AlphaPose MSc thesis; the subject count is inconsistent (30 vs 33)"}
+    - {source: choo2022pn, p: "11-13", value: "pose-estimation joint-angle RMSE under 4 deg for most joints; shoulder abduction 5.4-15.2 deg; RMSE up to about 5 deg is called reasonable and above 5 can mislead"}
+
+lat_flex_ffc_deg:
+  region: lower_back
+  direction: higher_riskier
+  evidence: B
+  evidence_note: "Weight code only (not a grade). Papers disagree on both the direction and the size, so the level is shown with 'papers disagree'."
+  contested: true
+  view: [back, front]
+  measurement: direct_2d
+  angle_error_deg: null
+  timing_uncertainty: null
+  convention: >
+    App value = tilt of the mid-hip to mid-shoulder line from vertical in the image plane, positive when the trunk leans
+    away from the bowling arm (0 = upright). Papers report thorax-relative-to-pelvis or thoracolumbar side flexion in 3D
+    (Bayne 2016 via other papers), or 180 deg = upright Cardan angles (Alway 2021; Lucente 2022), so numbers do not transfer.
+  bands: {low: null, moderate: null, high: null}
+  bands_note: "Only one first-hand group split exists at FFC (Bayne 2016, via secondary papers) and it conflicts with Alway 2021 and Ranson 2008. Percentile fallback; label 'relative'."
+  reference: dataset
+  sources: [bandara2019thesis, farhart2023, forrest2020, forrest2017, lucente2022, alway2021, ranson2008, arun2025, schaefer2017thesis, sims2021]
+  literature:
+    - {source: bandara2019thesis, p: "59", value: "Bayne 2016: thorax lateral flexion away from bowling arm at FFC 19.9 +/- 6.0 (injured) vs 15.0 +/- 5.1 deg (p = 0.04)", population: "25 male adolescent bowlers (via thesis review)"}
+    - {source: forrest2017, p: "13", value: "same Bayne cohort: contralateral lateral flexion greater in injured bowlers at FFC by 4.9 deg (p = 0.039)", population: "systematic review of adolescent studies"}
+    - {source: lucente2022, p: "7", value: "lateral flexion at FFC 172 injured vs 176 non-injured (180 = upright; lower = more flexed), not significant", population: "43 injured vs 28 non-injured elite Australian bowlers"}
+  conflicts:
+    - claim: "More contralateral lateral flexion goes with injury (Bayne 2016 via bandara2019thesis/forrest2017/farhart2023; Stuelcken 2010 range 48.6 vs 42.0 deg in LBP vs none)"
+      against:
+        - {source: alway2021, p: "18-19", value: "injured bowlers had LESS contralateral thoracolumbar side flexion at release (trend to more at the lumbopelvic junction); the authors say this contradicts Bayne 2016 and Ranson 2008"}
+        - {source: arun2025, p: "8-9", value: "Ranson 2008 (via review): REDUCED contralateral side-flexion range was associated with injury (p = 0.03) in 48-50 English county bowlers"}
+        - {source: senington2020, p: "7-8", value: "seniors who later had LBP had LESS lumbar lateral flexion away from the delivery direction at BFC (-6.3 vs -15.3 deg, d = 1.03; no significance after correction)"}
+        - {source: schaefer2017thesis, p: "84-85", value: "no difference in trunk lateral flexion between junior bowlers with and without a lumbar stress abnormality"}
+        - {source: sims2021, p: "5", value: "maximum lateral trunk flexion above 40 deg: 15 injured vs 69 uninjured (p = 0.154)"}
+  measurement_notes:
+    - {source: senington2020thesis, p: "136-137", value: "IMU lumbar lateral flexion ICC 0.64, minimal detectable change 12.4 deg; thoracolumbar lateral flexion ICC 0.63, MDC 57.3 deg"}
+    - {source: bandara2019thesis, p: "57-59", value: "Bayne 2016 thorax lateral flexion p-value printed as 0.043 in text and 0.43 in one table (inconsistency recorded in the paper)"}
+
+lat_flex_release_deg:
+  region: lower_back
+  direction: higher_riskier
+  evidence: B
+  evidence_note: "Weight code only (not a grade). A 40 deg line is repeated by several papers, but two of them only restate each other and one injury cohort did not separate on it."
+  contested: true
+  view: [back, front]
+  measurement: direct_2d
+  angle_error_deg: null
+  timing_uncertainty: null
+  convention: >
+    Same as lat_flex_ffc_deg (image-plane trunk tilt from vertical, positive away from the bowling arm).
+    The papers' 40-50 deg figures are thorax-relative-to-pelvis lateral flexion in 3D, so the app's tilt-from-vertical
+    is a related but different quantity. It also includes whole-body lean.
+  bands: {low: [0, 40], moderate: [40, 48], high: [48, 90]}
+  bands_note: >
+    40 deg is the 'high lateral trunk flexion at release' line used by Krishna 2018 and Arumugam 2023 (citing Portus 2004,
+    Crewe 2013, King 2016). 48 deg is the lower of the two injured-group means (Stuelcken 2010 LBP group 48.6;
+    Bayne 2016 injured 49.8) versus non-injured means of 42.0 and 40.2. These are group means, not validated cut-offs.
+  reference: dataset
+  sources: [krishna2018, arumugam2023, stuelcken2010, bandara2019thesis, farhart2023, forrest2017, sims2021, lucente2022, alway2021]
+  literature:
+    - {source: krishna2018, p: "2-5", value: "cut-off 40 deg lateral trunk flexion at ball release; 40.9% of 22 Indian state bowlers above it; mean 39.65 +/- 7.21", population: "22 male Indian state-level bowlers"}
+    - {source: arumugam2023, p: "2-3", value: "same 40 deg line (citing Portus 2004, Crewe 2013, King 2016); 26% above it; no injury outcomes recorded", population: "Indian bowlers"}
+    - {source: stuelcken2010, p: "5-8", value: "thorax-to-pelvis lateral flexion range 48.6 +/- 5.7 deg with LBP history (n = 14) vs 42.0 +/- 4.7 without (n = 12); p = 0.004, g = 1.25", population: "26 elite female bowlers"}
+    - {source: bandara2019thesis, p: "59", value: "Bayne 2016: thorax lateral flexion at release 49.8 +/- 5.9 (injured) vs 40.2 +/- 7.8 deg (p = 0.002)", population: "25 male adolescent bowlers (via review)"}
+    - {source: forrest2017, p: "13", value: "Bayne cohort: injured bowlers more contralateral lateral flexion at release by 9.6 deg (p = 0.002)", population: "systematic review"}
+  conflicts:
+    - claim: "More than about 40 deg lateral flexion at release marks higher risk"
+      against:
+        - {source: sims2021, p: "5", value: "max lateral trunk flexion over 40 deg: 15 injured/69 uninjured vs 19/50 at or below 40 (p = 0.154); the line did not separate injured youth bowlers"}
+        - {source: lucente2022, p: "7", value: "lateral flexion at release 149 deg (injured) vs 146 deg (non-injured) with 180 = upright, i.e. the injured bowlers leaned LESS"}
+        - {source: alway2021, p: "18-19", value: "less contralateral thoracolumbar side flexion at release in injured bowlers"}
+        - {source: senington2020thesis, p: "21", value: "'excessive' lateral flexion is hypothesised; only one significant report (Bayne 2016) and no accepted threshold (Ranson 2008)"}
+    - claim: "Leaning away is a speed trade-off as well as a risk"
+      against:
+        - {source: arun2025, p: "8", value: "Middleton 2009 (via review): less trunk lateral flexion ('falling away') went with higher speed"}
+        - {source: senington2020thesis, p: "224-227", value: "club bowlers: more thoracic lateral flexion in the delivery direction at FFC correlated with faster release (r = .629)"}
+
+front_knee_ffc_deg:
+  region: front_leg
+  direction: higher_riskier
+  evidence: B
+  evidence_note: "Weight code only (not a grade). The papers disagree strongly; a 'high' level here means 'close to the straight-knee pattern some papers flag', not a finding about this bowler."
+  contested: true
+  view: [side]
+  measurement: direct_2d
+  angle_error_deg: null
+  timing_uncertainty: null
+  convention: >
+    App value = interior hip-knee-ankle angle of the front leg at front-foot contact in the image plane, 180 = fully
+    straight, smaller = more bent. Direction: a LARGER value (straighter knee) is the pattern some papers flag, so the
+    direction is higher_riskier. NOTE: the starter template had lower_riskier with the same wording, which looks inverted
+    for this convention; see DECISIONS.md. Papers quote KNEE FLEXION in degrees (flexion = 180 - app value) or 180-based
+    interior angles; Dennis 2005 (thesis) used a convention where 198 deg at FFI appears to mean 18 deg of flexion.
+  bands: {low: [0, 167], moderate: [167, 173], high: [173, 180]}
+  bands_note: >
+    Edges are the app-convention equivalents of 13 deg flexion (Krishna 2018; Arumugam 2023, citing Worthington 2013)
+    and 6.6 deg flexion (Crewe 2013 via Harnett 2022: knee flexion below 6.6 deg gave more lumbar load than above 9.0 deg).
+    Arun 2025 quotes a much wider 30 deg flexion line (angle 150), which would label most bowlers moderate and is left
+    in `literature` only.
+  reference: dataset
+  sources: [krishna2018, arumugam2023, harnett2022, arun2025, foster1989, worthington2010, olivier2015, alway2021, lucente2022, keylock2021thesis, dennis2008]
+  literature:
+    - {source: krishna2018, p: "2-5", value: "knee flexion at FFC below 13 deg flagged as low-flexion; 45.4% of 22 state bowlers below; mean 13.57 +/- 7.89 deg", population: "22 male Indian state bowlers"}
+    - {source: harnett2022, p: "9-10", value: "Crewe 2013: knee flexion below 6.6 deg at FFC raised lumbar load vs above 9.0 deg", population: "adolescent bowlers (via IMU paper)"}
+    - {source: arun2025, p: "11-12", value: "front-knee flexion below 30 deg at FFC cited as raising lumbar and knee risk (from Krishna 2018)", population: "systematic review"}
+    - {source: worthington2010, p: "102, 114-115", value: "elite male bowlers: knee at FFC 148.3-172.7 deg (mean 164.1); at release 120.3-186.2 (mean 167.3)", population: "20 elite male bowlers"}
+    - {source: lyons2023, p: "2", value: "female pace bowlers: knee at FFC 167.0 +/- 2.9 deg (160.7-171.4), so a typical female bowler already sits at the moderate edge of these bands", population: "female pace bowlers"}
+    - {source: foster1989, p: "3-5", value: "stress-fracture bowlers tended to keep the front knee extended and trunk more upright (hypothesis, release height link)", population: "82 male bowlers"}
+  conflicts:
+    - claim: "A straighter front knee at contact goes with lumbar injury (Foster 1989; Portus 2004; Crewe 2013; Schaefer 2017 at release)"
+      against:
+        - {source: alway2021, p: "12-13", value: "front knee 163 injured vs 163 uninjured at FFC (164 vs 169 at release); knee flexion FFC to release 14 deg in both"}
+        - {source: lucente2022, p: "7", value: "front knee at FFC 169 injured vs 167 non-injured, p = 0.240"}
+        - {source: keylock2021thesis, p: "185", value: "front knee at FFC 166 injured vs 162 uninjured adolescents (g = 0.665, not significant): injured straighter but not significant"}
+        - {source: olivier2015, p: "4", value: "knee at foot placement 157-164 deg; injured and non-injured groups overlapped; the authors suggest neuromuscular control, not a straight knee, protected non-injured bowlers"}
+        - {source: dennis2008, p: "5", value: "front knee angle was not an independent predictor of injury"}
+        - {source: worthington2010, p: "30", value: "Portus 2004: lumbar-stress-fracture bowlers had a straighter knee at release, but the differences were not statistically significant"}
+    - claim: "A straighter knee is also the fast-bowling pattern (speed trade-off)"
+      against:
+        - {source: bhandurge2024, p: "4-7", value: "review of ten studies: more extended front knee at FFC and release linked with higher ball speed (rigid lever)"}
+        - {source: ferdinands2026, p: "2", value: "small samples show weak to moderate links (r about 0.40 at release); Kiely found a small to trivial link at FFC"}
+        - {source: worthington2010, p: "91-93", value: "elite sample: faster balls went with LOWER loading rates, contradicting Portus 2004's higher forces with faster balls"}
+    - claim: "Knee flexion at landing reduces the force reaching the spine"
+      against:
+        - {source: worthington2010, p: "119-120", value: "the data suggest not: many bowlers try to keep the leg extended and the knee collapses into flexion as force rises (flexion is a consequence of the short time to peak force)"}
+        - {source: portus2010proc, p: "76", value: "front knee angle did not attenuate large compressive lumbar forces but correlated strongly (|r| about 0.8-0.9) with lumbar rotation and lateral-bending moments"}
+        - {source: ferdinands2010b, p: "3-5", value: "lumbar moments depended on several variables together, not the knee alone"}
+    - claim: "Coaching can change the knee action"
+      against:
+        - {source: ferdinands2026, p: "3", value: "an ECB elite coaching intervention failed to modify knee angles significantly despite expert instruction"}
+  sex_note: "Female datasets (feros2024 p7: straighter front leg, more lower-limb bone stress injuries; lyons2023) place most women near the straight end of these bands. Show the level but not as 'worse than men'."
+
+front_knee_change_deg:
+  region: front_leg
+  direction: none
+  evidence: C
+  evidence_note: "Descriptive only: shown, not scored."
+  view: [side]
+  measurement: direct_2d
+  convention: "App value = knee angle at release minus knee angle at FFC (180 = straight), so a positive value means the knee extended after contact."
+  literature:
+    - {source: thiagarajan2015, p: "4", value: "10-degree rule: flexor = flexes 10 deg or more then extends under 10; flexor-extender = both 10 or more; extender = flexes under 10 then extends"}
+    - {source: worthington2010, p: "45-46", value: "flexor-extender is rare: 2 of 9 (Burden 1990), 2 of 17 (Stockill and Bartlett 1992a), 4 of 42 (Portus 2004); 9 of 20 in Worthington's elite sample"}
+    - {source: feros2015thesis, p: "151-152", value: "bowlers flexed the front leg about 13 deg from FFC to release ('flexor' class); a faster approach went with a smaller knee extension"}
+    - {source: krishna2018, p: "3-5", value: "only 32% of Indian state bowlers used a flexor-extender action"}
+  sources: [thiagarajan2015, worthington2010, feros2015thesis, krishna2018]
+
+trunk_fwd_release_deg:
+  region: lower_back
+  direction: none
+  evidence: C
+  evidence_note: "Descriptive only: shown, not scored. Papers link it to ball speed, not to an injury line."
+  view: [side]
+  measurement: direct_2d
+  convention: "App value = forward tilt of the mid-hip to mid-shoulder line from vertical at release, in the side view. Papers use thoracic flexion between FFC and release (a change, not an absolute tilt)."
+  literature:
+    - {source: worthington2010, p: "47-48, 102", value: "trunk flexion contributes about 11-13% of ball speed (Davis and Blanksby 1976; Elliott 1986); elite thoracic flexion FFC to release 31.0 +/- 8 deg (range 11.2-50.6)"}
+    - {source: hislen2023thesis, p: "16-17", value: "larger trunk flexion until release delays arm circumduction and goes with higher speed (Worthington 2013)"}
+  sources: [worthington2010, hislen2023thesis]
+
+stride_torso:
+  region: front_leg
+  direction: none
+  evidence: C
+  evidence_note: "Descriptive only: shown, not scored. The app reports stride in torso lengths; the papers use percent of body height, so no published line converts."
+  view: [side]
+  measurement: proxy
+  convention: "App value = front-ankle to back-ankle horizontal distance at FFC divided by torso length. Papers: delivery stride length as % of standing height."
+  literature:
+    - {source: krishna2018, p: "2-5", value: "stride length 75-85% of height used as the reference band; all 22 Indian state bowlers below it (mean 64.5%)"}
+    - {source: worthington2010, p: "84-85", value: "elite bowlers stride 69.1-92.4% of height (mean 78.5 +/- 7.2%)"}
+    - {source: spratford2016, p: "3-5", value: "short/medium/long stride groups averaged 71.2/81.1/95.1% of height; accuracy fell as stride lengthened (speed-accuracy trade-off)"}
+    - {source: morton2014, p: "3-4", value: "one high-quality study: larger stride-to-height ratio strongly associated with disc degeneration; larger release-height ratio with less"}
+    - {source: forrest2020, p: "44", value: "stride length between BFC and FFC was not associated with injury in adolescents (three studies)"}
+  conflicts:
+    - claim: "Longer stride relates to disc degeneration (morton2014 via one study)"
+      against:
+        - {source: forrest2020, p: "44", value: "three adolescent studies found no association between stride length and injury"}
+        - {source: mcgrath1996review, p: "43", value: "several studies found no association between stride length and radiological abnormality"}
+  sources: [krishna2018, worthington2010, spratford2016, morton2014, forrest2020, mcgrath1996review]
+
+bfc_to_ffc_ms:
+  region: lower_back
+  direction: none
+  evidence: C
+  evidence_note: "Descriptive only. One video frame is 33-40 ms at 25-30 fps, so differences of a frame or two are noise."
+  view: [any]
+  measurement: descriptive
+  convention: "Frames between BFC and FFC converted to milliseconds from the clip frame rate."
+  literature:
+    - {source: kiely2021, p: "2", value: "shorter delivery stride duration (r = -0.547), bowling action duration (r = -0.639) and BFC time (r = -0.608) went with faster release speed in 20 fast bowlers"}
+  sources: [kiely2021]
+
+ffc_to_release_ms:
+  region: lower_back
+  direction: none
+  evidence: C
+  evidence_note: "Descriptive only. Landing-impact events last 10-40 ms; one frame is 33-40 ms at 25-30 fps."
+  view: [any]
+  measurement: descriptive
+  convention: "Frames between FFC and ball release converted to milliseconds from the clip frame rate."
+  literature:
+    - {source: kiely2021, p: "2", value: "shorter FFC-to-release duration correlated with faster release speed (r = -0.602)"}
+    - {source: feros2019, p: "10-11", value: "shorter FFC-to-release duration correlated with faster peak (rs = -0.44) and mean speed (rs = -0.45) in club pace bowlers"}
+  sources: [kiely2021, feros2019]
+
+load_index:
+  region: front_leg
+  direction: higher_riskier
+  evidence: C
+  evidence_note: "Weight code only (not a grade). C = a relative index entered or derived by the user. Never a force."
+  contested: true
+  view: [side]
+  measurement: proxy
+  reference: bowler              # compared only with this bowler's own deliveries / weeks
+  angle_error_deg: null
+  timing_uncertainty: null
+  convention: "Relative to the bowler's own history; unit-less; not newtons and not body weights."
+  bands: {low: null, moderate: null, high: null}
+  bands_note: "Workload papers give mutually inconsistent lines (two-sided and one-sided), so the app uses only a within-bowler percentile and shows the literature windows from `workload_reference` beside it."
+  sources: [dennis2005thesis, alway2019, orchard2002, orchard2002report, sporthealth2015]
+
+# ---------------------------------------------------------------------------------------------------------------
+# Workload windows, side by side. NOT used as triggers by the app (see will_not_use_as_a_trigger). Two-sided windows
+# (both too little and too much raise risk) are marked u_shaped: true. Several papers restate the same original
+# cohort (Dennis 2003/2005, Orchard 2009/2015, Alway 2019): count them once when comparing.
+# ---------------------------------------------------------------------------------------------------------------
+workload_reference:
+  u_shaped_windows:
+    - {window: "deliveries per week 123-188 safest; under 123 or over 188 raised risk (RR 1.4 each)", source: dennis2005thesis, p: "340", population: "90 male Australian state fast bowlers 2000-02", u_shaped: true}
+    - {window: "days between bowling sessions: 3-3.99 safest; under 2 days RR 2.4 (1.6-3.5), 5 or more days RR 1.8 (1.1-2.9)", source: dennis2005thesis, p: "340, 344", u_shaped: true}
+    - {window: "same pattern in adult first-class bowlers: gap under 2.0 days RR 2.27, 5.0+ days RR 1.71 vs 3.0-3.9", source: dennis2005thesis, p: "132-133", u_shaped: true}
+    - {window: "weekly deliveries 150-175 reference: 200 or more RR 1.59 (1.05-2.41); under 125 RR 1.33 (n.s.)", source: dennis2005thesis, p: "140-142", u_shaped: true}
+    - {window: "restated 123-188 'safe workload zone' for state-standard pace bowlers", source: feros2015thesis, p: "59-62", u_shaped: true}
+    - {window: "restated: under 123 or over 188 per week, or under 2 or 5+ days between sessions, 'dual threshold'", source: petersen2010thesis, p: "112", u_shaped: true, note: "second-hand"}
+    - {window: "restated Gabbett 2016 prescription 123-188 deliveries per week", source: rafferty2020thesis, p: "39-40", u_shaped: true, note: "second-hand; Gabbett did not tie it to a specific injury"}
+    - {window: "very low and very high weekly volumes both raise risk (U-shaped)", source: chelladurai2026, p: "8", u_shaped: true, note: "review; restates Dennis"}
+    - {window: "3 months: under 7200 career deliveries and 3-month volume above 900 raise bone stress injury odds; 3-4 days rest is protective", source: alway2021thesis, p: "98", note: "Orchard 2015 restated", u_shaped: false}
+  one_sided_windows:
+    - {window: "peak 7-day workload 234 or more deliveries vs 197 or fewer: OR 11 for lumbar stress fracture (95% CI 2.16-55.92); 28-day and 90-day peaks not significant", source: alway2019, p: "2-3", population: "English county fast bowlers, match balls only, 66% correctly classified, sensitivity 82%, specificity 49%"}
+    - {window: "same 234-delivery line restated; no training workload or MRI screening of asymptomatic injury in the cohort", source: daniels2024thesis, p: "49"}
+    - {window: "injured adolescent bowlers peaked at 229 balls/7 days vs 165 uninjured; large effect but not significant; no cut-off derived", source: keylock2021thesis, p: "187-188"}
+    - {window: "juniors: fewer than 3.5 days between bowling days RR 3.1 (1.1-8.9); more than 2.5 days a week RR 2.5 and more than 50 deliveries a day RR 2.0 not significant", source: dennis2005, p: "1-3", population: "44 male junior bowlers 2002-03"}
+    - {window: "adult first-class: 3.5 or more bowling days a week RR 1.49; 3+ match days a week RR 1.93", source: dennis2005thesis, p: "135-137"}
+    - {window: "more than 50 overs in a match: higher injury per 1000 overs over the next 21 days (OR 1.77) and 28 days (OR 1.62); more than 30 overs in second innings RR 2.42 over 28 days", source: dovbysh2016thesis, p: "63-65", note: "Orchard 2009 restated"}
+    - {window: "more than 20 match overs in the previous week: bowling-injury RR 1.91 (1.28-2.85); first class 1.81, one day 2.30", source: orchard2002, p: "4", population: "Cricket Australia first-class injury surveillance"}
+    - {window: "same >20 overs in the previous week for hamstring strain: RR 3.54 (1.25-9.98); average match overs in the 3 months before shoulder injury 185 vs 92 in uninjured regular bowlers (report text gives a shoulder risk for more than 180 overs in 3 months; flattened table, spot-check)", source: orchard2002report, p: "15-16, 21-22"}
+    - {window: "no extra injury risk for high workloads over 12-26 day windows, but exceeding 100 overs (600 match balls) in 17 days or less was associated with higher risk", source: sporthealth2015, p: "28-29", note: "JSAMS editorial restating the Orchard study; differs from the 21-28 day lag in other papers"}
+    - {window: "more than 75 throws a week RR 1.73 (1.03-2.92) for shoulder or elbow pain", source: dovbysh2016thesis, p: "59-66", note: "Saw 2011 restated; log balls thrown separately"}
+    - {window: "acute:chronic workload ratio above about 1.4-2.0 linked to higher risk; 'sweet spot' 0.8-1.3; coupled and uncoupled versions correlate R2 = 0.99", source: chelladurai2026, p: "2, 8-9", note: "review; restates Hulin 2014, Warren 2018"}
+    - {window: "ACWR above 1.5 raised risk 5-7 times; safe zone 0.80-1.30", source: pan2026acwr, p: "3, 17-18", note: "flattened table; also reports under-loading risk"}
+    - {window: "ACWR peaks in injured BAILS bowlers 2.4 (28-day) and 6.7 (90-day) but uninjured peaks were 2.8 and 5.8: peak ACWR did not separate groups", source: daniels2024thesis, p: "9"}
+    - {window: "adolescent school bowlers kept ACWR 0.8-1.3 and had no injuries (22 bowlers; no comparison group)", source: wcsmc2023, p: "7-8"}
+    - {window: "ACWR spike thresholds are 'very individual'; missing logs inflate the ratio", source: connolly2020thesis, p: "156-157"}
+    - {window: "weekly increase not above 10% (rough guide); ACWR 0.8-1.3; both with explicit caveats about load unit, window and athlete", source: sheeran2020, p: "3"}
+  lag_between_load_and_injury:
+    - {window: "injury risk is highest 21-28 days after a high-load spike", source: orchard2002, p: "4", note: "also kountouris2013 p95-96 (300 deliveries in a match or 180 in second innings) and orchard2010t20 p11-12"}
+    - {window: "lumbar stress fractures appear 3-4 weeks after load spikes", source: keylock2021thesis, p: "75-76"}
+  note: >
+    These are group-level associations from different populations (adolescent, youth elite pathway, county, state,
+    first-class, one school) with different injury definitions (any injury, time-loss, imaging-confirmed stress fracture),
+    so no single line is carried into the scoring. The app records the user's own balls bowled (and balls thrown) and shows
+    their own week-to-week change; any window above is quoted as "one study found", never as a limit.
+
+population_flags:
+  sex:
+    note: "Most injury cohorts are male-only. Female datasets exist (see list); never apply a male-derived band to a female bowler without saying so."
+    mixed_sex_injury_cohorts: [lucente2022]
+    female_datasets: [stuelcken2010, feros2024, feros2024b, jacobs2024, lyons2023, felton2016_gender, felton2025, postma2026, munro2018, letter2022, letter2022b, pote2024female, pote2023anthro, fleming2024, boby2025growth]
+    male_only_injury_cohorts: [foster1989, alway2021, alway2019, dennis2005, dennis2005thesis, dennis2008, olivier2015, ranson2008, ranson2007thesis, orchard2002, orchard2002report, sims2021, petersen2010thesis]
+  age_and_maturation:
+    note: >
+      Bands came from adult/elite groups (Portus 2004 mean 22.4 y; Alway 2021 18.9 y; Lucente 2022 elite adults; Krishna 2018
+      21.5 y) and from adolescent groups (Foster 1989 16.8 y; Bayne 2016 14-19 y; Dennis 2005 junior 14.7 y). Younger bowlers had
+      higher lumbar stress-fracture incidence in several papers (alway2019 ages 18-22; sims2021 younger and taller; singh2025;
+      sheeran2020 on maturation ages); orchard2002 found no strong age link in elite adults. Ask age and flag age under about 20
+      for clinician-level wording rather than a score.
+    sources: [alway2019, sims2021, singh2025, sheeran2020, orchard2002, orchard2002report, sporthealth2005, foster1989, dennis2005]
+  handedness:
+    note: >
+      Lumbar bone stress injury is usually on the side OPPOSITE the bowling arm (81% contralateral in Lucente 2021 via arun2025 p4;
+      the Cricket Australia internal-oblique injuries are also contralateral: alway2026abdomen, orchard2002report). The app must flip
+      left/right for left-arm bowlers (the sign in compute.py already does this for lean).
+    sources: [arun2025, alway2026abdomen, orchard2002report, lucente2022]
+  action_type:
+    note: "Mixed-action cut-offs differ by study (10, 20, 25, 30, 35-40 deg SCR). The app does not label an action 'mixed' as a risk; it shows the SCR number and the disagreement."
+    sources: [ranson2007thesis, worthington2010, stuelcken2010, farhart2023, bandara2019thesis, schaefer2017thesis]
+
+# ---------------------------------------------------------------------------------------------------------------
+# Input-quality gates (not scoring rules): when a clip fails these the app should say so rather than score.
+# Each line comes from the measurement papers in the pack; thresholds marked (design) are the student's own choice.
+# ---------------------------------------------------------------------------------------------------------------
+input_quality_gates:
+  - {gate: "foot impact lasts 10-40 ms (zatsiorsky2000book p592) while one frame at 25-30 fps is 33-40 ms (arithmetic: 1000/fps): timing metrics from phone video carry a built-in error", source: zatsiorsky2000book, p: "592", note: "orchard2002report p37-38: even a clinical injury-timing case needed 25 and 12.5 fps cameras and could only bracket the tear within 80 ms"}
+  - {gate: "pose-model joint-angle error is about 2-8 deg; do not draw bands narrower than about 5 deg", source: choo2022pn, p: "11-13"}
+  - {gate: "overhead-sport research recommends 200 Hz or more; 30-60 fps phone video is well below", source: souaifi2025ai, p: "29"}
+  - {gate: "2D camera angles risk perspective error; keep the camera square to the plane being measured", source: farhart2023, p: "32"}
+  - {gate: "a one-frame synchronisation error is about 3 cm at 8 m/s and 240 fps", source: ojapalo2025alphapose, p: "35-37"}
+  - {gate: "IMU/pose lateral flexion has minimal detectable change of 12 deg or more; single-delivery differences below that are noise", source: senington2020thesis, p: "136-137"}
+  - {gate: "design: full body in frame, subject large enough, clip of about 80 frames or more, event-frame confidence checks, one bowler per clip", source: mutawa2025decept, p: "whole paper"}
+
+# ---------------------------------------------------------------------------------------------------------------
+# WILL NOT USE AS A TRIGGER. Each item is something the papers state but the app will not turn into an alert,
+# with the reason and the source ids. This list is part of the milestone's done check.
+# ---------------------------------------------------------------------------------------------------------------
+will_not_use_as_a_trigger:
+  - "any single shoulder counter-rotation cut-off (10, 20, 25, 30, 40 or 44 deg) as a yes/no risk line: published lines run from 10 to 44 deg, were set where injured and uninjured groups separated in each sample, and five injury cohorts found no separation (alway2021, lucente2022, sims2021, dennis2005thesis, ranson2007thesis; lines in ranson2007thesis p131-133, farhart2023 p32)"
+  - "the mixed-action label by itself as a risk statement (stuelcken2010: 73% of elite women used it with no LBP link; alway2021 and ranson2008 found no link to injury)"
+  - "hip-shoulder separation 30 deg as a trigger (portus2010proc p75-76 and senington2020thesis p170-172: a single static value that cannot separate front-on from side-on)"
+  - "a fixed front-knee line (13 deg flexion, 6.6 deg, 30 deg, 150 deg): five or more cohorts found no link and the same straight knee goes with faster bowling (alway2021, lucente2022, olivier2015, dennis2008, keylock2021thesis; bhandurge2024 p4-7)"
+  - "knee flexion as proof of force absorption (worthington2010 p119-120: flexion looks like a consequence of high force)"
+  - "40 deg lateral trunk flexion as a trigger (sims2021 p5 did not separate injured youth bowlers; lucente2022 and alway2021 show the opposite direction)"
+  - "peak vertical ground reaction force lines such as 6.94 BW (krishna2018 p2-5) or 7 BW: the app cannot measure force, and senington2018a p18-19, foster1989 p4 and bandara2019thesis p87-89 found no force-injury link"
+  - "rear-hip or lumbopelvic angle lines (146 vs 156 deg; alway2021 p11-12, alway2021thesis p197-201): 3D marker values that a phone cannot measure; one cohort of 50"
+  - "crunch factor in any form (ferdinands2010b p5; schaefer2017thesis p103-109 and cole2014crunch: not related to lumbar moments or to injury, and defined differently across papers)"
+  - "ACWR lines (0.8-1.3 'sweet spot', 1.4-2.0, 1.5, 2.0): ACWR has recognised limits and individual responses (daniels2026 p7; connolly2020thesis p156-157; sheeran2020 p3; daniels2024thesis p9 peak ACWR did not separate groups)"
+  - "any single workload number (234 deliveries in 7 days; 123-188 per week; 50 overs in a match; 3.5 rest days; 75 throws): each is one cohort, match-only or self-reported, and several are two-sided or not significant (see workload_reference)"
+  - "bone marrow oedema signal ratios of 2 or 3 as app output (bell2023 p1-4: poor specificity in adults; connolly2020thesis p135-136: did not predict pain; daniels2024thesis p41: 61% of oedema cases never became symptomatic). Imaging is for clinicians"
+  - "clinical and laboratory screening cut-offs (hamstring 70 deg, hip internal rotation 40 deg, ankle lunge 12 cm, glenohumeral internal rotation deficit 10-15 deg, total rotation 186 deg, McGill ratios, 18% quadratus lumborum asymmetry): examiner-only tests that a video cannot do (singh2026hamstring p2-4, dennis2008 p5, walter2019thesis p47-50, rafferty2020thesis p95-96, brumitt2013 p4, kountouris2013 p101-102)"
+  - "limb-asymmetry percentages (10, 15, 18, 20%) as a trigger (gao2022asym p2-3: thresholds are unsolved and task-dependent)"
+  - "percentage risk bands from other tools (0-30 / 31-70 / 71-100% in gorde_cricguardian p3-5; 0.80/0.85 classifier cut-offs in jha2023yoga p12; five-level batting bands in dash2026 p5): they are not bowling injury evidence"
+  - "fatigue-drift lines: spell-length studies show little technique change over 8-12 overs except SCR in front-on bowlers (maunder2016 p10; callaghan2019 p5-13; schaefer2017thesis p39), so no fixed drift number"
+  - "model accuracy figures (88% classification in alway2021; 66% with 82%/49% sensitivity/specificity in alway2019) as if they were a risk for one bowler; arun2025 p6 quotes the 88% figure as a 'risk increase'"
+  - "football/rugby/baseball load numbers (GPS speed 19.8 km/h, rowing session caps, handball and baseball throw counts) as bowling limits (vaithianathan2025book p108; perich2010thesis p128-129; feros2015thesis p59-62)"
+  - "ball speed, bowling legality or a diagnosis from a phone clip: the papers measured speed with radar or lab systems and legality with 3D capture"

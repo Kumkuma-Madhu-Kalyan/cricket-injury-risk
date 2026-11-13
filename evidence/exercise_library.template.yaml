@@ -1,0 +1,58 @@
+# Copy to evidence/exercise_library.yaml. The coach may only choose exercises that are in this file.
+# These three are generic examples from my own knowledge, NOT from a source you opened and NOT checked by a professional:
+# keep reviewed: false until a coach or physiotherapist has looked at them, and replace or extend the list using the
+# prehab sources you collect in M2 (put the id from sources.csv in 'source').
+- id: side_plank
+  name: Side plank
+  regions: [lower_back]
+  how: "Lie on one side, forearm under the shoulder, lift the hips so the body is in a straight line. Hold, then swap sides."
+  sets: 3
+  reps: "20 to 30 seconds each side"
+  source: null
+  reviewed: false
+  cautions: "Stop if it causes pain in the back or shoulder."
+- id: glute_bridge
+  name: Glute bridge
+  regions: [lower_back, front_leg]
+  how: "Lie on your back, knees bent, feet flat. Push through the heels to lift the hips until shoulders, hips and knees line up. Lower slowly."
+  sets: 3
+  reps: "10 to 12"
+  source: null
+  reviewed: false
+  cautions: "Do not arch the lower back at the top."
+- id: split_squat
+  name: Split squat
+  regions: [front_leg]
+  how: "Step one foot forward. Lower the back knee towards the floor with the front knee over the middle of the foot, then stand."
+  sets: 3
+  reps: "8 to 10 each leg"
+  source: null
+  reviewed: false
+  cautions: "Keep the front heel down. Use a smaller range if the knee hurts."
+- id: dead_bug
+  name: Dead bug
+  regions: [lower_back, general]
+  how: "Lie on your back, arms up, knees at 90 degrees. Lower the opposite arm and leg slowly while the lower back stays flat on the floor."
+  sets: 2
+  reps: "8 each side"
+  source: null
+  reviewed: false
+  cautions: "Stop if the lower back lifts off the floor."
+- id: calf_raise
+  name: Calf raise
+  regions: [front_leg, general]
+  how: "Stand on both feet, rise onto the toes, pause, lower slowly."
+  sets: 3
+  reps: "12 to 15"
+  source: null
+  reviewed: false
+  cautions: ""
+- id: hip_hinge
+  name: Hip hinge (good morning, bodyweight)
+  regions: [lower_back, general]
+  how: "Hands on the hips, push the hips back with a flat back until you feel the hamstrings stretch, then stand tall."
+  sets: 2
+  reps: "10"
+  source: null
+  reviewed: false
+  cautions: "Keep the back flat; stop if it hurts."

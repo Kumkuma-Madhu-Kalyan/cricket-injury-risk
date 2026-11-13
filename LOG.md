@@ -1,0 +1,10 @@
+
+## 2026-10-29 M2 evidence pack
+- Rebuilt from all 300 papers (no grading). Files copied to `evidence/`: sources.csv, source_map.csv, thresholds.yaml, regions.yaml, kb/ (54 cards), kb_checks.yaml, exercise_library.yaml, qa_bank.jsonl/.csv, M2_decisions_detail.md.
+- Copy checked byte for byte against the validated pack (sha256 identical).
+- Still to do before tagging m02-done: run `python scripts/build_kb.py` with Ollama running (needs the starter code in this repo), send the pack and `evidence/M2_decisions_detail.md` to the reviewer, record his reply in DECISIONS.md, spot-check the numbers you will quote.
+
+2026-11-13 M2 closed, M3 started
+- Reviewer OK recorded (doc/reviewer_reply_m2.txt). Source note read (data/source_info/dataset.txt.txt).
+- Starter code copied into the repo for adaptation (src/, tests/, scripts/, app/). Starter tests on the real evidence: 183 pass; 1 expected failure (demo-mode check, real evidence now exists); 2 fail only because the test fixtures need ffmpeg 5.1+.
+- data/manifest.csv built for the 259 clips (scripts/make_manifest.py).

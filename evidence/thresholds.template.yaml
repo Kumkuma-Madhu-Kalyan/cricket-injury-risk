@@ -1,0 +1,70 @@
+# Copy to evidence/thresholds.yaml. One block per metric you kept in M8.
+# Fields marked ASSUMPTION are my starting guess. Check each one against a source you opened and change it if it disagrees.
+# bands stay null until you fill them from a source. With null bands the metric is ordered by percentile within YOUR data
+# and the report says so. Percentile levels are NOT clinical cut-offs.
+#   region:      lower_back | front_leg   (must exist in regions.yaml)
+#   direction:   higher_riskier | lower_riskier | none      none = shown but not scored
+#   evidence:    A (3+ consistent studies) | B (single or mixed) | C (expert rule)
+#   bands:       {low: [lo, hi], moderate: [lo, hi], high: [lo, hi]} in the metric's own units, riskiest band last
+#   reference:   dataset (default) | bowler   which deliveries the percentile fallback compares with
+
+lat_flex_ffc_deg:
+  region: lower_back
+  direction: higher_riskier        # ASSUMPTION
+  view: [back, front]
+  evidence: B
+  measurement: direct_2d
+  angle_error_deg: null            # from reports/angle_errors.csv (M6)
+  timing_uncertainty: null         # from reports/metric_sensitivity.csv (M8)
+  bands: {low: null, moderate: null, high: null}
+  sources: []
+lat_flex_release_deg:
+  region: lower_back
+  direction: higher_riskier        # ASSUMPTION
+  view: [back, front]
+  evidence: B
+  measurement: direct_2d
+  angle_error_deg: null
+  timing_uncertainty: null
+  bands: {low: null, moderate: null, high: null}
+  sources: []
+shoulder_rot_3d_deg:
+  region: lower_back
+  direction: higher_riskier        # ASSUMPTION
+  view: [any]
+  evidence: C                      # a monocular 3D estimate: keep at C until you have checked it against your own labels
+  measurement: inferred_3d
+  angle_error_deg: null
+  timing_uncertainty: null
+  bands: {low: null, moderate: null, high: null}
+  sources: []
+front_knee_ffc_deg:
+  region: front_leg
+  direction: lower_riskier         # ASSUMPTION: a straighter knee at contact is the pattern some studies flag
+  view: [side]
+  evidence: C
+  measurement: direct_2d
+  angle_error_deg: null
+  timing_uncertainty: null
+  bands: {low: null, moderate: null, high: null}
+  sources: []
+load_index:
+  region: front_leg
+  direction: higher_riskier        # ASSUMPTION
+  view: [side]
+  evidence: C                      # a relative index, never a force: weight stays low
+  measurement: proxy
+  reference: bowler                # compared only with this bowler's own deliveries
+  angle_error_deg: null
+  timing_uncertainty: null
+  bands: {low: null, moderate: null, high: null}
+  sources: []
+
+# Not scored (descriptive). Keep them listed so the report can show them.
+bfc_to_ffc_ms: {region: lower_back, direction: none, evidence: C, measurement: descriptive}
+ffc_to_release_ms: {region: lower_back, direction: none, evidence: C, measurement: descriptive}
+
+will_not_use_as_a_trigger:
+  - "peak vertical force above 7 x body weight: the 2023 review found force size not significantly linked to lumbar injury"
+  - "front knee below 155 degrees as a fixed line"
+  - "any fixed number for fatigue drift"

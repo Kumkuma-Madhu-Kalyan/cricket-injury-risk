@@ -1,0 +1,31 @@
+# Written BEFORE the first search was run (2026-10-29). Each query is something a coach or bowler might ask;
+# expect = card ids that would be a right answer. Target: at least 8 of 10 find one in the top 3.
+- query: why does counter-rotation of the shoulders matter for back injury
+  injury_types: ["lumbar bone stress injury (stress reaction or stress fracture)"]
+  expect: [foster1989-counter-rotation, alway2021-rear-hip-lumbopelvic, elliott2002-coaching-disc]
+- query: how many days between bowling sessions is best
+  expect: [dennis2005-two-sided-workload, dennis2005-junior-rest-days]
+- query: bowling more than 20 overs in the last week and hamstring
+  expect: [orchard2002-overs-previous-week, orchard2017-hamstring-risk-factors]
+- query: sudden pain in the ribs on the side opposite my bowling arm
+  expect: [alway2026-warning-signs, alway2026-internal-oblique-pattern]
+- query: stiff ankle back of the ankle pain when landing
+  expect: [wcsmc2015-ankle-dorsiflexion, vanderwall2015-posterior-impingement, ooi2026-ankle-impingement]
+- query: knee pain at the front of the knee in young fast bowlers
+  injury_types: ["front-knee pain (patellofemoral)"]
+  expect: [jahanzaib2026-knee-pain, forrest2020-adolescent-lower-limb, wcsmc2015-adolescent-knee-pain]
+- query: is a straight front leg linked to shin stress fractures
+  expect: [feros2024-female-lower-limb, scott-tibial-loading]
+- query: how accurate are joint angles from phone video pose estimation
+  expect: [choo2022-pose-error, souaifi2025-sampling-rate]
+- query: can an MRI scan tell me if my teenage son will have back pain
+  expect: [aginsky2008-schoolboy-mri, daniels2024-oedema-outcomes, bell2023-marrow-oedema-adults]
+- query: Nordic hamstring exercise prevention
+  expect: [wcsmc2015-hamstring-prevention, raman2024-front-limb-strength]
+- query: spike in workload ratio acute chronic
+  expect: [connolly2020-acwr-individual, alway2019-seven-day-load]
+- query: recurring internal oblique strain return to bowling
+  expect: [alway2026-recurrence-and-return, ooi2026-side-strain-review]
+- query: disc degeneration in young bowlers with mixed action
+  injury_types: ["lumbar disc degeneration"]
+  expect: [elliott2002-coaching-disc, farhart2023-disc-progression, morton2014-disc-effects]

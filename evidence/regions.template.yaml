@@ -1,0 +1,12 @@
+# Copy to evidence/regions.yaml. A region is a part of the body that the app can colour on the 3D figure.
+# injury_types: list ONLY injuries that a source you opened links to this region. Put the source id beside it.
+# An empty list is fine: the app then says "pattern flagged, no injury type claimed".
+lower_back:
+  label: Lower back
+  joints: [mid_hip, mid_shoulder]          # used by the 3D figure in M16
+  injury_types:
+    - "lumbar bone stress injury (stress reaction or stress fracture)"   # my own knowledge: confirm in a source you opened, then add its id to sources.csv
+front_leg:
+  label: Front leg (landing)
+  joints: [front_hip, front_knee, front_ankle]
+  injury_types: []                          # I have no opened source for a front-leg injury type; leave empty until you do

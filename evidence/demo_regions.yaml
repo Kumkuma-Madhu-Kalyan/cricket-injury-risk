@@ -1,0 +1,9 @@
+# DEMO ONLY (see demo_thresholds.yaml).
+lower_back:
+  label: Lower back
+  joints: [mid_hip, mid_shoulder]
+  injury_types: ["lumbar bone stress injury (demo wording)"]
+front_leg:
+  label: Front leg (landing)
+  joints: [front_hip, front_knee, front_ankle]
+  injury_types: []

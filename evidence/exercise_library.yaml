@@ -1,0 +1,171 @@
+# exercise_library.yaml - rebuilt from the 300-paper pass (2026-10-29).
+# The coach may only choose from this list. Every item is a general exercise that at least one opened paper names or
+# describes (the 'source' id; PDF pages in the 'support' comment). reviewed stays false until a coach or physiotherapist
+# has looked at it. Every item carries the caution "coach/physio supervised; not proven to prevent injury".
+# Where a paper gives sets/reps they are used; otherwise the dose is only a starting suggestion and the item says so.
+# Reading the papers did not show that any of these prevent injury in cricket bowlers.
+# ---- lower back ----
+- id: front_plank
+  name: Front plank
+  regions: [lower_back]
+  how: "Forearms and toes on the floor, body in one straight line from head to heels. Hold without letting the hips sag or rise, then rest."
+  sets: 3
+  reps: "15 to 20 seconds"
+  source: latha2026core        # p2: foundation phase, planks held 15-20 s for 3 sets
+  reviewed: false
+  cautions: "Coach/physio supervised; not proven to prevent injury. Stop if it causes back pain."
+- id: side_plank
+  name: Side plank
+  regions: [lower_back]
+  how: "Lie on one side, forearm under the shoulder, lift the hips so the body is in a straight line. Hold, then swap sides."
+  sets: 3
+  reps: "15 to 20 seconds each side"
+  source: latha2026core        # p2: side planks in the foundation phase; stronach2014thesis p75 lists side planks as anti-lateral-flexion work
+  reviewed: false
+  cautions: "Coach/physio supervised; not proven to prevent injury. Stop if it causes back or shoulder pain."
+- id: dead_bug
+  name: Dead bug
+  regions: [lower_back, general]
+  how: "Lie on your back, arms up, knees at 90 degrees. Lower the opposite arm and leg slowly while the lower back stays flat on the floor."
+  sets: 3
+  reps: "15 to 20 seconds of controlled movement"
+  source: latha2026core        # p2: dead bugs in the foundation phase
+  reviewed: false
+  cautions: "Coach/physio supervised; not proven to prevent injury. Stop if the lower back lifts off the floor or hurts."
+- id: bird_dog
+  name: Bird-dog
+  regions: [lower_back]
+  how: "On hands and knees, reach one arm and the opposite leg out until they line up with the back. Pause, return slowly, swap sides."
+  sets: 3
+  reps: "15 to 20 seconds each side"
+  source: latha2026core        # p2: bird-dogs in the foundation phase
+  reviewed: false
+  cautions: "Coach/physio supervised; not proven to prevent injury. Keep the back level; stop if it hurts."
+- id: abdominal_drawing_in
+  name: Abdominal drawing-in with neutral spine
+  regions: [lower_back]
+  how: "On your back with knees bent, gently draw the lower belly up and in as if hollowing it, keep breathing normally and keep the back in its natural curve. This is a gentle contraction, not a hard brace."
+  sets: 2
+  reps: "10 holds of up to 10 seconds"
+  source: nowotny2018protocol  # p5-6: drawing-in holds up to 30 s each side; aginsky2008 p61-63: phase one transversus abdominis retraining
+  reviewed: false
+  cautions: "Coach/physio supervised; not proven to prevent injury. The papers teach this with a therapist; the dose here is a starting suggestion, not from the source."
+- id: glute_bridge
+  name: Glute bridge
+  regions: [lower_back, front_leg]
+  how: "Lie on your back, knees bent, feet flat. Push through the heels to lift the hips until shoulders, hips and knees line up. Lower slowly."
+  sets: 3
+  reps: "10 to 12"
+  source: aginsky2008          # p63: bridging as the phase-two stabilisation routine; latha2026core p2 uses glute bridges
+  reviewed: false
+  cautions: "Coach/physio supervised; not proven to prevent injury. Do not arch the lower back at the top. The dose is a starting suggestion, not from the source."
+- id: prone_trunk_hold
+  name: Prone trunk-extensor hold
+  regions: [lower_back]
+  how: "Lie face down with the upper body lifted a little off the floor and the legs on the floor, or with the arms and legs lifted for a harder version. Hold steadily without overarching."
+  sets: 3
+  reps: "10 to 20 seconds"
+  source: forrest2020          # p66: static prone holds to build trunk-extensor endurance
+  reviewed: false
+  cautions: "Coach/physio supervised; not proven to prevent injury. Stop if it hurts, particularly with back pain on extension. The dose is a starting suggestion, not from the source."
+- id: pallof_press
+  name: Pallof press (anti-rotation)
+  regions: [lower_back]
+  how: "Stand side-on to a cable or band anchored at chest height. Hold the handle at the chest, press it straight out and resist being turned, then return."
+  sets: 3
+  reps: "8 to 10 each side"
+  source: stronach2014thesis   # p76-77: anti-rotation presses before medicine-ball rotation work
+  reviewed: false
+  cautions: "Coach/physio supervised; not proven to prevent injury. Needs a band or cable. The dose is a starting suggestion, not from the source."
+- id: hip_hinge
+  name: Hip hinge (bodyweight)
+  regions: [lower_back, general]
+  how: "Hands on the hips, push the hips back with the back kept in its natural curve until you feel the hamstrings stretch, then stand tall."
+  sets: 2
+  reps: "10"
+  source: liebenson2003hinge   # p2-3: the hip hinge protects the spine by bending at the hips and keeping a mild lumbar curve
+  reviewed: false
+  cautions: "Coach/physio supervised; not proven to prevent injury. Keep the back neutral; stop if it hurts. The dose is a starting suggestion, not from the source."
+# ---- front leg ----
+- id: nordic_hamstring
+  name: Nordic hamstring
+  regions: [front_leg]
+  how: "Kneel with the ankles held by a partner or a fixed bar. Lean forward as slowly as you can with the body straight from the knees, catch yourself with the hands, then push back up."
+  sets: 1
+  reps: "3 repetitions, adding 1 to 2 a week up to 12 to 15"
+  source: forrest2020          # p68-70: Nordic hamstring 1x3 rising to 1x15 in the example 8-week programme; wcsmc2015 p23 recommends eccentric hamstring work
+  reviewed: false
+  cautions: "Coach/physio supervised; not proven to prevent injury. High-demand eccentric work: not for a bowler with a current hamstring problem."
+- id: copenhagen_adductor
+  name: Copenhagen adductor
+  regions: [front_leg]
+  how: "Side-lying with the top leg supported on a bench or a partner, lift the bottom leg up to meet it, then lower under control. Progress from the side-lying adduction first."
+  sets: 1
+  reps: "4 rising to 12 each leg"
+  source: forrest2020          # p68-70: side-lying adduction then Copenhagen adductor, 1x4 up to 1x12 per leg
+  reviewed: false
+  cautions: "Coach/physio supervised; not proven to prevent injury. Stop if it causes groin pain."
+- id: split_squat
+  name: Split squat
+  regions: [front_leg]
+  how: "Step one foot forward. Lower the back knee towards the floor with the front knee over the middle of the foot, then stand."
+  sets: 3
+  reps: "8 to 10 each leg"
+  source: hislen2023thesis     # p89-90: squats, hip hinges and lunging as the lower-body strength base; herath2026 p8-9 front-leg control with squats, lunges
+  reviewed: false
+  cautions: "Coach/physio supervised; not proven to prevent injury. Keep the front heel down; use a smaller range if the knee hurts. The dose is a starting suggestion, not from the source."
+- id: single_leg_ball_balance
+  name: Single-leg balance with ball catch
+  regions: [front_leg]
+  how: "Stand on one leg with a soft knee and catch and return a ball thrown by a partner, keeping the standing knee over the foot."
+  sets: 1
+  reps: "10 to 15 catches each leg"
+  source: forrest2020          # p65, p68: single-limb ball throw/catch balance drill, 1x10-1x15 per leg
+  reviewed: false
+  cautions: "Coach/physio supervised; not proven to prevent injury. Stop if the knee or ankle hurts."
+- id: drop_landing
+  name: Controlled drop landing
+  regions: [front_leg]
+  how: "Step off a low box and land on two feet with soft knees, hips pushed back and the knees tracking over the toes, then hold the landing still for a second."
+  sets: 3
+  reps: "5"
+  source: callaghan2021        # p7-8: eccentric capacity work with double- and single-leg altitude landings; hislen2023thesis p89-90 drop jumps for front-knee control
+  reviewed: false
+  cautions: "Coach/physio supervised; not proven to prevent injury. Do not use with knee, ankle or shin pain. The dose is a starting suggestion, not from the source."
+- id: calf_raise
+  name: Calf raise
+  regions: [front_leg, general]
+  how: "Stand on both feet, rise onto the toes, pause, lower slowly. A later step is one leg at a time."
+  sets: 3
+  reps: "12 to 15"
+  source: sporthealth2015      # p48-49: ankle and calf prehab built into a team programme
+  reviewed: false
+  cautions: "Coach/physio supervised; not proven to prevent injury. The dose is a starting suggestion, not from the source."
+- id: knee_to_wall_stretch
+  name: Ankle dorsiflexion (knee-to-wall) stretch
+  regions: [front_leg]
+  how: "Face a wall with the toes a hand's width away. Keep the heel down and push the knee forward to touch the wall. Move the foot further back as the range improves."
+  sets: 2
+  reps: "10 each ankle"
+  source: dennis2005thesis     # p304-305: keep front-leg dorsiflexion from being limited; wcsmc2015 p63 monitoring dorsiflexion
+  reviewed: false
+  cautions: "Coach/physio supervised; not proven to prevent injury. Stop if there is pinching pain at the back of the ankle. The dose is a starting suggestion, not from the source."
+- id: closed_chain_squat
+  name: Bodyweight squat to a box
+  regions: [front_leg, general]
+  how: "Stand in front of a bench, sit back and down to touch it lightly, then stand. Keep the knees over the middle of the feet."
+  sets: 3
+  reps: "10"
+  source: wcsmc2015            # p82: foot-fixed exercises load the kneecap joint less than open knee extensions near full extension (discussion)
+  reviewed: false
+  cautions: "Coach/physio supervised; not proven to prevent injury. Use a smaller range if the front of the knee hurts. The dose is a starting suggestion, not from the source."
+# ---- general ----
+- id: dynamic_warmup
+  name: Dynamic warm-up
+  regions: [general]
+  how: "Easy jogging with arm circles, heel flicks, high knees, side steps and short shuttle runs, building up gradually before bowling."
+  sets: 1
+  reps: "5 to 10 minutes"
+  source: forrest2020          # p69-70: session starts with a dynamic warm-up
+  reviewed: false
+  cautions: "Coach/physio supervised; not proven to prevent injury. The duration is a starting suggestion, not from the source."

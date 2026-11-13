@@ -1,0 +1,34 @@
+# DEMO ONLY. These bands are MADE UP so the app can be tried on simulated bowlers. They come from no source.
+# Never use this file for your own results.
+lat_flex_ffc_deg:
+  region: lower_back
+  direction: higher_riskier
+  evidence: B
+  angle_error_deg: 2.0
+  bands: {low: [0, 15], moderate: [15, 30], high: [30, 90]}
+lat_flex_release_deg:
+  region: lower_back
+  direction: higher_riskier
+  evidence: B
+  angle_error_deg: 2.0
+  bands: {low: [0, 25], moderate: [25, 40], high: [40, 90]}
+shoulder_rot_3d_deg:
+  region: lower_back
+  direction: higher_riskier
+  evidence: C
+  angle_error_deg: 5.0
+  bands: {low: [0, 30], moderate: [30, 50], high: [50, 120]}
+front_knee_ffc_deg:
+  region: front_leg
+  direction: lower_riskier
+  evidence: C
+  angle_error_deg: 3.0
+  bands: {low: [165, 180], moderate: [150, 165], high: [0, 150]}
+load_index:
+  region: front_leg
+  direction: higher_riskier
+  evidence: C
+  reference: bowler
+  bands: null
+bfc_to_ffc_ms: {region: lower_back, direction: none, evidence: C}
+ffc_to_release_ms: {region: lower_back, direction: none, evidence: C}

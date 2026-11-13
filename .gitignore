@@ -19,3 +19,5 @@ reports/*.png
 .ipynb_checkpoints/
 runs/
 person.jpg
+
+.tmp_chunks/
