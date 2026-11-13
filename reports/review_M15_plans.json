@@ -3,17 +3,33 @@
   "clip": "haris_rauf_delivery_05",
   "overall": "moderate",
   "score": 60,
+  "tries": 1,
+  "source": "llm",
   "plan": {
-   "summary": "Coaching note for a cricket fast bowler",
+   "summary": "Moderate indicative score of 60, with low confidence.",
    "findings": [
     {
      "region": "lower_back",
-     "what_we_saw": "Shoulder rotation in 2D is high (71.7\u00b0), shoulder rotation in 3D is high (63.4\u00b0), lat flexion is high (24.4\u00b0), and lat flexion release is low (18.9\u00b0).",
+     "what_we_saw": "High shoulder rotation (71.7\u00b0) and high shoulder rotation (63.4\u00b0) relative to other videos in this project.",
      "cites": [
       "alway2026-internal-oblique-pattern",
-      "orchard2010-side-of-body",
-      "alway2026-warning-signs",
-      "morton2014-disc-effects"
+      "orchard2010-side-of-body"
+     ]
+    },
+    {
+     "region": "lower_back",
+     "what_we_saw": "High lateral flexion (24.4\u00b0) relative to other videos in this project.",
+     "cites": [
+      "alway2026-internal-oblique-pattern",
+      "orchard2010-side-of-body"
+     ]
+    },
+    {
+     "region": "lower_back",
+     "what_we_saw": "Low lateral flexion release (18.9\u00b0).",
+     "cites": [
+      "alway2026-internal-oblique-pattern",
+      "orchard2010-side-of-body"
      ]
     }
    ],
@@ -25,7 +41,7 @@
        "exercises": [
         {
          "id": "front_plank",
-         "why": "To strengthen lower back muscles",
+         "why": "To engage the lower back muscles.",
          "name": "Front plank",
          "how": "Forearms and toes on the floor, body in one straight line from head to heels. Hold without letting the hips sag or rise, then rest.",
          "sets": 3,
@@ -35,7 +51,7 @@
         },
         {
          "id": "pallof_press",
-         "why": "To improve rotational strength and control",
+         "why": "To improve rotational control and strength.",
          "name": "Pallof press (anti-rotation)",
          "how": "Stand side-on to a cable or band anchored at chest height. Hold the handle at the chest, press it straight out and resist being turned, then return.",
          "sets": 3,
@@ -44,42 +60,8 @@
          "reviewed": false
         },
         {
-         "id": "dead_bug",
-         "why": "To improve core stability and strength",
-         "name": "Dead bug",
-         "how": "Lie on your back, arms up, knees at 90 degrees. Lower the opposite arm and leg slowly while the lower back stays flat on the floor.",
-         "sets": 3,
-         "reps": "15 to 20 seconds of controlled movement",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if the lower back lifts off the floor or hurts.",
-         "reviewed": false
-        },
-        {
-         "id": "abdominal_drawing_in",
-         "why": "To improve lower back and abdominal muscle activation",
-         "name": "Abdominal drawing-in with neutral spine",
-         "how": "On your back with knees bent, gently draw the lower belly up and in as if hollowing it, keep breathing normally and keep the back in its natural curve. This is a gentle contraction, not a hard brace.",
-         "sets": 2,
-         "reps": "10 holds of up to 10 seconds",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. The papers teach this with a therapist; the dose here is a starting suggestion, not from the source.",
-         "reviewed": false
-        }
-       ]
-      },
-      {
-       "exercises": [
-        {
-         "id": "bird_dog",
-         "why": "To improve lower back and core strength",
-         "name": "Bird-dog",
-         "how": "On hands and knees, reach one arm and the opposite leg out until they line up with the back. Pause, return slowly, swap sides.",
-         "sets": 3,
-         "reps": "15 to 20 seconds each side",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Keep the back level; stop if it hurts.",
-         "reviewed": false
-        },
-        {
          "id": "prone_trunk_hold",
-         "why": "To improve lower back and core strength",
+         "why": "To strengthen the lower back muscles.",
          "name": "Prone trunk-extensor hold",
          "how": "Lie face down with the upper body lifted a little off the floor and the legs on the floor, or with the arms and legs lifted for a harder version. Hold steadily without overarching.",
          "sets": 3,
@@ -88,23 +70,13 @@
          "reviewed": false
         },
         {
-         "id": "glute_bridge",
-         "why": "To improve lower back and glute strength",
-         "name": "Glute bridge",
-         "how": "Lie on your back, knees bent, feet flat. Push through the heels to lift the hips until shoulders, hips and knees line up. Lower slowly.",
-         "sets": 3,
-         "reps": "10 to 12",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Do not arch the lower back at the top. The dose is a starting suggestion, not from the source.",
-         "reviewed": false
-        },
-        {
-         "id": "nordic_hamstring",
-         "why": "To improve hamstring strength and prevent injury",
-         "name": "Nordic hamstring",
-         "how": "Kneel with the ankles held by a partner or a fixed bar. Lean forward as slowly as you can with the body straight from the knees, catch yourself with the hands, then push back up.",
+         "id": "dynamic_warmup",
+         "why": "To prepare the muscles for movement.",
+         "name": "Dynamic warm-up",
+         "how": "Easy jogging with arm circles, heel flicks, high knees, side steps and short shuttle runs, building up gradually before bowling.",
          "sets": 1,
-         "reps": "3 repetitions, adding 1 to 2 a week up to 12 to 15",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. High-demand eccentric work: not for a bowler with a current hamstring problem.",
+         "reps": "5 to 10 minutes",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. The duration is a starting suggestion, not from the source.",
          "reviewed": false
         }
        ]
@@ -113,7 +85,7 @@
        "exercises": [
         {
          "id": "side_plank",
-         "why": "To strengthen lower back muscles",
+         "why": "To strengthen the lower back muscles.",
          "name": "Side plank",
          "how": "Lie on one side, forearm under the shoulder, lift the hips so the body is in a straight line. Hold, then swap sides.",
          "sets": 3,
@@ -122,34 +94,78 @@
          "reviewed": false
         },
         {
+         "id": "abdominal_drawing_in",
+         "why": "To engage the core muscles.",
+         "name": "Abdominal drawing-in with neutral spine",
+         "how": "On your back with knees bent, gently draw the lower belly up and in as if hollowing it, keep breathing normally and keep the back in its natural curve. This is a gentle contraction, not a hard brace.",
+         "sets": 2,
+         "reps": "10 holds of up to 10 seconds",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. The papers teach this with a therapist; the dose here is a starting suggestion, not from the source.",
+         "reviewed": false
+        },
+        {
+         "id": "bird_dog",
+         "why": "To improve rotational control and strength.",
+         "name": "Bird-dog",
+         "how": "On hands and knees, reach one arm and the opposite leg out until they line up with the back. Pause, return slowly, swap sides.",
+         "sets": 3,
+         "reps": "15 to 20 seconds each side",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Keep the back level; stop if it hurts.",
+         "reviewed": false
+        },
+        {
+         "id": "glute_bridge",
+         "why": "To strengthen the glutes and lower back muscles.",
+         "name": "Glute bridge",
+         "how": "Lie on your back, knees bent, feet flat. Push through the heels to lift the hips until shoulders, hips and knees line up. Lower slowly.",
+         "sets": 3,
+         "reps": "10 to 12",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Do not arch the lower back at the top. The dose is a starting suggestion, not from the source.",
+         "reviewed": false
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "id": "dead_bug",
+         "why": "To engage the core muscles and improve rotational control.",
+         "name": "Dead bug",
+         "how": "Lie on your back, arms up, knees at 90 degrees. Lower the opposite arm and leg slowly while the lower back stays flat on the floor.",
+         "sets": 3,
+         "reps": "15 to 20 seconds of controlled movement",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if the lower back lifts off the floor or hurts.",
+         "reviewed": false
+        },
+        {
+         "id": "hip_hinge",
+         "why": "To strengthen the glutes and lower back muscles.",
+         "name": "Hip hinge (bodyweight)",
+         "how": "Hands on the hips, push the hips back with the back kept in its natural curve until you feel the hamstrings stretch, then stand tall.",
+         "sets": 2,
+         "reps": "10",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Keep the back neutral; stop if it hurts. The dose is a starting suggestion, not from the source.",
+         "reviewed": false
+        },
+        {
+         "id": "nordic_hamstring",
+         "why": "To strengthen the hamstrings.",
+         "name": "Nordic hamstring",
+         "how": "Kneel with the ankles held by a partner or a fixed bar. Lean forward as slowly as you can with the body straight from the knees, catch yourself with the hands, then push back up.",
+         "sets": 1,
+         "reps": "3 repetitions, adding 1 to 2 a week up to 12 to 15",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. High-demand eccentric work: not for a bowler with a current hamstring problem.",
+         "reviewed": false
+        },
+        {
          "id": "copenhagen_adductor",
-         "why": "To improve adductor strength and prevent injury",
+         "why": "To strengthen the adductors.",
          "name": "Copenhagen adductor",
          "how": "Side-lying with the top leg supported on a bench or a partner, lift the bottom leg up to meet it, then lower under control. Progress from the side-lying adduction first.",
          "sets": 1,
          "reps": "4 rising to 12 each leg",
          "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if it causes groin pain.",
          "reviewed": false
-        },
-        {
-         "id": "split_squat",
-         "why": "To improve strength and flexibility in front leg",
-         "name": "Split squat",
-         "how": "Step one foot forward. Lower the back knee towards the floor with the front knee over the middle of the foot, then stand.",
-         "sets": 3,
-         "reps": "8 to 10 each leg",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Keep the front heel down; use a smaller range if the knee hurts. The dose is a starting suggestion, not from the source.",
-         "reviewed": false
-        },
-        {
-         "id": "single_leg_ball_balance",
-         "why": "To improve balance and proprioception in front leg",
-         "name": "Single-leg balance with ball catch",
-         "how": "Stand on one leg with a soft knee and catch and return a ball thrown by a partner, keeping the standing knee over the foot.",
-         "sets": 1,
-         "reps": "10 to 15 catches each leg",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if the knee or ankle hurts.",
-         "reviewed": false
         }
        ]
       }
@@ -161,72 +177,18 @@
       {
        "exercises": [
         {
-         "id": "hip_hinge",
-         "why": "To improve lower back and glute strength",
-         "name": "Hip hinge (bodyweight)",
-         "how": "Hands on the hips, push the hips back with the back kept in its natural curve until you feel the hamstrings stretch, then stand tall.",
-         "sets": 2,
-         "reps": "10",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Keep the back neutral; stop if it hurts. The dose is a starting suggestion, not from the source.",
-         "reviewed": false
-        },
-        {
-         "id": "closed_chain_squat",
-         "why": "To improve strength and flexibility in front leg",
-         "name": "Bodyweight squat to a box",
-         "how": "Stand in front of a bench, sit back and down to touch it lightly, then stand. Keep the knees over the middle of the feet.",
+         "id": "front_plank",
+         "why": "To engage the lower back muscles.",
+         "name": "Front plank",
+         "how": "Forearms and toes on the floor, body in one straight line from head to heels. Hold without letting the hips sag or rise, then rest.",
          "sets": 3,
-         "reps": "10",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Use a smaller range if the front of the knee hurts. The dose is a starting suggestion, not from the source.",
-         "reviewed": false
-        },
-        {
-         "id": "calf_raise",
-         "why": "To improve calf strength and prevent injury",
-         "name": "Calf raise",
-         "how": "Stand on both feet, rise onto the toes, pause, lower slowly. A later step is one leg at a time.",
-         "sets": 3,
-         "reps": "12 to 15",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. The dose is a starting suggestion, not from the source.",
-         "reviewed": false
-        },
-        {
-         "id": "knee_to_wall_stretch",
-         "why": "To improve flexibility in front leg",
-         "name": "Ankle dorsiflexion (knee-to-wall) stretch",
-         "how": "Face a wall with the toes a hand's width away. Keep the heel down and push the knee forward to touch the wall. Move the foot further back as the range improves.",
-         "sets": 2,
-         "reps": "10 each ankle",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if there is pinching pain at the back of the ankle. The dose is a starting suggestion, not from the source.",
-         "reviewed": false
-        }
-       ]
-      },
-      {
-       "exercises": [
-        {
-         "id": "dynamic_warmup",
-         "why": "To improve flexibility and reduce injury risk",
-         "name": "Dynamic warm-up",
-         "how": "Easy jogging with arm circles, heel flicks, high knees, side steps and short shuttle runs, building up gradually before bowling.",
-         "sets": 1,
-         "reps": "5 to 10 minutes",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. The duration is a starting suggestion, not from the source.",
-         "reviewed": false
-        },
-        {
-         "id": "abdominal_drawing_in",
-         "why": "To improve lower back and abdominal muscle activation",
-         "name": "Abdominal drawing-in with neutral spine",
-         "how": "On your back with knees bent, gently draw the lower belly up and in as if hollowing it, keep breathing normally and keep the back in its natural curve. This is a gentle contraction, not a hard brace.",
-         "sets": 2,
-         "reps": "10 holds of up to 10 seconds",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. The papers teach this with a therapist; the dose here is a starting suggestion, not from the source.",
+         "reps": "15 to 20 seconds",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if it causes back pain.",
          "reviewed": false
         },
         {
          "id": "pallof_press",
-         "why": "To improve rotational strength and control",
+         "why": "To improve rotational control and strength.",
          "name": "Pallof press (anti-rotation)",
          "how": "Stand side-on to a cable or band anchored at chest height. Hold the handle at the chest, press it straight out and resist being turned, then return.",
          "sets": 3,
@@ -235,32 +197,8 @@
          "reviewed": false
         },
         {
-         "id": "front_plank",
-         "why": "To strengthen lower back muscles",
-         "name": "Front plank",
-         "how": "Forearms and toes on the floor, body in one straight line from head to heels. Hold without letting the hips sag or rise, then rest.",
-         "sets": 3,
-         "reps": "15 to 20 seconds",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if it causes back pain.",
-         "reviewed": false
-        }
-       ]
-      },
-      {
-       "exercises": [
-        {
-         "id": "bird_dog",
-         "why": "To improve lower back and core strength",
-         "name": "Bird-dog",
-         "how": "On hands and knees, reach one arm and the opposite leg out until they line up with the back. Pause, return slowly, swap sides.",
-         "sets": 3,
-         "reps": "15 to 20 seconds each side",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Keep the back level; stop if it hurts.",
-         "reviewed": false
-        },
-        {
          "id": "prone_trunk_hold",
-         "why": "To improve lower back and core strength",
+         "why": "To strengthen the lower back muscles.",
          "name": "Prone trunk-extensor hold",
          "how": "Lie face down with the upper body lifted a little off the floor and the legs on the floor, or with the arms and legs lifted for a harder version. Hold steadily without overarching.",
          "sets": 3,
@@ -269,23 +207,101 @@
          "reviewed": false
         },
         {
+         "id": "dynamic_warmup",
+         "why": "To prepare the muscles for movement.",
+         "name": "Dynamic warm-up",
+         "how": "Easy jogging with arm circles, heel flicks, high knees, side steps and short shuttle runs, building up gradually before bowling.",
+         "sets": 1,
+         "reps": "5 to 10 minutes",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. The duration is a starting suggestion, not from the source.",
+         "reviewed": false
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "id": "side_plank",
+         "why": "To strengthen the lower back muscles.",
+         "name": "Side plank",
+         "how": "Lie on one side, forearm under the shoulder, lift the hips so the body is in a straight line. Hold, then swap sides.",
+         "sets": 3,
+         "reps": "15 to 20 seconds each side",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if it causes back or shoulder pain.",
+         "reviewed": false
+        },
+        {
+         "id": "abdominal_drawing_in",
+         "why": "To engage the core muscles.",
+         "name": "Abdominal drawing-in with neutral spine",
+         "how": "On your back with knees bent, gently draw the lower belly up and in as if hollowing it, keep breathing normally and keep the back in its natural curve. This is a gentle contraction, not a hard brace.",
+         "sets": 2,
+         "reps": "10 holds of up to 10 seconds",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. The papers teach this with a therapist; the dose here is a starting suggestion, not from the source.",
+         "reviewed": false
+        },
+        {
+         "id": "bird_dog",
+         "why": "To improve rotational control and strength.",
+         "name": "Bird-dog",
+         "how": "On hands and knees, reach one arm and the opposite leg out until they line up with the back. Pause, return slowly, swap sides.",
+         "sets": 3,
+         "reps": "15 to 20 seconds each side",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Keep the back level; stop if it hurts.",
+         "reviewed": false
+        },
+        {
          "id": "glute_bridge",
-         "why": "To improve lower back and glute strength",
+         "why": "To strengthen the glutes and lower back muscles.",
          "name": "Glute bridge",
          "how": "Lie on your back, knees bent, feet flat. Push through the heels to lift the hips until shoulders, hips and knees line up. Lower slowly.",
          "sets": 3,
          "reps": "10 to 12",
          "cautions": "Coach/physio supervised; not proven to prevent injury. Do not arch the lower back at the top. The dose is a starting suggestion, not from the source.",
          "reviewed": false
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "id": "dead_bug",
+         "why": "To engage the core muscles and improve rotational control.",
+         "name": "Dead bug",
+         "how": "Lie on your back, arms up, knees at 90 degrees. Lower the opposite arm and leg slowly while the lower back stays flat on the floor.",
+         "sets": 3,
+         "reps": "15 to 20 seconds of controlled movement",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if the lower back lifts off the floor or hurts.",
+         "reviewed": false
+        },
+        {
+         "id": "hip_hinge",
+         "why": "To strengthen the glutes and lower back muscles.",
+         "name": "Hip hinge (bodyweight)",
+         "how": "Hands on the hips, push the hips back with the back kept in its natural curve until you feel the hamstrings stretch, then stand tall.",
+         "sets": 2,
+         "reps": "10",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Keep the back neutral; stop if it hurts. The dose is a starting suggestion, not from the source.",
+         "reviewed": false
         },
         {
          "id": "nordic_hamstring",
-         "why": "To improve hamstring strength and prevent injury",
+         "why": "To strengthen the hamstrings.",
          "name": "Nordic hamstring",
          "how": "Kneel with the ankles held by a partner or a fixed bar. Lean forward as slowly as you can with the body straight from the knees, catch yourself with the hands, then push back up.",
          "sets": 1,
          "reps": "3 repetitions, adding 1 to 2 a week up to 12 to 15",
          "cautions": "Coach/physio supervised; not proven to prevent injury. High-demand eccentric work: not for a bowler with a current hamstring problem.",
+         "reviewed": false
+        },
+        {
+         "id": "copenhagen_adductor",
+         "why": "To strengthen the adductors.",
+         "name": "Copenhagen adductor",
+         "how": "Side-lying with the top leg supported on a bench or a partner, lift the bottom leg up to meet it, then lower under control. Progress from the side-lying adduction first.",
+         "sets": 1,
+         "reps": "4 rising to 12 each leg",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if it causes groin pain.",
          "reviewed": false
         }
        ]
@@ -294,26 +310,24 @@
     }
    ],
    "cautions": [
-    "Be aware of sudden pain over the lower ribs opposite the bowling arm, as this may indicate an internal oblique injury.",
-    "Monitor and manage lumbar load and shoulder counter-rotation to reduce the risk of lumbar stress fractures and disc degeneration.",
-    "Incorporate exercises that strengthen the lower back, glutes, and hamstrings to improve overall strength and reduce injury risk."
+    "Some levels are relative to your own data (percentiles), not sourced cut-offs.",
+    "Frame rate below 50: event timing is coarse."
    ]
-  },
-  "tries": 1,
-  "source": "llm"
+  }
  },
  {
   "clip": "hasan_mahmud_delivery_01",
   "overall": "high",
   "score": 90,
+  "tries": 1,
+  "source": "llm",
   "plan": {
-   "summary": "Coaching note for a cricket fast bowler",
+   "summary": "High indicative score of 90, high overall level, low confidence",
    "findings": [
     {
      "region": "lower_back",
-     "what_we_saw": "High shoulder rotation (40.6\u00b0) and lateral flexion (35.0\u00b0)",
+     "what_we_saw": "High shoulder rotation (40.6\u00b0) and high lateral flexion (35.0\u00b0)",
      "cites": [
-      "alway2026-internal-oblique-pattern",
       "morton2014-disc-effects"
      ]
     }
@@ -335,304 +349,13 @@
          "reviewed": false
         },
         {
-         "id": "abdominal_drawing_in",
-         "why": "Improve core stability",
-         "name": "Abdominal drawing-in with neutral spine",
-         "how": "On your back with knees bent, gently draw the lower belly up and in as if hollowing it, keep breathing normally and keep the back in its natural curve. This is a gentle contraction, not a hard brace.",
-         "sets": 2,
-         "reps": "10 holds of up to 10 seconds",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. The papers teach this with a therapist; the dose here is a starting suggestion, not from the source.",
-         "reviewed": false
-        },
-        {
          "id": "pallof_press",
-         "why": "Enhance rotational control",
+         "why": "Improve rotational control",
          "name": "Pallof press (anti-rotation)",
          "how": "Stand side-on to a cable or band anchored at chest height. Hold the handle at the chest, press it straight out and resist being turned, then return.",
          "sets": 3,
          "reps": "8 to 10 each side",
          "cautions": "Coach/physio supervised; not proven to prevent injury. Needs a band or cable. The dose is a starting suggestion, not from the source.",
-         "reviewed": false
-        },
-        {
-         "id": "dynamic_warmup",
-         "why": "Prepare muscles for bowling",
-         "name": "Dynamic warm-up",
-         "how": "Easy jogging with arm circles, heel flicks, high knees, side steps and short shuttle runs, building up gradually before bowling.",
-         "sets": 1,
-         "reps": "5 to 10 minutes",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. The duration is a starting suggestion, not from the source.",
-         "reviewed": false
-        }
-       ]
-      },
-      {
-       "exercises": [
-        {
-         "id": "bird_dog",
-         "why": "Strengthen lower back and glutes",
-         "name": "Bird-dog",
-         "how": "On hands and knees, reach one arm and the opposite leg out until they line up with the back. Pause, return slowly, swap sides.",
-         "sets": 3,
-         "reps": "15 to 20 seconds each side",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Keep the back level; stop if it hurts.",
-         "reviewed": false
-        },
-        {
-         "id": "glute_bridge",
-         "why": "Improve hip and lower back strength",
-         "name": "Glute bridge",
-         "how": "Lie on your back, knees bent, feet flat. Push through the heels to lift the hips until shoulders, hips and knees line up. Lower slowly.",
-         "sets": 3,
-         "reps": "10 to 12",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Do not arch the lower back at the top. The dose is a starting suggestion, not from the source.",
-         "reviewed": false
-        },
-        {
-         "id": "prone_trunk_hold",
-         "why": "Strengthen lower back muscles",
-         "name": "Prone trunk-extensor hold",
-         "how": "Lie face down with the upper body lifted a little off the floor and the legs on the floor, or with the arms and legs lifted for a harder version. Hold steadily without overarching.",
-         "sets": 3,
-         "reps": "10 to 20 seconds",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if it hurts, particularly with back pain on extension. The dose is a starting suggestion, not from the source.",
-         "reviewed": false
-        },
-        {
-         "id": "calf_raise",
-         "why": "Improve ankle and calf strength",
-         "name": "Calf raise",
-         "how": "Stand on both feet, rise onto the toes, pause, lower slowly. A later step is one leg at a time.",
-         "sets": 3,
-         "reps": "12 to 15",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. The dose is a starting suggestion, not from the source.",
-         "reviewed": false
-        }
-       ]
-      },
-      {
-       "exercises": [
-        {
-         "id": "dead_bug",
-         "why": "Strengthen lower back and glutes",
-         "name": "Dead bug",
-         "how": "Lie on your back, arms up, knees at 90 degrees. Lower the opposite arm and leg slowly while the lower back stays flat on the floor.",
-         "sets": 3,
-         "reps": "15 to 20 seconds of controlled movement",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if the lower back lifts off the floor or hurts.",
-         "reviewed": false
-        },
-        {
-         "id": "hip_hinge",
-         "why": "Improve hip and lower back strength",
-         "name": "Hip hinge (bodyweight)",
-         "how": "Hands on the hips, push the hips back with the back kept in its natural curve until you feel the hamstrings stretch, then stand tall.",
-         "sets": 2,
-         "reps": "10",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Keep the back neutral; stop if it hurts. The dose is a starting suggestion, not from the source.",
-         "reviewed": false
-        },
-        {
-         "id": "nordic_hamstring",
-         "why": "Strengthen hamstring muscles",
-         "name": "Nordic hamstring",
-         "how": "Kneel with the ankles held by a partner or a fixed bar. Lean forward as slowly as you can with the body straight from the knees, catch yourself with the hands, then push back up.",
-         "sets": 1,
-         "reps": "3 repetitions, adding 1 to 2 a week up to 12 to 15",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. High-demand eccentric work: not for a bowler with a current hamstring problem.",
-         "reviewed": false
-        },
-        {
-         "id": "dynamic_warmup",
-         "why": "Prepare muscles for bowling",
-         "name": "Dynamic warm-up",
-         "how": "Easy jogging with arm circles, heel flicks, high knees, side steps and short shuttle runs, building up gradually before bowling.",
-         "sets": 1,
-         "reps": "5 to 10 minutes",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. The duration is a starting suggestion, not from the source.",
-         "reviewed": false
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "week": 2,
-     "sessions": [
-      {
-       "exercises": [
-        {
-         "id": "side_plank",
-         "why": "Strengthen lower back muscles",
-         "name": "Side plank",
-         "how": "Lie on one side, forearm under the shoulder, lift the hips so the body is in a straight line. Hold, then swap sides.",
-         "sets": 3,
-         "reps": "15 to 20 seconds each side",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if it causes back or shoulder pain.",
-         "reviewed": false
-        },
-        {
-         "id": "abdominal_drawing_in",
-         "why": "Improve core stability",
-         "name": "Abdominal drawing-in with neutral spine",
-         "how": "On your back with knees bent, gently draw the lower belly up and in as if hollowing it, keep breathing normally and keep the back in its natural curve. This is a gentle contraction, not a hard brace.",
-         "sets": 2,
-         "reps": "10 holds of up to 10 seconds",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. The papers teach this with a therapist; the dose here is a starting suggestion, not from the source.",
-         "reviewed": false
-        },
-        {
-         "id": "pallof_press",
-         "why": "Enhance rotational control",
-         "name": "Pallof press (anti-rotation)",
-         "how": "Stand side-on to a cable or band anchored at chest height. Hold the handle at the chest, press it straight out and resist being turned, then return.",
-         "sets": 3,
-         "reps": "8 to 10 each side",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Needs a band or cable. The dose is a starting suggestion, not from the source.",
-         "reviewed": false
-        },
-        {
-         "id": "dynamic_warmup",
-         "why": "Prepare muscles for bowling",
-         "name": "Dynamic warm-up",
-         "how": "Easy jogging with arm circles, heel flicks, high knees, side steps and short shuttle runs, building up gradually before bowling.",
-         "sets": 1,
-         "reps": "5 to 10 minutes",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. The duration is a starting suggestion, not from the source.",
-         "reviewed": false
-        }
-       ]
-      },
-      {
-       "exercises": [
-        {
-         "id": "bird_dog",
-         "why": "Strengthen lower back and glutes",
-         "name": "Bird-dog",
-         "how": "On hands and knees, reach one arm and the opposite leg out until they line up with the back. Pause, return slowly, swap sides.",
-         "sets": 3,
-         "reps": "15 to 20 seconds each side",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Keep the back level; stop if it hurts.",
-         "reviewed": false
-        },
-        {
-         "id": "glute_bridge",
-         "why": "Improve hip and lower back strength",
-         "name": "Glute bridge",
-         "how": "Lie on your back, knees bent, feet flat. Push through the heels to lift the hips until shoulders, hips and knees line up. Lower slowly.",
-         "sets": 3,
-         "reps": "10 to 12",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Do not arch the lower back at the top. The dose is a starting suggestion, not from the source.",
-         "reviewed": false
-        },
-        {
-         "id": "prone_trunk_hold",
-         "why": "Strengthen lower back muscles",
-         "name": "Prone trunk-extensor hold",
-         "how": "Lie face down with the upper body lifted a little off the floor and the legs on the floor, or with the arms and legs lifted for a harder version. Hold steadily without overarching.",
-         "sets": 3,
-         "reps": "10 to 20 seconds",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if it hurts, particularly with back pain on extension. The dose is a starting suggestion, not from the source.",
-         "reviewed": false
-        },
-        {
-         "id": "calf_raise",
-         "why": "Improve ankle and calf strength",
-         "name": "Calf raise",
-         "how": "Stand on both feet, rise onto the toes, pause, lower slowly. A later step is one leg at a time.",
-         "sets": 3,
-         "reps": "12 to 15",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. The dose is a starting suggestion, not from the source.",
-         "reviewed": false
-        }
-       ]
-      },
-      {
-       "exercises": [
-        {
-         "id": "dead_bug",
-         "why": "Strengthen lower back and glutes",
-         "name": "Dead bug",
-         "how": "Lie on your back, arms up, knees at 90 degrees. Lower the opposite arm and leg slowly while the lower back stays flat on the floor.",
-         "sets": 3,
-         "reps": "15 to 20 seconds of controlled movement",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if the lower back lifts off the floor or hurts.",
-         "reviewed": false
-        },
-        {
-         "id": "hip_hinge",
-         "why": "Improve hip and lower back strength",
-         "name": "Hip hinge (bodyweight)",
-         "how": "Hands on the hips, push the hips back with the back kept in its natural curve until you feel the hamstrings stretch, then stand tall.",
-         "sets": 2,
-         "reps": "10",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Keep the back neutral; stop if it hurts. The dose is a starting suggestion, not from the source.",
-         "reviewed": false
-        },
-        {
-         "id": "nordic_hamstring",
-         "why": "Strengthen hamstring muscles",
-         "name": "Nordic hamstring",
-         "how": "Kneel with the ankles held by a partner or a fixed bar. Lean forward as slowly as you can with the body straight from the knees, catch yourself with the hands, then push back up.",
-         "sets": 1,
-         "reps": "3 repetitions, adding 1 to 2 a week up to 12 to 15",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. High-demand eccentric work: not for a bowler with a current hamstring problem.",
-         "reviewed": false
-        },
-        {
-         "id": "dynamic_warmup",
-         "why": "Prepare muscles for bowling",
-         "name": "Dynamic warm-up",
-         "how": "Easy jogging with arm circles, heel flicks, high knees, side steps and short shuttle runs, building up gradually before bowling.",
-         "sets": 1,
-         "reps": "5 to 10 minutes",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. The duration is a starting suggestion, not from the source.",
-         "reviewed": false
-        }
-       ]
-      }
-     ]
-    }
-   ],
-   "cautions": [
-    "Be aware of sudden pain over the lower ribs opposite the bowling arm, which may indicate an internal oblique injury.",
-    "Monitor and manage lumbar load to reduce the risk of bone stress changes and disc degeneration.",
-    "Incorporate exercises that strengthen the lower back, glutes, and core muscles to improve overall bowling technique and reduce injury risk."
-   ]
-  },
-  "tries": 1,
-  "source": "llm"
- },
- {
-  "clip": "lockie_furguson_delivery_05",
-  "overall": "high",
-  "score": 70,
-  "plan": {
-   "summary": "Coaching note for a cricket fast bowler",
-   "findings": [
-    {
-     "region": "lower_back",
-     "what_we_saw": "high shoulder rotation (32.8\u00b0) and high lateral flexion (46.5\u00b0)",
-     "cites": [
-      "alway2026-internal-oblique-pattern",
-      "alway2026-warning-signs"
-     ]
-    }
-   ],
-   "weeks": [
-    {
-     "week": 1,
-     "sessions": [
-      {
-       "exercises": [
-        {
-         "id": "front_plank",
-         "why": "Strengthen lower back muscles",
-         "name": "Front plank",
-         "how": "Forearms and toes on the floor, body in one straight line from head to heels. Hold without letting the hips sag or rise, then rest.",
-         "sets": 3,
-         "reps": "15 to 20 seconds",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if it causes back pain.",
          "reviewed": false
         },
         {
@@ -646,23 +369,13 @@
          "reviewed": false
         },
         {
-         "id": "pallof_press",
-         "why": "Improve rotational strength",
-         "name": "Pallof press (anti-rotation)",
-         "how": "Stand side-on to a cable or band anchored at chest height. Hold the handle at the chest, press it straight out and resist being turned, then return.",
+         "id": "bird_dog",
+         "why": "Improve balance and stability",
+         "name": "Bird-dog",
+         "how": "On hands and knees, reach one arm and the opposite leg out until they line up with the back. Pause, return slowly, swap sides.",
          "sets": 3,
-         "reps": "8 to 10 each side",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Needs a band or cable. The dose is a starting suggestion, not from the source.",
-         "reviewed": false
-        },
-        {
-         "id": "dynamic_warmup",
-         "why": "Preparation for bowling",
-         "name": "Dynamic warm-up",
-         "how": "Easy jogging with arm circles, heel flicks, high knees, side steps and short shuttle runs, building up gradually before bowling.",
-         "sets": 1,
-         "reps": "5 to 10 minutes",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. The duration is a starting suggestion, not from the source.",
+         "reps": "15 to 20 seconds each side",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Keep the back level; stop if it hurts.",
          "reviewed": false
         }
        ]
@@ -670,18 +383,8 @@
       {
        "exercises": [
         {
-         "id": "side_plank",
-         "why": "Strengthen lower back muscles",
-         "name": "Side plank",
-         "how": "Lie on one side, forearm under the shoulder, lift the hips so the body is in a straight line. Hold, then swap sides.",
-         "sets": 3,
-         "reps": "15 to 20 seconds each side",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if it causes back or shoulder pain.",
-         "reviewed": false
-        },
-        {
          "id": "dead_bug",
-         "why": "Strengthen core muscles",
+         "why": "Strengthen lower back and core muscles",
          "name": "Dead bug",
          "how": "Lie on your back, arms up, knees at 90 degrees. Lower the opposite arm and leg slowly while the lower back stays flat on the floor.",
          "sets": 3,
@@ -700,40 +403,6 @@
          "reviewed": false
         },
         {
-         "id": "dynamic_warmup",
-         "why": "Preparation for bowling",
-         "name": "Dynamic warm-up",
-         "how": "Easy jogging with arm circles, heel flicks, high knees, side steps and short shuttle runs, building up gradually before bowling.",
-         "sets": 1,
-         "reps": "5 to 10 minutes",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. The duration is a starting suggestion, not from the source.",
-         "reviewed": false
-        }
-       ]
-      },
-      {
-       "exercises": [
-        {
-         "id": "bird_dog",
-         "why": "Strengthen lower back muscles",
-         "name": "Bird-dog",
-         "how": "On hands and knees, reach one arm and the opposite leg out until they line up with the back. Pause, return slowly, swap sides.",
-         "sets": 3,
-         "reps": "15 to 20 seconds each side",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Keep the back level; stop if it hurts.",
-         "reviewed": false
-        },
-        {
-         "id": "glute_bridge",
-         "why": "Strengthen glutes and lower back muscles",
-         "name": "Glute bridge",
-         "how": "Lie on your back, knees bent, feet flat. Push through the heels to lift the hips until shoulders, hips and knees line up. Lower slowly.",
-         "sets": 3,
-         "reps": "10 to 12",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Do not arch the lower back at the top. The dose is a starting suggestion, not from the source.",
-         "reviewed": false
-        },
-        {
          "id": "nordic_hamstring",
          "why": "Strengthen hamstring muscles",
          "name": "Nordic hamstring",
@@ -741,55 +410,6 @@
          "sets": 1,
          "reps": "3 repetitions, adding 1 to 2 a week up to 12 to 15",
          "cautions": "Coach/physio supervised; not proven to prevent injury. High-demand eccentric work: not for a bowler with a current hamstring problem.",
-         "reviewed": false
-        },
-        {
-         "id": "dynamic_warmup",
-         "why": "Preparation for bowling",
-         "name": "Dynamic warm-up",
-         "how": "Easy jogging with arm circles, heel flicks, high knees, side steps and short shuttle runs, building up gradually before bowling.",
-         "sets": 1,
-         "reps": "5 to 10 minutes",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. The duration is a starting suggestion, not from the source.",
-         "reviewed": false
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "week": 2,
-     "sessions": [
-      {
-       "exercises": [
-        {
-         "id": "front_plank",
-         "why": "Strengthen lower back muscles",
-         "name": "Front plank",
-         "how": "Forearms and toes on the floor, body in one straight line from head to heels. Hold without letting the hips sag or rise, then rest.",
-         "sets": 3,
-         "reps": "15 to 20 seconds",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if it causes back pain.",
-         "reviewed": false
-        },
-        {
-         "id": "abdominal_drawing_in",
-         "why": "Strengthen core muscles",
-         "name": "Abdominal drawing-in with neutral spine",
-         "how": "On your back with knees bent, gently draw the lower belly up and in as if hollowing it, keep breathing normally and keep the back in its natural curve. This is a gentle contraction, not a hard brace.",
-         "sets": 2,
-         "reps": "10 holds of up to 10 seconds",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. The papers teach this with a therapist; the dose here is a starting suggestion, not from the source.",
-         "reviewed": false
-        },
-        {
-         "id": "pallof_press",
-         "why": "Improve rotational strength",
-         "name": "Pallof press (anti-rotation)",
-         "how": "Stand side-on to a cable or band anchored at chest height. Hold the handle at the chest, press it straight out and resist being turned, then return.",
-         "sets": 3,
-         "reps": "8 to 10 each side",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Needs a band or cable. The dose is a starting suggestion, not from the source.",
          "reviewed": false
         },
         {
@@ -807,6 +427,55 @@
       {
        "exercises": [
         {
+         "id": "glute_bridge",
+         "why": "Strengthen gluteal muscles",
+         "name": "Glute bridge",
+         "how": "Lie on your back, knees bent, feet flat. Push through the heels to lift the hips until shoulders, hips and knees line up. Lower slowly.",
+         "sets": 3,
+         "reps": "10 to 12",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Do not arch the lower back at the top. The dose is a starting suggestion, not from the source.",
+         "reviewed": false
+        },
+        {
+         "id": "hip_hinge",
+         "why": "Strengthen hip muscles",
+         "name": "Hip hinge (bodyweight)",
+         "how": "Hands on the hips, push the hips back with the back kept in its natural curve until you feel the hamstrings stretch, then stand tall.",
+         "sets": 2,
+         "reps": "10",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Keep the back neutral; stop if it hurts. The dose is a starting suggestion, not from the source.",
+         "reviewed": false
+        },
+        {
+         "id": "split_squat",
+         "why": "Strengthen quadriceps and hamstring muscles",
+         "name": "Split squat",
+         "how": "Step one foot forward. Lower the back knee towards the floor with the front knee over the middle of the foot, then stand.",
+         "sets": 3,
+         "reps": "8 to 10 each leg",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Keep the front heel down; use a smaller range if the knee hurts. The dose is a starting suggestion, not from the source.",
+         "reviewed": false
+        },
+        {
+         "id": "single_leg_ball_balance",
+         "why": "Improve balance and stability",
+         "name": "Single-leg balance with ball catch",
+         "how": "Stand on one leg with a soft knee and catch and return a ball thrown by a partner, keeping the standing knee over the foot.",
+         "sets": 1,
+         "reps": "10 to 15 catches each leg",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if the knee or ankle hurts.",
+         "reviewed": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "week": 2,
+     "sessions": [
+      {
+       "exercises": [
+        {
          "id": "side_plank",
          "why": "Strengthen lower back muscles",
          "name": "Side plank",
@@ -817,13 +486,47 @@
          "reviewed": false
         },
         {
-         "id": "dead_bug",
-         "why": "Strengthen core muscles",
-         "name": "Dead bug",
-         "how": "Lie on your back, arms up, knees at 90 degrees. Lower the opposite arm and leg slowly while the lower back stays flat on the floor.",
+         "id": "closed_chain_squat",
+         "why": "Strengthen quadriceps and hamstring muscles",
+         "name": "Bodyweight squat to a box",
+         "how": "Stand in front of a bench, sit back and down to touch it lightly, then stand. Keep the knees over the middle of the feet.",
          "sets": 3,
-         "reps": "15 to 20 seconds of controlled movement",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if the lower back lifts off the floor or hurts.",
+         "reps": "10",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Use a smaller range if the front of the knee hurts. The dose is a starting suggestion, not from the source.",
+         "reviewed": false
+        },
+        {
+         "id": "calf_raise",
+         "why": "Strengthen calf muscles",
+         "name": "Calf raise",
+         "how": "Stand on both feet, rise onto the toes, pause, lower slowly. A later step is one leg at a time.",
+         "sets": 3,
+         "reps": "12 to 15",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. The dose is a starting suggestion, not from the source.",
+         "reviewed": false
+        },
+        {
+         "id": "knee_to_wall_stretch",
+         "why": "Improve flexibility",
+         "name": "Ankle dorsiflexion (knee-to-wall) stretch",
+         "how": "Face a wall with the toes a hand's width away. Keep the heel down and push the knee forward to touch the wall. Move the foot further back as the range improves.",
+         "sets": 2,
+         "reps": "10 each ankle",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if there is pinching pain at the back of the ankle. The dose is a starting suggestion, not from the source.",
+         "reviewed": false
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "id": "dynamic_warmup",
+         "why": "Improve flexibility and mobility",
+         "name": "Dynamic warm-up",
+         "how": "Easy jogging with arm circles, heel flicks, high knees, side steps and short shuttle runs, building up gradually before bowling.",
+         "sets": 1,
+         "reps": "5 to 10 minutes",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. The duration is a starting suggestion, not from the source.",
          "reviewed": false
         },
         {
@@ -837,13 +540,149 @@
          "reviewed": false
         },
         {
-         "id": "split_squat",
-         "why": "Strengthen quadriceps muscles",
-         "name": "Split squat",
-         "how": "Step one foot forward. Lower the back knee towards the floor with the front knee over the middle of the foot, then stand.",
+         "id": "pallof_press",
+         "why": "Improve rotational control",
+         "name": "Pallof press (anti-rotation)",
+         "how": "Stand side-on to a cable or band anchored at chest height. Hold the handle at the chest, press it straight out and resist being turned, then return.",
          "sets": 3,
-         "reps": "8 to 10 each leg",
-         "cautions": "Coach/physio supervised; not proven to prevent injury. Keep the front heel down; use a smaller range if the knee hurts. The dose is a starting suggestion, not from the source.",
+         "reps": "8 to 10 each side",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Needs a band or cable. The dose is a starting suggestion, not from the source.",
+         "reviewed": false
+        },
+        {
+         "id": "abdominal_drawing_in",
+         "why": "Strengthen core muscles",
+         "name": "Abdominal drawing-in with neutral spine",
+         "how": "On your back with knees bent, gently draw the lower belly up and in as if hollowing it, keep breathing normally and keep the back in its natural curve. This is a gentle contraction, not a hard brace.",
+         "sets": 2,
+         "reps": "10 holds of up to 10 seconds",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. The papers teach this with a therapist; the dose here is a starting suggestion, not from the source.",
+         "reviewed": false
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "id": "dead_bug",
+         "why": "Strengthen lower back and core muscles",
+         "name": "Dead bug",
+         "how": "Lie on your back, arms up, knees at 90 degrees. Lower the opposite arm and leg slowly while the lower back stays flat on the floor.",
+         "sets": 3,
+         "reps": "15 to 20 seconds of controlled movement",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if the lower back lifts off the floor or hurts.",
+         "reviewed": false
+        },
+        {
+         "id": "bird_dog",
+         "why": "Improve balance and stability",
+         "name": "Bird-dog",
+         "how": "On hands and knees, reach one arm and the opposite leg out until they line up with the back. Pause, return slowly, swap sides.",
+         "sets": 3,
+         "reps": "15 to 20 seconds each side",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Keep the back level; stop if it hurts.",
+         "reviewed": false
+        },
+        {
+         "id": "nordic_hamstring",
+         "why": "Strengthen hamstring muscles",
+         "name": "Nordic hamstring",
+         "how": "Kneel with the ankles held by a partner or a fixed bar. Lean forward as slowly as you can with the body straight from the knees, catch yourself with the hands, then push back up.",
+         "sets": 1,
+         "reps": "3 repetitions, adding 1 to 2 a week up to 12 to 15",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. High-demand eccentric work: not for a bowler with a current hamstring problem.",
+         "reviewed": false
+        },
+        {
+         "id": "copenhagen_adductor",
+         "why": "Strengthen adductor muscles",
+         "name": "Copenhagen adductor",
+         "how": "Side-lying with the top leg supported on a bench or a partner, lift the bottom leg up to meet it, then lower under control. Progress from the side-lying adduction first.",
+         "sets": 1,
+         "reps": "4 rising to 12 each leg",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if it causes groin pain.",
+         "reviewed": false
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "cautions": [
+    "Some levels are relative to your own data (percentiles), not sourced cut-offs",
+    "Frame rate below 50: event timing is coarse"
+   ]
+  }
+ },
+ {
+  "clip": "lockie_furguson_delivery_05",
+  "overall": "high",
+  "score": 70,
+  "tries": 1,
+  "source": "llm",
+  "plan": {
+   "summary": "Coaching note for a cricket fast bowler",
+   "findings": [
+    {
+     "region": "lower_back",
+     "what_we_saw": "High shoulder rotation (32.8\u00b0) and high lateral flexion (46.5\u00b0)",
+     "cites": [
+      "alway2026-internal-oblique-pattern",
+      "morton2014-disc-effects"
+     ]
+    },
+    {
+     "region": "lower_back",
+     "what_we_saw": "Low shoulder counter-rotation (11.9\u00b0)",
+     "cites": [
+      "morton2014-disc-effects"
+     ]
+    }
+   ],
+   "weeks": [
+    {
+     "week": 1,
+     "sessions": [
+      {
+       "exercises": [
+        {
+         "id": "front_plank",
+         "why": "Strengthen lower back muscles",
+         "name": "Front plank",
+         "how": "Forearms and toes on the floor, body in one straight line from head to heels. Hold without letting the hips sag or rise, then rest.",
+         "sets": 3,
+         "reps": "15 to 20 seconds",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if it causes back pain.",
+         "reviewed": false
+        },
+        {
+         "id": "abdominal_drawing_in",
+         "why": "Strengthen core muscles",
+         "name": "Abdominal drawing-in with neutral spine",
+         "how": "On your back with knees bent, gently draw the lower belly up and in as if hollowing it, keep breathing normally and keep the back in its natural curve. This is a gentle contraction, not a hard brace.",
+         "sets": 2,
+         "reps": "10 holds of up to 10 seconds",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. The papers teach this with a therapist; the dose here is a starting suggestion, not from the source.",
+         "reviewed": false
+        },
+        {
+         "id": "pallof_press",
+         "why": "Improve rotational stability",
+         "name": "Pallof press (anti-rotation)",
+         "how": "Stand side-on to a cable or band anchored at chest height. Hold the handle at the chest, press it straight out and resist being turned, then return.",
+         "sets": 3,
+         "reps": "8 to 10 each side",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Needs a band or cable. The dose is a starting suggestion, not from the source.",
+         "reviewed": false
+        },
+        {
+         "id": "dynamic_warmup",
+         "why": "Prepare muscles for bowling",
+         "name": "Dynamic warm-up",
+         "how": "Easy jogging with arm circles, heel flicks, high knees, side steps and short shuttle runs, building up gradually before bowling.",
+         "sets": 1,
+         "reps": "5 to 10 minutes",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. The duration is a starting suggestion, not from the source.",
          "reviewed": false
         }
        ]
@@ -852,7 +691,7 @@
        "exercises": [
         {
          "id": "bird_dog",
-         "why": "Strengthen lower back muscles",
+         "why": "Strengthen lower back and core muscles",
          "name": "Bird-dog",
          "how": "On hands and knees, reach one arm and the opposite leg out until they line up with the back. Pause, return slowly, swap sides.",
          "sets": 3,
@@ -871,6 +710,50 @@
          "reviewed": false
         },
         {
+         "id": "prone_trunk_hold",
+         "why": "Strengthen lower back muscles",
+         "name": "Prone trunk-extensor hold",
+         "how": "Lie face down with the upper body lifted a little off the floor and the legs on the floor, or with the arms and legs lifted for a harder version. Hold steadily without overarching.",
+         "sets": 3,
+         "reps": "10 to 20 seconds",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if it hurts, particularly with back pain on extension. The dose is a starting suggestion, not from the source.",
+         "reviewed": false
+        },
+        {
+         "id": "calf_raise",
+         "why": "Strengthen calf muscles",
+         "name": "Calf raise",
+         "how": "Stand on both feet, rise onto the toes, pause, lower slowly. A later step is one leg at a time.",
+         "sets": 3,
+         "reps": "12 to 15",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. The dose is a starting suggestion, not from the source.",
+         "reviewed": false
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "id": "dead_bug",
+         "why": "Strengthen lower back and core muscles",
+         "name": "Dead bug",
+         "how": "Lie on your back, arms up, knees at 90 degrees. Lower the opposite arm and leg slowly while the lower back stays flat on the floor.",
+         "sets": 3,
+         "reps": "15 to 20 seconds of controlled movement",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if the lower back lifts off the floor or hurts.",
+         "reviewed": false
+        },
+        {
+         "id": "hip_hinge",
+         "why": "Strengthen glutes and lower back muscles",
+         "name": "Hip hinge (bodyweight)",
+         "how": "Hands on the hips, push the hips back with the back kept in its natural curve until you feel the hamstrings stretch, then stand tall.",
+         "sets": 2,
+         "reps": "10",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Keep the back neutral; stop if it hurts. The dose is a starting suggestion, not from the source.",
+         "reviewed": false
+        },
+        {
          "id": "nordic_hamstring",
          "why": "Strengthen hamstring muscles",
          "name": "Nordic hamstring",
@@ -881,8 +764,57 @@
          "reviewed": false
         },
         {
+         "id": "closed_chain_squat",
+         "why": "Strengthen leg muscles",
+         "name": "Bodyweight squat to a box",
+         "how": "Stand in front of a bench, sit back and down to touch it lightly, then stand. Keep the knees over the middle of the feet.",
+         "sets": 3,
+         "reps": "10",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Use a smaller range if the front of the knee hurts. The dose is a starting suggestion, not from the source.",
+         "reviewed": false
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "week": 2,
+     "sessions": [
+      {
+       "exercises": [
+        {
+         "id": "side_plank",
+         "why": "Strengthen lower back muscles",
+         "name": "Side plank",
+         "how": "Lie on one side, forearm under the shoulder, lift the hips so the body is in a straight line. Hold, then swap sides.",
+         "sets": 3,
+         "reps": "15 to 20 seconds each side",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if it causes back or shoulder pain.",
+         "reviewed": false
+        },
+        {
+         "id": "abdominal_drawing_in",
+         "why": "Strengthen core muscles",
+         "name": "Abdominal drawing-in with neutral spine",
+         "how": "On your back with knees bent, gently draw the lower belly up and in as if hollowing it, keep breathing normally and keep the back in its natural curve. This is a gentle contraction, not a hard brace.",
+         "sets": 2,
+         "reps": "10 holds of up to 10 seconds",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. The papers teach this with a therapist; the dose here is a starting suggestion, not from the source.",
+         "reviewed": false
+        },
+        {
+         "id": "pallof_press",
+         "why": "Improve rotational stability",
+         "name": "Pallof press (anti-rotation)",
+         "how": "Stand side-on to a cable or band anchored at chest height. Hold the handle at the chest, press it straight out and resist being turned, then return.",
+         "sets": 3,
+         "reps": "8 to 10 each side",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Needs a band or cable. The dose is a starting suggestion, not from the source.",
+         "reviewed": false
+        },
+        {
          "id": "dynamic_warmup",
-         "why": "Preparation for bowling",
+         "why": "Prepare muscles for bowling",
          "name": "Dynamic warm-up",
          "how": "Easy jogging with arm circles, heel flicks, high knees, side steps and short shuttle runs, building up gradually before bowling.",
          "sets": 1,
@@ -891,17 +823,102 @@
          "reviewed": false
         }
        ]
+      },
+      {
+       "exercises": [
+        {
+         "id": "bird_dog",
+         "why": "Strengthen lower back and core muscles",
+         "name": "Bird-dog",
+         "how": "On hands and knees, reach one arm and the opposite leg out until they line up with the back. Pause, return slowly, swap sides.",
+         "sets": 3,
+         "reps": "15 to 20 seconds each side",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Keep the back level; stop if it hurts.",
+         "reviewed": false
+        },
+        {
+         "id": "glute_bridge",
+         "why": "Strengthen glutes and lower back muscles",
+         "name": "Glute bridge",
+         "how": "Lie on your back, knees bent, feet flat. Push through the heels to lift the hips until shoulders, hips and knees line up. Lower slowly.",
+         "sets": 3,
+         "reps": "10 to 12",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Do not arch the lower back at the top. The dose is a starting suggestion, not from the source.",
+         "reviewed": false
+        },
+        {
+         "id": "prone_trunk_hold",
+         "why": "Strengthen lower back muscles",
+         "name": "Prone trunk-extensor hold",
+         "how": "Lie face down with the upper body lifted a little off the floor and the legs on the floor, or with the arms and legs lifted for a harder version. Hold steadily without overarching.",
+         "sets": 3,
+         "reps": "10 to 20 seconds",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if it hurts, particularly with back pain on extension. The dose is a starting suggestion, not from the source.",
+         "reviewed": false
+        },
+        {
+         "id": "knee_to_wall_stretch",
+         "why": "Stretch calf muscles",
+         "name": "Ankle dorsiflexion (knee-to-wall) stretch",
+         "how": "Face a wall with the toes a hand's width away. Keep the heel down and push the knee forward to touch the wall. Move the foot further back as the range improves.",
+         "sets": 2,
+         "reps": "10 each ankle",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if there is pinching pain at the back of the ankle. The dose is a starting suggestion, not from the source.",
+         "reviewed": false
+        }
+       ]
+      },
+      {
+       "exercises": [
+        {
+         "id": "dead_bug",
+         "why": "Strengthen lower back and core muscles",
+         "name": "Dead bug",
+         "how": "Lie on your back, arms up, knees at 90 degrees. Lower the opposite arm and leg slowly while the lower back stays flat on the floor.",
+         "sets": 3,
+         "reps": "15 to 20 seconds of controlled movement",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Stop if the lower back lifts off the floor or hurts.",
+         "reviewed": false
+        },
+        {
+         "id": "hip_hinge",
+         "why": "Strengthen glutes and lower back muscles",
+         "name": "Hip hinge (bodyweight)",
+         "how": "Hands on the hips, push the hips back with the back kept in its natural curve until you feel the hamstrings stretch, then stand tall.",
+         "sets": 2,
+         "reps": "10",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Keep the back neutral; stop if it hurts. The dose is a starting suggestion, not from the source.",
+         "reviewed": false
+        },
+        {
+         "id": "nordic_hamstring",
+         "why": "Strengthen hamstring muscles",
+         "name": "Nordic hamstring",
+         "how": "Kneel with the ankles held by a partner or a fixed bar. Lean forward as slowly as you can with the body straight from the knees, catch yourself with the hands, then push back up.",
+         "sets": 1,
+         "reps": "3 repetitions, adding 1 to 2 a week up to 12 to 15",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. High-demand eccentric work: not for a bowler with a current hamstring problem.",
+         "reviewed": false
+        },
+        {
+         "id": "split_squat",
+         "why": "Strengthen leg muscles",
+         "name": "Split squat",
+         "how": "Step one foot forward. Lower the back knee towards the floor with the front knee over the middle of the foot, then stand.",
+         "sets": 3,
+         "reps": "8 to 10 each leg",
+         "cautions": "Coach/physio supervised; not proven to prevent injury. Keep the front heel down; use a smaller range if the knee hurts. The dose is a starting suggestion, not from the source.",
+         "reviewed": false
+        }
+       ]
       }
      ]
     }
    ],
    "cautions": [
-    "Be aware of sudden pain over the lower ribs opposite the bowling arm, which may indicate an internal oblique injury.",
-    "Monitor lower back rotation and lateral flexion to prevent potential injuries.",
-    "Maintain proper technique and warm-up before bowling to reduce the risk of injury."
+    "Frame rate below 50: event timing is coarse",
+    "Some levels are relative to your own data (percentiles), not sourced cut-offs"
    ]
-  },
-  "tries": 1,
-  "source": "llm"
+  }
  }
 ]

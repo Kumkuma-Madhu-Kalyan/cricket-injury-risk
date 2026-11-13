@@ -37,7 +37,7 @@ is made importable without grpc by `src/bowlrisk/rag/_chroma_compat.py`.
 ## Run
 
 ```powershell
-pytest -q                                   # 190 tests; one fails by design (see below)
+pytest -q                                   # 191 tests, 190 pass; one fails by design (see below)
 streamlit run app/streamlit_app.py          # http://localhost:8501
 ```
 
