@@ -1,44 +1,33 @@
-"""Find the deliveries in every accepted clip, using one pose model.
-
-    python scripts/extract_deliveries.py mp_heavy
-    python scripts/extract_deliveries.py mp_heavy --no-feet --back-peak highest     (other settings)
-
-Needs: accepted clips with bowler_hand (right or left) in data/manifest.csv.
-Writes: data/processed/deliveries/<clip>.json and data/processed/pose_clean/<clip>_d<k>.npz
-"""
-import sys
+"""Find the delivery and its events in every accepted clip from the cached mp_full pose (run scripts/run_pose_all.py and
+scripts/compute_camera.py first). Settings chosen in M7: camera-compensated foot speed, heel/toe foot point, last
+back-foot peak, plant_frac 0.4.
+Writes data/processed/deliveries/<clip>.json and data/processed/pose_clean/<clip>_d<k>.npz; delete a JSON to redo a clip."""
+import json
 from pathlib import Path
 
-from bowlrisk.events import batch
-from bowlrisk.ingest import manifest, video
-from bowlrisk.pose import mediapipe_runner, yolo_runner
+import numpy as np
 
-args = [a for a in sys.argv[1:] if not a.startswith("--")]
-MODEL = args[0] if args else "mp_heavy"
-SETTINGS = {"use_feet": "--no-feet" not in sys.argv,
-            "back_peak": sys.argv[sys.argv.index("--back-peak") + 1] if "--back-peak" in sys.argv else "last"}
-RUNNERS = {
-    "mp_heavy": (mediapipe_runner.run, "models/pose_landmarker_heavy.task"),
-    "mp_full": (mediapipe_runner.run, "models/pose_landmarker_full.task"),
-    "yolov8m": (yolo_runner.run, "yolov8m-pose.pt"),
-    "yolov8x": (yolo_runner.run, "yolov8x-pose.pt"),
-}
+from bowlrisk.events import pipeline
+from bowlrisk.ingest import manifest
+from bowlrisk.pose.types import PoseSeq
+
 OUT = Path("data/processed")
-
-run_model, weights = RUNNERS[MODEL]
-rows = [r for r in manifest.read("data/manifest.csv")
-        if r["accepted"] == "yes" and r["bowler_hand"] in ("right", "left")]
-print(f"{len(rows)} clips to look at with {MODEL}; settings {SETTINGS}")
+rows = [r for r in manifest.read("data/manifest.csv") if r["accepted"] == "yes" and r["bowler_hand"] in ("right", "left")]
+tot = {"clips": 0, "deliveries": 0, "bfc": 0, "ffc": 0}
 for r in rows:
-    clip_id = r["clip_id"]
-    if (OUT / "deliveries" / f"{clip_id}.json").exists():
-        continue                                                  # already done; delete the file to redo
-    path = Path("data/interim/clips") / f"{clip_id}.mp4"
-    info = video.probe(path)
-    n_frames = int(round(info.duration_s * (info.avg_fps or info.fps)))
-    runner = lambda start, stop, step, path=path: run_model(     # noqa: E731
-        path, weights, model_name=MODEL, start=start, stop=stop, step=step)
-    found = batch.extract_clip(runner, n_frames, info.avg_fps or info.fps, r["bowler_hand"], clip_id, OUT,
-                               **SETTINGS)
-    note = f" (you counted {r['deliveries_n']})" if r["deliveries_n"] else ""
-    print(f"{clip_id}: found {len(found)} deliveries{note}; flags: {[f['flags'] for f in found if f['flags']]}")
+    cid = r["clip_id"]
+    f = OUT / "deliveries" / f"{cid}.json"
+    if f.exists():
+        continue
+    raw = PoseSeq.load(OUT / "pose" / "mp_full" / f"{cid}.npz")
+    cam = np.load(OUT / "camera" / f"{cid}.npy")
+    recs = []
+    for k, cd in enumerate(pipeline.detect_cached(raw, r["bowler_hand"], cam)):
+        pf = OUT / "pose_clean" / f"{cid}_d{k}.npz"
+        cd.seq.save(pf)
+        d = cd.delivery
+        recs.append({"clip_id": cid, "bowler": r["bowler_name"], "delivery": k, "hand": r["bowler_hand"], "bfc": d.bfc,
+                     "ffc": d.ffc, "release": d.release, "flags": d.flags, "fps": raw.fps, "pose_file": str(pf)})
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(recs, indent=1), encoding="utf-8")
+    print(cid, [(x["bfc"], x["ffc"], x["release"]) for x in recs], [x["flags"] for x in recs if x["flags"]])

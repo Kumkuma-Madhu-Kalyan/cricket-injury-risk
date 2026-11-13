@@ -38,3 +38,28 @@ def process_clip(runner: Callable[..., PoseSeq], n_frames: int, fps: float, hand
             d = detect.detect_events(fine, hand, hint, use_feet=use_feet, back_peak=back_peak)
             found.append(ClipDelivery(d, fine, (start, stop)))
     return found
+
+
+def detect_cached(raw: PoseSeq, hand: str, cam: "np.ndarray | None" = None, *, use_feet: bool = True,
+                  back_peak: str = "last", overhead: float = 0.8,
+                  plant_frac: float = 0.4) -> list[ClipDelivery]:
+    """Whole-clip detection from an already computed raw pose (our clips are single deliveries of 0.5 to
+    3.5 s, so no coarse pass is needed). cam is the per-frame background shift (ingest.camera.background_shift)
+    or None. Returns one ClipDelivery per overhead peak; if the arm never gets above `overhead` torso lengths the
+    highest point of the bowling wrist is taken as the release hint and the delivery is flagged."""
+    import numpy as np
+    seq = clean(raw)
+    cam_rows = None if cam is None else cam[seq.frame_numbers.clip(0, len(cam) - 1)]
+    hints = detect.find_release_candidates(seq, hand, overhead=overhead, min_gap_s=1.0)
+    flags = []
+    if not hints:
+        h = np.nan_to_num(detect.arm_height(seq, hand), nan=-10.0)
+        hints = [int(seq.frame_numbers[int(np.argmax(h))])]
+        flags.append(f"arm below {overhead} torso lengths; used its highest point")
+    out = []
+    for hint in hints:
+        d = detect.detect_events(seq, hand, hint, use_feet=use_feet, back_peak=back_peak, cam=cam_rows,
+                                 plant_frac=plant_frac)
+        d.flags = flags + d.flags
+        out.append(ClipDelivery(d, seq, (0, seq.n_frames)))
+    return out

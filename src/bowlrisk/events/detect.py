@@ -54,8 +54,13 @@ def arm_height(seq: PoseSeq, hand: str) -> np.ndarray:
     return -(wrist[:, 1] - mid_sh[:, 1]) / torso_length(seq)       # image y points down
 
 
-def speed(track: np.ndarray, fs: float, length: float) -> np.ndarray:
-    """Speed of a (T, 2) track in torso lengths per second."""
+def speed(track: np.ndarray, fs: float, length: float, cam: np.ndarray | None = None) -> np.ndarray:
+    """Speed of a (T, 2) track in torso lengths per second.
+
+    cam (T, 2) is the background displacement per row (ingest.camera.background_shift). When given, the speed is
+    measured against the ground, so a foot planted on a panning camera's picture reads as stopped."""
+    if cam is not None:
+        track = track - np.cumsum(cam, axis=0)
     return np.linalg.norm(np.gradient(track, axis=0), axis=1) * fs / length
 
 
@@ -82,7 +87,7 @@ def _last_peak_then_plant(v: np.ndarray, lo: int, hi: int, plant_frac: float, us
 
 
 def detect_events(seq: PoseSeq, hand: str, release_hint: int, *, use_feet: bool = True,
-                  plant_frac: float = 0.25, back_peak: str = "last") -> Delivery:
+                  plant_frac: float = 0.25, back_peak: str = "last", cam: np.ndarray | None = None) -> Delivery:
     """Refine one delivery around a release hint (a frame number). Needs data at full frame rate.
 
     back_peak: "last" uses the last speed peak of the back foot before front-foot contact,
@@ -101,7 +106,7 @@ def detect_events(seq: PoseSeq, hand: str, release_hint: int, *, use_feet: bool 
     release_row = lo + int(np.argmax(h[lo:hi]))
     out = Delivery(release=int(rows[release_row]))
 
-    v_front = speed(foot_point(seq, side["front"], use_feet), fs, L)
+    v_front = speed(foot_point(seq, side["front"], use_feet), fs, L, cam)
     ffc_row = _last_peak_then_plant(v_front, max(0, release_row - sec(0.6)), min(n, release_row + sec(0.1) + 1),
                                     plant_frac, use_last=True)
     if ffc_row is None:
@@ -109,7 +114,7 @@ def detect_events(seq: PoseSeq, hand: str, release_hint: int, *, use_feet: bool 
         return out
     out.ffc = int(rows[ffc_row])
 
-    v_back = speed(foot_point(seq, side["back"], use_feet), fs, L)
+    v_back = speed(foot_point(seq, side["back"], use_feet), fs, L, cam)
     bfc_row = _last_peak_then_plant(v_back, max(0, ffc_row - sec(0.7)), max(0, ffc_row - 1),
                                     plant_frac, use_last=(back_peak == "last"))
     if bfc_row is None or bfc_row >= ffc_row:

@@ -1,37 +1,44 @@
-"""Compare detected events with the three frames you labelled per clip in M5.
-
-    python scripts/check_events.py
-
-Tries four settings (feet or ankles only; last or highest back-foot peak) on the saved
-windows and prints how far each is from your labels, in frames.
-"""
+"""Compare detected events with the three event frames chosen by eye per clip in M5 (reports/label_work/chosen_frames.json:
+back-foot contact, front-foot contact, release; each +/- 2 frames). Tries 8 settings on the 12 clips:
+camera compensation (yes/no) x foot point (heel/toe average or ankle) x back-foot peak (last or highest).
+Writes reports/event_errors.csv (one row per setting, clip, event) and reports/event_settings.csv (summary)."""
 import json
-from pathlib import Path
+import sys
 
+import numpy as np
 import pandas as pd
 
-from bowlrisk.events import detect, validate
-from bowlrisk.pose import labels
+from bowlrisk.events import pipeline
+from bowlrisk.ingest import manifest
 from bowlrisk.pose.types import PoseSeq
 
-truth = validate.truth_from_labels(labels.load("data/labels/pose_gt.json"))
-saved = {c: json.loads(p.read_text()) for c in truth if (p := Path(f"data/processed/deliveries/{c}.json")).exists()}
-print(f"{len(truth)} clips have three labelled frames; {len(saved)} have detected deliveries")
+truth = json.load(open("reports/label_work/chosen_frames.json"))
+hand = {r["clip_id"]: r["bowler_hand"] for r in manifest.read("data/manifest.csv")}
+rows = []
+for comp in (True, False):
+    for use_feet in (True, False):
+        for back_peak in ("last", "highest"):
+            for clip, (bfc, ffc, rel) in truth.items():
+                raw = PoseSeq.load(f"data/processed/pose/mp_full/{clip}.npz")
+                cam = np.load(f"data/processed/camera/{clip}.npy") if comp else None
+                found = pipeline.detect_cached(raw, hand[clip], cam, use_feet=use_feet, back_peak=back_peak)
+                best = min(found, key=lambda c: abs(c.delivery.release - rel))
+                d = best.delivery
+                for ev, true, got in (("bfc", bfc, d.bfc), ("ffc", ffc, d.ffc), ("release", rel, d.release)):
+                    rows.append({"camera_comp": comp, "use_feet": use_feet, "back_peak": back_peak, "clip_id": clip,
+                                 "event": ev, "true": true, "found": got,
+                                 "error_frames": np.nan if got is None else got - true})
+df = pd.DataFrame(rows)
+df.to_csv("reports/event_errors.csv", index=False)
 
-fps, variants = {}, {}
-for use_feet in (True, False):
-    for back_peak in ("last", "highest"):
-        records = []
-        for clip, recs in saved.items():
-            for r in recs:
-                seq = PoseSeq.load(r["pose_file"])
-                fps[clip] = seq.fps
-                d = detect.detect_events(seq, r["hand"], r["release"], use_feet=use_feet, back_peak=back_peak)
-                records.append({"clip_id": clip, "bfc": d.bfc, "ffc": d.ffc, "release": d.release})
-        variants[(use_feet, back_peak)] = validate.event_errors(records, truth, fps)
 
-for (use_feet, back_peak), errors in variants.items():
-    print(f"\nuse_feet={use_feet}  back_peak={back_peak}")
-    print(validate.summarise(errors).round(2).to_string())
-best = pd.concat({k: v.groupby("event")["error_frames"].apply(lambda e: e.abs().mean()) for k, v in variants.items()}, axis=1)
-print("\nmean absolute error in frames, by setting\n", best.round(2).to_string())
+def summ(g):
+    e = g["error_frames"]
+    return pd.Series({"n": len(e), "found": int(e.notna().sum()), "bias": e.mean(), "mean_abs": e.abs().mean(),
+                      "within1": (e.abs() <= 1).sum() / len(e), "within2": (e.abs() <= 2).sum() / len(e)})
+
+
+s = df.groupby(["camera_comp", "use_feet", "back_peak", "event"]).apply(summ, include_groups=False).round(2)
+s.to_csv("reports/event_settings.csv")
+pd.set_option("display.width", 200)
+print(s.to_string())
