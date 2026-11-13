@@ -5,8 +5,11 @@ import hashlib
 from dataclasses import dataclass
 from pathlib import Path
 
-import chromadb
-from chromadb.config import Settings
+from ._chroma_compat import ensure_chroma_importable
+
+ensure_chroma_importable()
+import chromadb  # noqa: E402
+from chromadb.config import Settings  # noqa: E402
 
 from .cards import Card
 

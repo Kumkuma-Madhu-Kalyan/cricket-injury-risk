@@ -1,0 +1,1123 @@
+[
+ {
+  "clip_id": "mustafizur_rahman_delivery_06",
+  "frame": 18,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    195.0,
+    890.0
+   ],
+   "right_shoulder": [
+    345.0,
+    895.0
+   ],
+   "left_hip": [
+    222.0,
+    1104.0
+   ],
+   "right_hip": [
+    340.0,
+    1130.0
+   ],
+   "left_knee": [
+    210.0,
+    1350.0
+   ],
+   "right_knee": [
+    320.0,
+    1290.0
+   ],
+   "left_ankle": [
+    213.0,
+    1560.0
+   ],
+   "right_ankle": [
+    285.0,
+    1405.0
+   ]
+  }
+ },
+ {
+  "clip_id": "mustafizur_rahman_delivery_06",
+  "frame": 24,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    265.0,
+    965.0
+   ],
+   "right_shoulder": [
+    405.0,
+    960.0
+   ],
+   "left_hip": [
+    240.0,
+    1260.0
+   ],
+   "right_hip": [
+    373.0,
+    1273.0
+   ],
+   "left_knee": [
+    245.0,
+    1460.0
+   ],
+   "right_knee": [
+    345.0,
+    1440.0
+   ],
+   "left_ankle": [
+    275.0,
+    1640.0
+   ],
+   "right_ankle": [
+    335.0,
+    1615.0
+   ]
+  }
+ },
+ {
+  "clip_id": "mustafizur_rahman_delivery_06",
+  "frame": 26,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    310.0,
+    905.0
+   ],
+   "right_shoulder": [
+    480.0,
+    1070.0
+   ],
+   "left_hip": [
+    267.0,
+    1245.0
+   ],
+   "right_hip": [
+    433.0,
+    1252.0
+   ],
+   "left_knee": [
+    250.0,
+    1460.0
+   ],
+   "right_knee": [
+    330.0,
+    1450.0
+   ],
+   "left_ankle": [
+    285.0,
+    1655.0
+   ],
+   "right_ankle": [
+    345.0,
+    1670.0
+   ]
+  }
+ },
+ {
+  "clip_id": "josh_hazlewood_delivery_03",
+  "frame": 12,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    426.0,
+    636.0
+   ],
+   "right_shoulder": [
+    565.0,
+    655.0
+   ],
+   "left_hip": [
+    390.0,
+    1000.0
+   ],
+   "right_hip": [
+    490.0,
+    1000.0
+   ],
+   "right_knee": [
+    488.0,
+    1215.0
+   ],
+   "right_ankle": [
+    470.0,
+    1420.0
+   ]
+  }
+ },
+ {
+  "clip_id": "josh_hazlewood_delivery_03",
+  "frame": 17,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    360.0,
+    707.0
+   ],
+   "right_shoulder": [
+    502.0,
+    687.0
+   ],
+   "left_hip": [
+    436.0,
+    1020.0
+   ],
+   "right_hip": [
+    558.0,
+    1006.0
+   ],
+   "left_knee": [
+    455.0,
+    1200.0
+   ],
+   "right_knee": [
+    590.0,
+    1235.0
+   ],
+   "left_ankle": [
+    472.0,
+    1385.0
+   ],
+   "right_ankle": [
+    518.0,
+    1450.0
+   ]
+  }
+ },
+ {
+  "clip_id": "josh_hazlewood_delivery_03",
+  "frame": 20,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    365.0,
+    790.0
+   ],
+   "right_shoulder": [
+    478.0,
+    696.0
+   ],
+   "left_hip": [
+    478.0,
+    1050.0
+   ],
+   "right_hip": [
+    626.0,
+    1042.0
+   ],
+   "left_knee": [
+    478.0,
+    1270.0
+   ],
+   "right_knee": [
+    590.0,
+    1320.0
+   ],
+   "left_ankle": [
+    486.0,
+    1490.0
+   ],
+   "right_ankle": [
+    575.0,
+    1440.0
+   ]
+  }
+ },
+ {
+  "clip_id": "sam_curran_delivery_06",
+  "frame": 22,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    311.0,
+    1110.0
+   ],
+   "right_shoulder": [
+    480.0,
+    1086.0
+   ],
+   "left_hip": [
+    342.0,
+    1399.0
+   ],
+   "right_hip": [
+    467.0,
+    1405.0
+   ],
+   "left_knee": [
+    335.0,
+    1590.0
+   ],
+   "right_knee": [
+    420.0,
+    1540.0
+   ],
+   "left_ankle": [
+    361.0,
+    1736.0
+   ],
+   "right_ankle": [
+    436.0,
+    1649.0
+   ]
+  }
+ },
+ {
+  "clip_id": "sam_curran_delivery_06",
+  "frame": 27,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    322.0,
+    1108.0
+   ],
+   "right_shoulder": [
+    430.0,
+    1110.0
+   ],
+   "left_hip": [
+    325.0,
+    1439.0
+   ],
+   "right_hip": [
+    426.0,
+    1439.0
+   ]
+  }
+ },
+ {
+  "clip_id": "sam_curran_delivery_06",
+  "frame": 30,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    322.0,
+    1145.0
+   ],
+   "right_shoulder": [
+    445.0,
+    1160.0
+   ],
+   "left_hip": [
+    237.0,
+    1470.0
+   ],
+   "right_hip": [
+    354.0,
+    1489.0
+   ]
+  }
+ },
+ {
+  "clip_id": "wahab_riaz_delivery_02",
+  "frame": 6,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    350.0,
+    745.0
+   ],
+   "right_shoulder": [
+    505.0,
+    730.0
+   ],
+   "left_hip": [
+    413.0,
+    1034.0
+   ],
+   "right_hip": [
+    572.0,
+    1034.0
+   ]
+  }
+ },
+ {
+  "clip_id": "wahab_riaz_delivery_02",
+  "frame": 12,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    338.0,
+    848.0
+   ],
+   "right_shoulder": [
+    481.0,
+    863.0
+   ],
+   "left_hip": [
+    283.0,
+    1179.0
+   ],
+   "right_hip": [
+    473.0,
+    1179.0
+   ],
+   "left_ankle": [
+    330.0,
+    1565.0
+   ],
+   "right_ankle": [
+    410.0,
+    1545.0
+   ]
+  }
+ },
+ {
+  "clip_id": "wahab_riaz_delivery_02",
+  "frame": 15,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    270.0,
+    850.0
+   ],
+   "right_shoulder": [
+    440.0,
+    860.0
+   ],
+   "left_hip": [
+    225.0,
+    1180.0
+   ],
+   "right_hip": [
+    444.0,
+    1185.0
+   ]
+  }
+ },
+ {
+  "clip_id": "chris_woakes_delivery_01",
+  "frame": 28,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    625.0,
+    830.0
+   ],
+   "right_shoulder": [
+    795.0,
+    905.0
+   ],
+   "left_hip": [
+    630.0,
+    1215.0
+   ],
+   "right_hip": [
+    770.0,
+    1230.0
+   ],
+   "right_knee": [
+    745.0,
+    1455.0
+   ],
+   "right_ankle": [
+    690.0,
+    1620.0
+   ]
+  }
+ },
+ {
+  "clip_id": "chris_woakes_delivery_01",
+  "frame": 33,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    610.0,
+    945.0
+   ],
+   "right_shoulder": [
+    780.0,
+    925.0
+   ],
+   "left_hip": [
+    670.0,
+    1250.0
+   ],
+   "right_hip": [
+    822.0,
+    1250.0
+   ],
+   "left_knee": [
+    690.0,
+    1500.0
+   ],
+   "right_knee": [
+    790.0,
+    1500.0
+   ],
+   "left_ankle": [
+    690.0,
+    1670.0
+   ],
+   "right_ankle": [
+    745.0,
+    1690.0
+   ]
+  }
+ },
+ {
+  "clip_id": "chris_woakes_delivery_01",
+  "frame": 36,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    600.0,
+    1070.0
+   ],
+   "right_shoulder": [
+    770.0,
+    905.0
+   ],
+   "left_hip": [
+    680.0,
+    1250.0
+   ],
+   "right_hip": [
+    880.0,
+    1260.0
+   ],
+   "left_knee": [
+    700.0,
+    1520.0
+   ],
+   "right_knee": [
+    825.0,
+    1500.0
+   ],
+   "left_ankle": [
+    700.0,
+    1735.0
+   ],
+   "right_ankle": [
+    790.0,
+    1710.0
+   ]
+  }
+ },
+ {
+  "clip_id": "dale_steyn_delivery_01",
+  "frame": 12,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    575.0,
+    653.0
+   ],
+   "right_shoulder": [
+    760.0,
+    632.0
+   ],
+   "left_hip": [
+    565.0,
+    1127.0
+   ],
+   "right_hip": [
+    730.0,
+    1148.0
+   ],
+   "right_knee": [
+    688.0,
+    1426.0
+   ],
+   "right_ankle": [
+    699.0,
+    1663.0
+   ]
+  }
+ },
+ {
+  "clip_id": "dale_steyn_delivery_01",
+  "frame": 17,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    536.0,
+    802.0
+   ],
+   "right_shoulder": [
+    747.0,
+    811.0
+   ],
+   "left_hip": [
+    607.0,
+    1293.0
+   ],
+   "right_hip": [
+    747.0,
+    1302.0
+   ],
+   "left_ankle": [
+    595.0,
+    1760.0
+   ],
+   "right_ankle": [
+    750.0,
+    1765.0
+   ]
+  }
+ },
+ {
+  "clip_id": "dale_steyn_delivery_01",
+  "frame": 19,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    470.0,
+    990.0
+   ],
+   "right_shoulder": [
+    690.0,
+    840.0
+   ],
+   "left_hip": [
+    549.0,
+    1425.0
+   ],
+   "right_hip": [
+    717.0,
+    1446.0
+   ],
+   "left_knee": [
+    650.0,
+    1630.0
+   ],
+   "left_ankle": [
+    675.0,
+    1820.0
+   ]
+  }
+ },
+ {
+  "clip_id": "shaheen_afridi_delivery_06",
+  "frame": 15,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    420.0,
+    470.0
+   ],
+   "right_shoulder": [
+    615.0,
+    455.0
+   ],
+   "left_hip": [
+    435.0,
+    860.0
+   ],
+   "right_hip": [
+    610.0,
+    850.0
+   ],
+   "left_knee": [
+    378.0,
+    1160.0
+   ],
+   "right_knee": [
+    470.0,
+    1180.0
+   ],
+   "left_ankle": [
+    366.0,
+    1432.0
+   ],
+   "right_ankle": [
+    483.0,
+    1442.0
+   ]
+  }
+ },
+ {
+  "clip_id": "shaheen_afridi_delivery_06",
+  "frame": 20,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    482.0,
+    455.0
+   ],
+   "right_shoulder": [
+    642.0,
+    466.0
+   ],
+   "left_hip": [
+    465.0,
+    960.0
+   ],
+   "right_hip": [
+    630.0,
+    975.0
+   ],
+   "left_knee": [
+    445.0,
+    1300.0
+   ],
+   "left_ankle": [
+    500.0,
+    1525.0
+   ]
+  }
+ },
+ {
+  "clip_id": "shaheen_afridi_delivery_06",
+  "frame": 23,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    555.0,
+    495.0
+   ],
+   "right_shoulder": [
+    700.0,
+    470.0
+   ],
+   "left_hip": [
+    461.0,
+    998.0
+   ],
+   "right_hip": [
+    623.0,
+    968.0
+   ]
+  }
+ },
+ {
+  "clip_id": "mohammed_shami_delivery_04",
+  "frame": 9,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    590.0,
+    625.0
+   ],
+   "right_shoulder": [
+    745.0,
+    680.0
+   ],
+   "left_hip": [
+    575.0,
+    1040.0
+   ],
+   "right_hip": [
+    720.0,
+    1040.0
+   ],
+   "right_knee": [
+    731.0,
+    1264.0
+   ],
+   "right_ankle": [
+    632.0,
+    1433.0
+   ]
+  }
+ },
+ {
+  "clip_id": "mohammed_shami_delivery_04",
+  "frame": 12,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    561.0,
+    691.0
+   ],
+   "right_shoulder": [
+    717.0,
+    691.0
+   ],
+   "left_hip": [
+    620.0,
+    1015.0
+   ],
+   "right_hip": [
+    776.0,
+    1015.0
+   ],
+   "left_knee": [
+    665.0,
+    1230.0
+   ],
+   "right_knee": [
+    762.0,
+    1240.0
+   ],
+   "left_ankle": [
+    687.0,
+    1380.0
+   ],
+   "right_ankle": [
+    754.0,
+    1425.0
+   ]
+  }
+ },
+ {
+  "clip_id": "mohammed_shami_delivery_04",
+  "frame": 14,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    575.0,
+    740.0
+   ],
+   "right_shoulder": [
+    696.0,
+    623.0
+   ],
+   "left_hip": [
+    610.0,
+    1086.0
+   ],
+   "right_hip": [
+    791.0,
+    1076.0
+   ],
+   "left_knee": [
+    667.0,
+    1246.0
+   ],
+   "right_knee": [
+    790.0,
+    1240.0
+   ],
+   "left_ankle": [
+    705.0,
+    1378.0
+   ]
+  }
+ },
+ {
+  "clip_id": "dj_bravo_delivery_01",
+  "frame": 15,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    545.0,
+    700.0
+   ],
+   "right_shoulder": [
+    725.0,
+    735.0
+   ],
+   "left_hip": [
+    525.0,
+    1051.0
+   ],
+   "right_hip": [
+    674.0,
+    1057.0
+   ],
+   "left_knee": [
+    606.0,
+    1160.0
+   ],
+   "right_knee": [
+    688.0,
+    1260.0
+   ],
+   "left_ankle": [
+    588.0,
+    1225.0
+   ],
+   "right_ankle": [
+    665.0,
+    1400.0
+   ]
+  }
+ },
+ {
+  "clip_id": "dj_bravo_delivery_01",
+  "frame": 20,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    580.0,
+    730.0
+   ],
+   "right_shoulder": [
+    715.0,
+    740.0
+   ],
+   "left_hip": [
+    532.0,
+    1078.0
+   ],
+   "right_hip": [
+    665.0,
+    1087.0
+   ],
+   "left_knee": [
+    590.0,
+    1270.0
+   ],
+   "right_knee": [
+    715.0,
+    1215.0
+   ],
+   "left_ankle": [
+    625.0,
+    1450.0
+   ],
+   "right_ankle": [
+    773.0,
+    1328.0
+   ]
+  }
+ },
+ {
+  "clip_id": "dj_bravo_delivery_01",
+  "frame": 23,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    551.0,
+    764.0
+   ],
+   "right_shoulder": [
+    714.0,
+    750.0
+   ],
+   "left_hip": [
+    586.0,
+    1105.0
+   ],
+   "right_hip": [
+    735.0,
+    1090.0
+   ]
+  }
+ },
+ {
+  "clip_id": "lasith_malinga_delivery_02",
+  "frame": 18,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    532.0,
+    796.0
+   ],
+   "right_shoulder": [
+    640.0,
+    800.0
+   ],
+   "left_hip": [
+    564.0,
+    1078.0
+   ],
+   "right_hip": [
+    676.0,
+    1071.0
+   ]
+  }
+ },
+ {
+  "clip_id": "lasith_malinga_delivery_02",
+  "frame": 23,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    530.0,
+    825.0
+   ],
+   "right_shoulder": [
+    635.0,
+    830.0
+   ],
+   "left_hip": [
+    540.0,
+    1187.0
+   ],
+   "right_hip": [
+    659.0,
+    1193.0
+   ]
+  }
+ },
+ {
+  "clip_id": "lasith_malinga_delivery_02",
+  "frame": 26,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    614.0,
+    901.0
+   ],
+   "right_shoulder": [
+    503.0,
+    956.0
+   ],
+   "left_hip": [
+    628.0,
+    1177.0
+   ],
+   "right_hip": [
+    524.0,
+    1177.0
+   ]
+  }
+ },
+ {
+  "clip_id": "haris_rauf_delivery_01",
+  "frame": 20,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    606.0,
+    835.0
+   ],
+   "right_shoulder": [
+    742.0,
+    835.0
+   ],
+   "left_hip": [
+    581.0,
+    1229.0
+   ],
+   "right_hip": [
+    722.0,
+    1229.0
+   ],
+   "left_knee": [
+    635.0,
+    1490.0
+   ],
+   "right_knee": [
+    700.0,
+    1490.0
+   ],
+   "left_ankle": [
+    635.0,
+    1735.0
+   ],
+   "right_ankle": [
+    690.0,
+    1745.0
+   ]
+  }
+ },
+ {
+  "clip_id": "haris_rauf_delivery_01",
+  "frame": 24,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    602.0,
+    868.0
+   ],
+   "right_shoulder": [
+    728.0,
+    868.0
+   ],
+   "left_hip": [
+    592.0,
+    1266.0
+   ],
+   "right_hip": [
+    723.0,
+    1266.0
+   ],
+   "left_knee": [
+    618.0,
+    1500.0
+   ],
+   "right_knee": [
+    722.0,
+    1405.0
+   ],
+   "left_ankle": [
+    628.0,
+    1740.0
+   ],
+   "right_ankle": [
+    735.0,
+    1575.0
+   ]
+  }
+ },
+ {
+  "clip_id": "haris_rauf_delivery_01",
+  "frame": 27,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    536.0,
+    1023.0
+   ],
+   "right_shoulder": [
+    671.0,
+    969.0
+   ],
+   "left_hip": [
+    609.0,
+    1312.0
+   ],
+   "right_hip": [
+    726.0,
+    1324.0
+   ],
+   "left_knee": [
+    635.0,
+    1530.0
+   ],
+   "right_knee": [
+    770.0,
+    1565.0
+   ],
+   "left_ankle": [
+    648.0,
+    1766.0
+   ],
+   "right_ankle": [
+    728.0,
+    1760.0
+   ]
+  }
+ },
+ {
+  "clip_id": "james_anderson_delivery_01",
+  "frame": 40,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    692.0,
+    756.0
+   ],
+   "right_shoulder": [
+    877.0,
+    764.0
+   ],
+   "left_hip": [
+    695.0,
+    1250.0
+   ],
+   "right_hip": [
+    860.0,
+    1215.0
+   ]
+  }
+ },
+ {
+  "clip_id": "james_anderson_delivery_01",
+  "frame": 46,
+  "view": "back",
+  "points": {
+   "left_shoulder": [
+    670.0,
+    880.0
+   ],
+   "right_shoulder": [
+    830.0,
+    880.0
+   ],
+   "left_hip": [
+    690.0,
+    1218.0
+   ],
+   "right_hip": [
+    860.0,
+    1235.0
+   ]
+  }
+ }
+]

@@ -21,3 +21,5 @@ runs/
 person.jpg
 
 .tmp_chunks/
+reports/label_work/**/*.png
+reports/*.log
