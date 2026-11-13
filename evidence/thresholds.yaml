@@ -306,7 +306,7 @@ ffc_to_release_ms:
 
 load_index:
   region: front_leg
-  direction: higher_riskier
+  direction: none          # M9: never a trigger; shown as descriptive only (see DECISIONS.md)
   evidence: C
   evidence_note: "Weight code only (not a grade). C = a relative index entered or derived by the user. Never a force."
   contested: true

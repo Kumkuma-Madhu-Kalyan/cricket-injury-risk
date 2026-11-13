@@ -60,9 +60,12 @@ def landing_load(seq: PoseSeq, ffc_frame: int, hand: str, *, window_s: float = 0
     torso = np.linalg.norm((point(seq, "left_shoulder") + point(seq, "right_shoulder")) / 2
                            - (point(seq, "left_hip") + point(seq, "right_hip")) / 2, axis=1)
     h = (ankle[:, 1] - com[:, 1]) / torso                    # image y points down
-    if np.isnan(h).any():
+    stop = min(len(h), r_f + max(2, int(round(window_s * fs))) + 1)
+    near = slice(max(0, r_f - 3), min(len(h), stop + 3))        # only the joints near landing have to be present
+    if np.isnan(h[near]).any() or np.isfinite(h).sum() < 8:
         return {"load_index": float("nan"), "reliable": False, "note": "missing joints near landing"}
+    good = np.isfinite(h)
+    h = np.interp(np.arange(len(h)), np.flatnonzero(good), h[good])   # fill far-away gaps so the filter can run
     idx = load_index(h, fs, torso_m)
-    stop = min(len(idx), r_f + max(2, int(round(window_s * fs))) + 1)
     return {"load_index": float(np.max(idx[r_f:stop])), "reliable": seq.fps >= 50,
             "note": "relative index" + ("" if seq.fps >= 50 else "; frame rate below 50, treat as rough")}

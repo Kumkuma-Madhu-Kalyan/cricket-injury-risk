@@ -39,6 +39,7 @@ def build_table(records: list[dict], manifest: dict[str, dict], *, with_load: bo
                      "bowler_name": m.get("bowler_name", ""), "delivery_no": int(r["clip_id"].rsplit("_", 1)[-1]),
                      "bfc_frame": r["bfc"], "release_frame": r["release"], "release_ok": release_ok,
                      "view": m.get("view", ""), "hand": r["hand"], "fps": seq.fps, "ffc_frame": r["ffc"],
-                     **{k: res.values[k] for k in ALL_METRICS}, **({"load_index": load["load_index"]} if with_load else {}),
+                     **{k: res.values[k] for k in ALL_METRICS}, **({"load_index": load["load_index"],
+                    "load_ok": bool(np.isfinite(load["load_index"]) and 0.5 <= load["load_index"] <= 6.0)} if with_load else {}),
                      "flags": "; ".join(d.flags + res.flags + ([] if load["reliable"] else [load["note"]]))})
     return pd.DataFrame(rows)
