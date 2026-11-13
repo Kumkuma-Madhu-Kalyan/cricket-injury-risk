@@ -221,3 +221,13 @@ def test_ollama_check_reports_server_down_and_missing_model():
     assert not ok and "ollama pull llama3.1:8b" in msg
     ok, msg = llm.OllamaChat(client=FakeClient(fail=True)).check()
     assert not ok and "not reachable" in msg
+
+
+def test_preventive_claims_are_rejected():
+    """M15: exercises are 'not proven to prevent injury', so the checker rejects wording that says they do."""
+    from bowlrisk.coach import plan
+    for text in ("This will reduce the risk of injury.", "Strengthening helps prevent lumbar problems.",
+                 "It protects against disc problems.", "to reduce injury risk"):
+        assert any(__import__("re").search(p, text, __import__("re").I) for p in plan._FORBIDDEN), text
+    assert not any(__import__("re").search(p, "A general core exercise that a coach may supervise.", __import__("re").I)
+                   for p in plan._FORBIDDEN)

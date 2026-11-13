@@ -60,6 +60,9 @@ st.caption("Indicative technique pattern from video. Not a diagnosis and not a p
 if demo_mode:
     st.warning("DEMO MODE: evidence/thresholds.yaml or evidence/regions.yaml was not found, so the app is using made-up bands and "
                "placeholder cards. Nothing shown here comes from a source. Build the evidence pack (M2) to switch this off.")
+if not Path("evidence/thresholds_reviewed.txt").exists():
+    st.info("The thresholds and exercises have NOT yet been reviewed by a coach or physiotherapist (review pending). "
+            "Levels are indicative and some are relative to the project's own 183 clips, not sourced cut-offs.")
 for note in (ev["embed_note"], *ev["card_problems"], *ev["lib_problems"]):
     if note:
         st.info(note)
@@ -110,6 +113,8 @@ def show_result(r):
             if reg["level"] in ("moderate", "high"):
                 line += ("  \nPattern some studies link with: " + "; ".join(reg["injury_types"])) if reg["injury_types"] \
                     else "  \nNo injury type is claimed for this region."
+            elif reg["level"] is None and r["view"] == "back":
+                line += "  \nNot assessed: the metrics for this region need a side view, and this is a back view."
             st.markdown(line)
         for n in a["notes"]:
             st.caption("• " + n)
@@ -127,7 +132,8 @@ def show_result(r):
             st.dataframe(ok[["metric", "early", "late", "effect", "noise", "z", "drifts", "toward_riskier"]].round(2), hide_index=True)
             st.caption("Shows that technique changed, not that the bowler is tired.")
         else:
-            st.write("Needs at least 12 deliveries with a metric to compare the first 6 with the last 6.")
+            st.write("Needs at least 12 deliveries with a metric to compare the first 6 with the last 6 (a clip of a few overs). "
+                     "Nothing is shown for a single delivery.")
     with st.expander("A metric across the deliveries"):
         shown = [k for k in ev["specs"] if k in r["deliveries"] and r["deliveries"][k].notna().any()]
         if shown:

@@ -46,7 +46,10 @@ def facts(assessment: dict) -> dict:
         if r["level"] in ("moderate", "high"):
             regs[rid] = {"label": r["label"], "level": r["level"],
                          "metrics": [{"name": n, "value": None if assessment["metrics"][n]["value"] is None else round(assessment["metrics"][n]["value"], 1),
-                                      "level": assessment["metrics"][n]["level"], "evidence_grade": assessment["metrics"][n]["evidence"],
+                                      "level": assessment["metrics"][n]["level"],
+                                      "level_basis": ("relative to this project's own videos, not a sourced limit"
+                                                      if assessment["metrics"][n].get("basis") == "percentile" else "sourced band"),
+                                      "evidence_grade": assessment["metrics"][n]["evidence"],
                                       "borderline": assessment["metrics"][n]["borderline"]} for n in r["metrics"]],
                          "possible_injury_types": r["injury_types"]}
     return {"indicative_score_0_to_100": assessment["score"], "overall_level": assessment["overall"],
@@ -58,8 +61,11 @@ Rules you must follow:
 - Use ONLY the facts given. Do not add numbers, injuries, studies or advice that are not given.
 - This is an indicative technique pattern, not a diagnosis. Never say the bowler has or will get an injury.
 - In 'findings', write one entry per flagged region. 'cites' may contain ONLY ids from the evidence list; use [] if none fits.
-- In 'weeks', build exactly {weeks} weeks of {sessions} sessions. Each session has {lo} to {hi} exercises. Choose each exercise ONLY by its id
-  from the exercise list. Prefer exercises whose regions match a flagged region. 'why' is one plain sentence.
+- In 'weeks', build exactly {weeks} weeks of {sessions} sessions. EVERY session MUST list {lo} to {hi} exercises (aim for {mid}); a session with fewer
+  than {lo} is rejected. Choose each exercise ONLY by its id from the exercise list. Prefer exercises whose regions match a flagged region. 'why' is one plain sentence.
+- A metric whose level_basis says "relative" must be described as relative to other videos in this project, never as a limit.
+- Never say an exercise prevents injury, protects against injury or reduces the risk of injury. Describe exercises only as general
+  exercises that a coach or physiotherapist may supervise.
 - 'cautions': one to three short sentences. Plain language."""
 
 
@@ -70,13 +76,16 @@ def build_messages(assessment: dict, hits: list, library: list[Exercise], cfg: P
             f"EXERCISES (choose by id):\n{json.dumps(ex, indent=1)}\n\nReturn the JSON now.")
     if problems:
         user += "\n\nYour previous answer was rejected for these reasons. Fix them:\n- " + "\n- ".join(problems)
-    system = SYSTEM.format(weeks=cfg.weeks, sessions=cfg.sessions_per_week, lo=cfg.min_exercises, hi=cfg.max_exercises)
+    system = SYSTEM.format(weeks=cfg.weeks, sessions=cfg.sessions_per_week, lo=cfg.min_exercises, hi=cfg.max_exercises, mid=(cfg.min_exercises + cfg.max_exercises) // 2)
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
 _NUM = re.compile(r"\d+(?:\.\d+)?")
 _FORBIDDEN = [r"\byou (have|had|will get|are going to get|will suffer)\b", r"\bwill (get|become|be) injured\b",
-              r"\bguarantee", r"\bdefinitely\b", r"\bcertainly\b", r"\bdiagnos(e|ed|is) (of|with|you)\b", r"\d+\s*%"]
+              r"\bguarantee", r"\bdefinitely\b", r"\bcertainly\b", r"\bdiagnos(e|ed|is) (of|with|you)\b", r"\d+\s*%",
+              # M15 (added after reading plans): the exercises are "not proven to prevent injury", so no preventive claims
+              r"\bprevent(s|ing|ion)?\b", r"\breduc(e|es|ing) (the |your |overall )?(risk|chance|likelihood|injur)",
+              r"\bprotect(s|ing)? (you |the bowler )?against\b"]
 
 
 def _allowed_numbers(f: dict) -> set[str]:

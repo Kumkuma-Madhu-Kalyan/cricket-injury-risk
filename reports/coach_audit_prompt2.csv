@@ -1,0 +1,10 @@
+clip_id,overall,n_hits,tries,source,first_try_ok,seconds,problems
+brett_lee_delivery_03,moderate,6,1,llm,True,28.7,
+brett_lee_delivery_04,moderate,6,2,llm,False,62.5,
+haris_rauf_delivery_03,moderate,6,1,llm,True,31.7,
+haris_rauf_delivery_05,moderate,6,1,llm,True,29.8,
+haris_rauf_delivery_06,moderate,6,1,llm,True,29.9,
+hasan_mahmud_delivery_01,high,6,2,llm,False,55.2,
+hasan_mahmud_delivery_02,moderate,6,1,llm,True,28.4,
+hasan_mahmud_delivery_05,moderate,6,1,llm,True,28.3,
+james_anderson_delivery_04,high,6,1,llm,True,27.9,
