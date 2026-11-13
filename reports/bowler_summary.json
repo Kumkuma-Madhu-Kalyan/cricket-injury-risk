@@ -1,0 +1,4496 @@
+{
+ "brett_lee": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": 5.343039218331064,
+    "level": "low",
+    "basis": "bands",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": 31.322035863929187,
+    "level": "moderate",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": 5.843825358027407,
+    "level": "low",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": 166.66666666666666,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": 0.1,
+    "level": "low",
+    "n_scored": 3,
+    "capped": false,
+    "injury_types": [],
+    "metrics": [
+     "shoulder_rot_2d_deg",
+     "shoulder_rot_3d_deg",
+     "lat_flex_ffc_deg"
+    ]
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": "low",
+  "score": 10,
+  "confidence": "low",
+  "relative": true,
+  "notes": [
+   "some levels are relative to your own data (percentiles), not sourced cut-offs",
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 6
+ },
+ "chris_woakes": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": 10.626236527589832,
+    "level": "low",
+    "basis": "bands",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": 23.31863663174724,
+    "level": "low",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": -0.24874540398434652,
+    "level": "low",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": 18.84699831779543,
+    "level": "low",
+    "basis": "bands",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": 166.66666666666666,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": 116.66666666666667,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": 0.0,
+    "level": "low",
+    "n_scored": 4,
+    "capped": false,
+    "injury_types": [],
+    "metrics": [
+     "shoulder_rot_2d_deg",
+     "shoulder_rot_3d_deg",
+     "lat_flex_ffc_deg",
+     "lat_flex_release_deg"
+    ]
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": "low",
+  "score": 0,
+  "confidence": "low",
+  "relative": true,
+  "notes": [
+   "some levels are relative to your own data (percentiles), not sourced cut-offs",
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 6
+ },
+ "dale_steyn": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": null,
+  "score": null,
+  "confidence": "low",
+  "relative": false,
+  "notes": [
+   "frame rate below 50: event timing is coarse",
+   "only 2 deliveries: a pattern needs at least 5"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 2
+ },
+ "dj_bravo": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": 15.519110992181467,
+    "level": "low",
+    "basis": "bands",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": 16.949748466786218,
+    "level": "low",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": 3.6637300839337215,
+    "level": "low",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": 18.872656076578814,
+    "level": "low",
+    "basis": "bands",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": 300.0,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": 66.66666666666667,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": 2.960788751890324,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": 0.0,
+    "level": "low",
+    "n_scored": 4,
+    "capped": false,
+    "injury_types": [],
+    "metrics": [
+     "shoulder_rot_2d_deg",
+     "shoulder_rot_3d_deg",
+     "lat_flex_ffc_deg",
+     "lat_flex_release_deg"
+    ]
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": "low",
+  "score": 0,
+  "confidence": "low",
+  "relative": true,
+  "notes": [
+   "some levels are relative to your own data (percentiles), not sourced cut-offs",
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 5
+ },
+ "haris_rauf": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": 19.07479655602174,
+    "level": "moderate",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": 0.5,
+    "level": "moderate",
+    "n_scored": 1,
+    "capped": false,
+    "injury_types": [
+     "lumbar bone stress injury (stress reaction or stress fracture)",
+     "lumbar disc degeneration",
+     "side strain (internal oblique, opposite the bowling arm)"
+    ],
+    "metrics": [
+     "lat_flex_ffc_deg"
+    ]
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": "moderate",
+  "score": 50,
+  "confidence": "low",
+  "relative": true,
+  "notes": [
+   "some levels are relative to your own data (percentiles), not sourced cut-offs",
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 6
+ },
+ "hasan_mahmud": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": 23.78186456912736,
+    "level": "low",
+    "basis": "bands",
+    "borderline": true,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": 26.69902000993494,
+    "level": "moderate",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": 21.032591758683605,
+    "level": "high",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": 100.0,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": 4.1950344444799,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": 0.7,
+    "level": "high",
+    "n_scored": 3,
+    "capped": false,
+    "injury_types": [
+     "lumbar bone stress injury (stress reaction or stress fracture)",
+     "lumbar disc degeneration",
+     "side strain (internal oblique, opposite the bowling arm)"
+    ],
+    "metrics": [
+     "shoulder_rot_2d_deg",
+     "shoulder_rot_3d_deg",
+     "lat_flex_ffc_deg"
+    ]
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": "high",
+  "score": 70,
+  "confidence": "low",
+  "relative": true,
+  "notes": [
+   "some levels are relative to your own data (percentiles), not sourced cut-offs",
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 5
+ },
+ "james_anderson": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": 7.797852353404608,
+    "level": "low",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": 0.0,
+    "level": "low",
+    "n_scored": 1,
+    "capped": false,
+    "injury_types": [],
+    "metrics": [
+     "lat_flex_ffc_deg"
+    ]
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": "low",
+  "score": 0,
+  "confidence": "low",
+  "relative": true,
+  "notes": [
+   "some levels are relative to your own data (percentiles), not sourced cut-offs",
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 6
+ },
+ "james_faulkner": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": null,
+  "score": null,
+  "confidence": "low",
+  "relative": false,
+  "notes": [
+   "frame rate below 50: event timing is coarse",
+   "only 3 deliveries: a pattern needs at least 5"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 3
+ },
+ "james_pattinson": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": 14.541615621080364,
+    "level": "low",
+    "basis": "bands",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": 27.39813466295574,
+    "level": "moderate",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": 14.01480142719836,
+    "level": "moderate",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": 216.66666666666666,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": 0.4,
+    "level": "moderate",
+    "n_scored": 3,
+    "capped": false,
+    "injury_types": [
+     "lumbar bone stress injury (stress reaction or stress fracture)",
+     "lumbar disc degeneration",
+     "side strain (internal oblique, opposite the bowling arm)"
+    ],
+    "metrics": [
+     "shoulder_rot_2d_deg",
+     "shoulder_rot_3d_deg",
+     "lat_flex_ffc_deg"
+    ]
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": "moderate",
+  "score": 40,
+  "confidence": "low",
+  "relative": true,
+  "notes": [
+   "some levels are relative to your own data (percentiles), not sourced cut-offs",
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 6
+ },
+ "jasprit_bumrah": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": 11.889048249621249,
+    "level": "low",
+    "basis": "bands",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": 6.824587784986336,
+    "level": "low",
+    "basis": "percentile",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": 15.769905764239159,
+    "level": "moderate",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": 23.27180979017656,
+    "level": "low",
+    "basis": "bands",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": 200.0,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": 66.66666666666667,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": 5.538913844127843,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": 0.18749999999999997,
+    "level": "low",
+    "n_scored": 4,
+    "capped": false,
+    "injury_types": [],
+    "metrics": [
+     "shoulder_rot_2d_deg",
+     "shoulder_rot_3d_deg",
+     "lat_flex_ffc_deg",
+     "lat_flex_release_deg"
+    ]
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": "low",
+  "score": 20,
+  "confidence": "low",
+  "relative": true,
+  "notes": [
+   "some levels are relative to your own data (percentiles), not sourced cut-offs",
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 6
+ },
+ "jofra_archer": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": null,
+  "score": null,
+  "confidence": "low",
+  "relative": false,
+  "notes": [
+   "frame rate below 50: event timing is coarse",
+   "only 4 deliveries: a pattern needs at least 5"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 4
+ },
+ "josh_hazlewood": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": null,
+  "score": null,
+  "confidence": "low",
+  "relative": false,
+  "notes": [
+   "frame rate below 50: event timing is coarse",
+   "only 3 deliveries: a pattern needs at least 5"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 3
+ },
+ "kagiso_rabada": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": 16.38237933551565,
+    "level": "low",
+    "basis": "bands",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": 35.81264857619456,
+    "level": "moderate",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": 18.04527833380326,
+    "level": "moderate",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": 166.66666666666666,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": 0.4,
+    "level": "moderate",
+    "n_scored": 3,
+    "capped": false,
+    "injury_types": [
+     "lumbar bone stress injury (stress reaction or stress fracture)",
+     "lumbar disc degeneration",
+     "side strain (internal oblique, opposite the bowling arm)"
+    ],
+    "metrics": [
+     "shoulder_rot_2d_deg",
+     "shoulder_rot_3d_deg",
+     "lat_flex_ffc_deg"
+    ]
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": "moderate",
+  "score": 40,
+  "confidence": "low",
+  "relative": true,
+  "notes": [
+   "some levels are relative to your own data (percentiles), not sourced cut-offs",
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 5
+ },
+ "lasith_malinga": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": null,
+  "score": null,
+  "confidence": "low",
+  "relative": false,
+  "notes": [
+   "frame rate below 50: event timing is coarse",
+   "only 4 deliveries: a pattern needs at least 5"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 4
+ },
+ "lockie_furguson": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": null,
+  "score": null,
+  "confidence": "low",
+  "relative": false,
+  "notes": [
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 5
+ },
+ "mark_wood": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": null,
+  "score": null,
+  "confidence": "low",
+  "relative": false,
+  "notes": [
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 5
+ },
+ "mashrafe_bin_mortaza": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": 18.501943571635586,
+    "level": "low",
+    "basis": "bands",
+    "borderline": true,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": 33.91164156975745,
+    "level": "moderate",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": 14.872508167955974,
+    "level": "moderate",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": 183.33333333333331,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": 0.4,
+    "level": "moderate",
+    "n_scored": 3,
+    "capped": false,
+    "injury_types": [
+     "lumbar bone stress injury (stress reaction or stress fracture)",
+     "lumbar disc degeneration",
+     "side strain (internal oblique, opposite the bowling arm)"
+    ],
+    "metrics": [
+     "shoulder_rot_2d_deg",
+     "shoulder_rot_3d_deg",
+     "lat_flex_ffc_deg"
+    ]
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": "moderate",
+  "score": 40,
+  "confidence": "low",
+  "relative": true,
+  "notes": [
+   "some levels are relative to your own data (percentiles), not sourced cut-offs",
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 6
+ },
+ "mitchell_johnson": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": null,
+  "score": null,
+  "confidence": "low",
+  "relative": false,
+  "notes": [
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 5
+ },
+ "mitchell_starc": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": 8.71795880394189,
+    "level": "low",
+    "basis": "bands",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": 29.66668466287615,
+    "level": "moderate",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": 10.467491606257816,
+    "level": "low",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": 266.6666666666667,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": 0.1,
+    "level": "low",
+    "n_scored": 3,
+    "capped": false,
+    "injury_types": [],
+    "metrics": [
+     "shoulder_rot_2d_deg",
+     "shoulder_rot_3d_deg",
+     "lat_flex_ffc_deg"
+    ]
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": "low",
+  "score": 10,
+  "confidence": "low",
+  "relative": true,
+  "notes": [
+   "some levels are relative to your own data (percentiles), not sourced cut-offs",
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 6
+ },
+ "mohammed_shami": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": 19.623098397843663,
+    "level": "low",
+    "basis": "bands",
+    "borderline": true,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": 27.31058715459072,
+    "level": "moderate",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": 10.196401960099333,
+    "level": "low",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": 233.33333333333334,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": 0.1,
+    "level": "low",
+    "n_scored": 3,
+    "capped": false,
+    "injury_types": [],
+    "metrics": [
+     "shoulder_rot_2d_deg",
+     "shoulder_rot_3d_deg",
+     "lat_flex_ffc_deg"
+    ]
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": "low",
+  "score": 10,
+  "confidence": "low",
+  "relative": true,
+  "notes": [
+   "some levels are relative to your own data (percentiles), not sourced cut-offs",
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 6
+ },
+ "mohammed_siraj": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": 18.015382532480597,
+    "level": "low",
+    "basis": "bands",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": 39.01771810724722,
+    "level": "moderate",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": 15.01586897954322,
+    "level": "moderate",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": 27.32981814947936,
+    "level": "low",
+    "basis": "bands",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": 233.33333333333331,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": 66.66666666666667,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": 0.25,
+    "level": "low",
+    "n_scored": 4,
+    "capped": false,
+    "injury_types": [],
+    "metrics": [
+     "shoulder_rot_2d_deg",
+     "shoulder_rot_3d_deg",
+     "lat_flex_ffc_deg",
+     "lat_flex_release_deg"
+    ]
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": "low",
+  "score": 25,
+  "confidence": "low",
+  "relative": true,
+  "notes": [
+   "some levels are relative to your own data (percentiles), not sourced cut-offs",
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 5
+ },
+ "morne_morkel": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": 16.437331486044286,
+    "level": "moderate",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": 0.5,
+    "level": "moderate",
+    "n_scored": 1,
+    "capped": false,
+    "injury_types": [
+     "lumbar bone stress injury (stress reaction or stress fracture)",
+     "lumbar disc degeneration",
+     "side strain (internal oblique, opposite the bowling arm)"
+    ],
+    "metrics": [
+     "lat_flex_ffc_deg"
+    ]
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": "moderate",
+  "score": 50,
+  "confidence": "low",
+  "relative": true,
+  "notes": [
+   "some levels are relative to your own data (percentiles), not sourced cut-offs",
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 5
+ },
+ "mustafizur_rahman": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": 4.702620845864056,
+    "level": "low",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": 3.4942492892240264,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": 0.0,
+    "level": "low",
+    "n_scored": 1,
+    "capped": false,
+    "injury_types": [],
+    "metrics": [
+     "lat_flex_ffc_deg"
+    ]
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": "low",
+  "score": 0,
+  "confidence": "low",
+  "relative": true,
+  "notes": [
+   "some levels are relative to your own data (percentiles), not sourced cut-offs",
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 5
+ },
+ "nahid_rana": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": null,
+  "score": null,
+  "confidence": "low",
+  "relative": false,
+  "notes": [
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 5
+ },
+ "naseem_shah": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": 6.713028178870587,
+    "level": "low",
+    "basis": "bands",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": 4.956966471819726,
+    "level": "low",
+    "basis": "percentile",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": 14.525582737703335,
+    "level": "moderate",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": 19.99222962106407,
+    "level": "low",
+    "basis": "bands",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": 166.66666666666666,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": 100.0,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": 0.18749999999999997,
+    "level": "low",
+    "n_scored": 4,
+    "capped": false,
+    "injury_types": [],
+    "metrics": [
+     "shoulder_rot_2d_deg",
+     "shoulder_rot_3d_deg",
+     "lat_flex_ffc_deg",
+     "lat_flex_release_deg"
+    ]
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": "low",
+  "score": 20,
+  "confidence": "low",
+  "relative": true,
+  "notes": [
+   "some levels are relative to your own data (percentiles), not sourced cut-offs",
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 6
+ },
+ "nathan_ellis": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": 6.9671085649021975,
+    "level": "low",
+    "basis": "bands",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": 27.12319847919906,
+    "level": "moderate",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": -1.040266734486256,
+    "level": "low",
+    "basis": "percentile",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": 400.0,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": 0.1,
+    "level": "low",
+    "n_scored": 3,
+    "capped": false,
+    "injury_types": [],
+    "metrics": [
+     "shoulder_rot_2d_deg",
+     "shoulder_rot_3d_deg",
+     "lat_flex_ffc_deg"
+    ]
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": "low",
+  "score": 10,
+  "confidence": "low",
+  "relative": true,
+  "notes": [
+   "some levels are relative to your own data (percentiles), not sourced cut-offs",
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 6
+ },
+ "pat_cummins": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": 5.418807161237488,
+    "level": "low",
+    "basis": "bands",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": 2.6383154285265675,
+    "level": "low",
+    "basis": "percentile",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": 9.793638233022056,
+    "level": "low",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": 233.33333333333331,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": 2.956524979265126,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": 0.0,
+    "level": "low",
+    "n_scored": 3,
+    "capped": false,
+    "injury_types": [],
+    "metrics": [
+     "shoulder_rot_2d_deg",
+     "shoulder_rot_3d_deg",
+     "lat_flex_ffc_deg"
+    ]
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": "low",
+  "score": 0,
+  "confidence": "low",
+  "relative": true,
+  "notes": [
+   "some levels are relative to your own data (percentiles), not sourced cut-offs",
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 5
+ },
+ "sam_curran": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": 16.859664446287976,
+    "level": "moderate",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": 0.5,
+    "level": "moderate",
+    "n_scored": 1,
+    "capped": false,
+    "injury_types": [
+     "lumbar bone stress injury (stress reaction or stress fracture)",
+     "lumbar disc degeneration",
+     "side strain (internal oblique, opposite the bowling arm)"
+    ],
+    "metrics": [
+     "lat_flex_ffc_deg"
+    ]
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": "moderate",
+  "score": 50,
+  "confidence": "low",
+  "relative": true,
+  "notes": [
+   "some levels are relative to your own data (percentiles), not sourced cut-offs",
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 5
+ },
+ "shaheen_afridi": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": null,
+  "score": null,
+  "confidence": "low",
+  "relative": false,
+  "notes": [
+   "frame rate below 50: event timing is coarse",
+   "only 4 deliveries: a pattern needs at least 5"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 4
+ },
+ "shamar_joseph": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": 26.021009958550543,
+    "level": "low",
+    "basis": "bands",
+    "borderline": true,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": 41.481303909247146,
+    "level": "moderate",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": 3.692296625811181,
+    "level": "low",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": 25.697255650604955,
+    "level": "low",
+    "basis": "bands",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": 200.0,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": 100.0,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": 0.0625,
+    "level": "low",
+    "n_scored": 4,
+    "capped": false,
+    "injury_types": [],
+    "metrics": [
+     "shoulder_rot_2d_deg",
+     "shoulder_rot_3d_deg",
+     "lat_flex_ffc_deg",
+     "lat_flex_release_deg"
+    ]
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": "low",
+  "score": 5,
+  "confidence": "low",
+  "relative": true,
+  "notes": [
+   "some levels are relative to your own data (percentiles), not sourced cut-offs",
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 6
+ },
+ "shane_watson": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": null,
+  "score": null,
+  "confidence": "low",
+  "relative": false,
+  "notes": [
+   "frame rate below 50: event timing is coarse",
+   "only 3 deliveries: a pattern needs at least 5"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 3
+ },
+ "stuart_broad": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": null,
+  "score": null,
+  "confidence": "low",
+  "relative": false,
+  "notes": [
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 6
+ },
+ "taskin_ahmed": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": 17.140673667397532,
+    "level": "moderate",
+    "basis": "percentile",
+    "borderline": true,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": 26.872197532089377,
+    "level": "low",
+    "basis": "bands",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": 66.66666666666667,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": 0.25,
+    "level": "low",
+    "n_scored": 2,
+    "capped": false,
+    "injury_types": [],
+    "metrics": [
+     "lat_flex_ffc_deg",
+     "lat_flex_release_deg"
+    ]
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": "low",
+  "score": 25,
+  "confidence": "low",
+  "relative": true,
+  "notes": [
+   "some levels are relative to your own data (percentiles), not sourced cut-offs",
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 6
+ },
+ "tim_saudi": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": null,
+  "score": null,
+  "confidence": "low",
+  "relative": false,
+  "notes": [
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 5
+ },
+ "trent_boult": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": -2.228359750032045,
+    "level": "low",
+    "basis": "percentile",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": 0.0,
+    "level": "low",
+    "n_scored": 1,
+    "capped": false,
+    "injury_types": [],
+    "metrics": [
+     "lat_flex_ffc_deg"
+    ]
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": "low",
+  "score": 0,
+  "confidence": "low",
+  "relative": true,
+  "notes": [
+   "some levels are relative to your own data (percentiles), not sourced cut-offs",
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 5
+ },
+ "wahab_riaz": {
+  "metrics": {
+   "shoulder_rot_2d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "shoulder_rot_3d_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "lat_flex_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "lat_flex_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "lower_back"
+   },
+   "front_knee_ffc_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "B",
+    "region": "front_leg"
+   },
+   "front_knee_change_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "trunk_fwd_release_deg": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "stride_torso": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   },
+   "bfc_to_ffc_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "ffc_to_release_ms": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "lower_back"
+   },
+   "load_index": {
+    "value": null,
+    "level": null,
+    "basis": "none",
+    "borderline": false,
+    "evidence": "C",
+    "region": "front_leg"
+   }
+  },
+  "regions": {
+   "lower_back": {
+    "label": "Lower back",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   },
+   "front_leg": {
+    "label": "Front leg (landing)",
+    "index": null,
+    "level": null,
+    "n_scored": 0,
+    "capped": false,
+    "injury_types": [],
+    "metrics": []
+   }
+  },
+  "overall": null,
+  "score": null,
+  "confidence": "low",
+  "relative": false,
+  "notes": [
+   "frame rate below 50: event timing is coarse"
+  ],
+  "disclaimer": "Indicative technique pattern, not a diagnosis and not a probability of injury.",
+  "n_deliveries": 6
+ }
+}

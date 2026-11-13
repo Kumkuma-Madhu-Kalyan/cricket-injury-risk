@@ -20,3 +20,7 @@
 
 2026-11-13 M6 done
 - scripts/plot_clean.py on 6 clips x 2 joints; clean.py cutoff and arm-joint rule changed (see DECISIONS); angle_errors.csv written; thresholds.yaml entries filled in M8.
+
+2026-11-13 M7-M10 done; stopped at the M10 reviewer gate
+- M7 events (183 clips), M8 metrics+sensitivity, M9 load index (descriptive), M10 scores + review package (status pending).
+- Next after the gate: M11 drift, M12/M13, M14 RAG (chroma shim), M15 coach (gate), M16 app, M17 results.
