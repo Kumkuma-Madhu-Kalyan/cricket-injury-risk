@@ -283,6 +283,8 @@ bfc_to_ffc_ms:
   region: lower_back
   direction: none
   evidence: C
+  angle_error_deg: null
+  timing_uncertainty: 266.7         # M8: median range if events move by up to 2 frames each (back view, 30 FPS)
   evidence_note: "Descriptive only. One video frame is 33-40 ms at 25-30 fps, so differences of a frame or two are noise."
   view: [any]
   measurement: descriptive
@@ -295,6 +297,8 @@ ffc_to_release_ms:
   region: lower_back
   direction: none
   evidence: C
+  angle_error_deg: null
+  timing_uncertainty: 266.7         # M8: median range if events move by up to 2 frames each (back view, 30 FPS)
   evidence_note: "Descriptive only. Landing-impact events last 10-40 ms; one frame is 33-40 ms at 25-30 fps."
   view: [any]
   measurement: descriptive

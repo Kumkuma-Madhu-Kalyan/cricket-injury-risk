@@ -1,0 +1,253 @@
+spell,bowler_id,metric,n,early,late,effect,noise,z,drifts,toward_riskier,note
+brett_lee,brett_lee,shoulder_rot_2d_deg,5,6.191146495567871,19.479228653145103,13.288082157577232,12.336417506462583,1.0771427078093059,False,,
+brett_lee,brett_lee,shoulder_rot_3d_deg,5,16.696146860511746,43.32893346113849,26.632786600626744,21.19268597469364,1.2566970808905098,False,,
+brett_lee,brett_lee,lat_flex_ffc_deg,6,5.843825358027407,-5.846832619001954,-11.69065797702936,10.95,-1.0676399979022249,False,,
+brett_lee,brett_lee,lat_flex_release_deg,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+brett_lee,brett_lee,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+brett_lee,brett_lee,bfc_to_ffc_ms,5,150.0,183.33333333333331,33.333333333333314,133.35,0.24996875390576165,False,,
+brett_lee,brett_lee,ffc_to_release_ms,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+chris_woakes,chris_woakes,shoulder_rot_2d_deg,5,10.298038740585127,10.270707177716947,-0.027331562868180725,11.8,-0.002316234141371248,False,,
+chris_woakes,chris_woakes,shoulder_rot_3d_deg,5,20.735713645031453,27.172458207900362,6.43674456286891,16.9,0.38087245934135566,False,,
+chris_woakes,chris_woakes,lat_flex_ffc_deg,6,-3.7052756696025013,3.605188720909518,7.310464390512019,10.95,0.667622318768221,False,,
+chris_woakes,chris_woakes,lat_flex_release_deg,6,19.491496329588085,17.477764040457014,-2.0137322891310703,8.1,-0.24860892458408276,False,,
+chris_woakes,chris_woakes,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+chris_woakes,chris_woakes,bfc_to_ffc_ms,5,250.0,183.33333333333331,-66.66666666666669,133.35,-0.49993750781152374,False,,
+chris_woakes,chris_woakes,ffc_to_release_ms,6,116.66666666666667,100.0,-16.66666666666667,133.35,-0.12498437695288094,False,,
+dale_steyn,dale_steyn,shoulder_rot_2d_deg,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+dale_steyn,dale_steyn,shoulder_rot_3d_deg,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+dale_steyn,dale_steyn,lat_flex_ffc_deg,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+dale_steyn,dale_steyn,lat_flex_release_deg,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+dale_steyn,dale_steyn,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+dale_steyn,dale_steyn,bfc_to_ffc_ms,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+dale_steyn,dale_steyn,ffc_to_release_ms,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+dj_bravo,dj_bravo,shoulder_rot_2d_deg,5,14.70546922297866,13.805474148901258,-0.8999950740774025,11.8,-0.07627076898961038,False,,
+dj_bravo,dj_bravo,shoulder_rot_3d_deg,5,16.855723876312354,36.33314258240283,19.477418706090475,16.9,1.152509982608904,False,,
+dj_bravo,dj_bravo,lat_flex_ffc_deg,5,1.9095650457222657,1.2671935999056467,-0.642371445816619,10.95,-0.05866405897868667,False,,
+dj_bravo,dj_bravo,lat_flex_release_deg,5,17.16651928681447,17.198267930444295,0.031748643629825324,8.1,0.003919585633311768,False,,
+dj_bravo,dj_bravo,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+dj_bravo,dj_bravo,bfc_to_ffc_ms,5,250.0,316.66666666666663,66.66666666666663,133.35,0.4999375078115233,False,,
+dj_bravo,dj_bravo,ffc_to_release_ms,5,83.33333333333334,83.33333333333334,0.0,133.35,0.0,False,,
+haris_rauf,haris_rauf,shoulder_rot_2d_deg,4,8.269797740500593,64.36269565751273,56.09289791701214,11.8,4.753635416695944,True,True,
+haris_rauf,haris_rauf,shoulder_rot_3d_deg,4,9.963100200911356,56.38503481488986,46.42193461397851,16.9,2.7468600363300895,True,True,
+haris_rauf,haris_rauf,lat_flex_ffc_deg,5,-0.8917498268104178,21.727597959065395,22.619347785875814,10.95,2.0656938617238185,True,True,
+haris_rauf,haris_rauf,lat_flex_release_deg,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+haris_rauf,haris_rauf,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+haris_rauf,haris_rauf,bfc_to_ffc_ms,4,150.0,166.66666666666666,16.666666666666657,133.35,0.12498437695288082,False,,
+haris_rauf,haris_rauf,ffc_to_release_ms,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+hasan_mahmud,hasan_mahmud,shoulder_rot_2d_deg,5,32.21572946206266,17.056742249747916,-15.158987212314745,17.934101975234583,-0.8452604559318316,False,,
+hasan_mahmud,hasan_mahmud,shoulder_rot_3d_deg,5,38.5268606503205,17.838099052411167,-20.688761597909334,16.9,-1.224187076799369,False,,
+hasan_mahmud,hasan_mahmud,lat_flex_ffc_deg,5,31.299448056713068,4.846218332814867,-26.4532297238982,14.774070131298854,-1.7905174057524647,False,,
+hasan_mahmud,hasan_mahmud,lat_flex_release_deg,4,22.14692935487252,14.99404862350545,-7.15288073136707,8.1,-0.8830716952305024,False,,
+hasan_mahmud,hasan_mahmud,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+hasan_mahmud,hasan_mahmud,bfc_to_ffc_ms,5,216.66666666666666,100.0,-116.66666666666666,133.35,-0.8748906386701661,False,,
+hasan_mahmud,hasan_mahmud,ffc_to_release_ms,4,66.66666666666666,83.33333333333333,16.66666666666667,160.61499999999998,0.10376780915024546,False,,
+james_anderson,james_anderson,shoulder_rot_2d_deg,4,5.754700503918215,4.911019904816499,-0.8436805991017167,11.8,-0.07149835585607768,False,,
+james_anderson,james_anderson,shoulder_rot_3d_deg,4,9.6624596790858,31.13553211056773,21.47307243148193,22.103001259391508,0.9715003034874315,False,,
+james_anderson,james_anderson,lat_flex_ffc_deg,6,-2.3702110192213652,23.725355576696707,26.095566595918072,15.685884629801034,1.6636337198566453,False,,
+james_anderson,james_anderson,lat_flex_release_deg,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+james_anderson,james_anderson,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+james_anderson,james_anderson,bfc_to_ffc_ms,4,216.66666666666666,100.0,-116.66666666666666,133.35,-0.8748906386701661,False,,
+james_anderson,james_anderson,ffc_to_release_ms,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+james_faulkner,james_faulkner,shoulder_rot_2d_deg,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+james_faulkner,james_faulkner,shoulder_rot_3d_deg,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+james_faulkner,james_faulkner,lat_flex_ffc_deg,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+james_faulkner,james_faulkner,lat_flex_release_deg,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+james_faulkner,james_faulkner,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+james_faulkner,james_faulkner,bfc_to_ffc_ms,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+james_faulkner,james_faulkner,ffc_to_release_ms,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+james_pattinson,james_pattinson,shoulder_rot_2d_deg,6,10.81799279632548,16.76121585212987,5.943223055804388,11.8,0.5036629708308803,False,,
+james_pattinson,james_pattinson,shoulder_rot_3d_deg,6,18.496654561009663,57.30305753977328,38.806402978763614,19.60117941421804,1.9797993864907304,False,,
+james_pattinson,james_pattinson,lat_flex_ffc_deg,6,14.01480142719836,16.72678743097164,2.71198600377328,10.95,0.24766995468249134,False,,
+james_pattinson,james_pattinson,lat_flex_release_deg,4,24.023267741936223,22.252253526448264,-1.7710142154879591,8.1,-0.21864373030715545,False,,
+james_pattinson,james_pattinson,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+james_pattinson,james_pattinson,bfc_to_ffc_ms,6,216.66666666666666,350.0,133.33333333333334,133.35,0.9998750156230473,False,,
+james_pattinson,james_pattinson,ffc_to_release_ms,4,116.66666666666667,50.0,-66.66666666666667,133.35,-0.49993750781152363,False,,
+jasprit_bumrah,jasprit_bumrah,shoulder_rot_2d_deg,6,15.168829552913724,8.698369012499144,-6.47046054041458,11.8,-0.5483441135944559,False,,
+jasprit_bumrah,jasprit_bumrah,shoulder_rot_3d_deg,6,5.745008624564009,13.64568892841828,7.900680303854272,16.9,0.4674958759677084,False,,
+jasprit_bumrah,jasprit_bumrah,lat_flex_ffc_deg,6,16.47830396840069,16.77988220190641,0.3015782335057189,10.95,0.027541391187736887,False,,
+jasprit_bumrah,jasprit_bumrah,lat_flex_release_deg,5,22.343708692093024,26.857965269165398,4.5142565770723735,8.1,0.5573156267990584,False,,
+jasprit_bumrah,jasprit_bumrah,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+jasprit_bumrah,jasprit_bumrah,bfc_to_ffc_ms,6,200.0,183.33333333333331,-16.666666666666686,133.35,-0.12498437695288103,False,,
+jasprit_bumrah,jasprit_bumrah,ffc_to_release_ms,5,66.66666666666667,83.33333333333334,16.66666666666667,133.35,0.12498437695288094,False,,
+jofra_archer,jofra_archer,shoulder_rot_2d_deg,4,34.60525165551522,21.526767472905938,-13.07848418260928,12.667828595068567,-1.0324172042950261,False,,
+jofra_archer,jofra_archer,shoulder_rot_3d_deg,4,35.94727357611687,19.633115145677294,-16.314158430439576,21.687132241026518,-0.7522506087539482,False,,
+jofra_archer,jofra_archer,lat_flex_ffc_deg,4,3.9947921863295788,16.08291827742327,12.088126091093692,10.95,1.103938455807643,False,,
+jofra_archer,jofra_archer,lat_flex_release_deg,4,23.826266328444138,23.762915460309735,-0.06335086813440327,8.1,-0.007821094831407811,False,,
+jofra_archer,jofra_archer,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+jofra_archer,jofra_archer,bfc_to_ffc_ms,4,233.33333333333331,333.33333333333337,100.00000000000006,148.26,0.6744907594765956,False,,
+jofra_archer,jofra_archer,ffc_to_release_ms,4,100.0,83.33333333333334,-16.666666666666657,133.35,-0.12498437695288082,False,,
+josh_hazlewood,josh_hazlewood,shoulder_rot_2d_deg,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+josh_hazlewood,josh_hazlewood,shoulder_rot_3d_deg,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+josh_hazlewood,josh_hazlewood,lat_flex_ffc_deg,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+josh_hazlewood,josh_hazlewood,lat_flex_release_deg,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+josh_hazlewood,josh_hazlewood,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+josh_hazlewood,josh_hazlewood,bfc_to_ffc_ms,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+josh_hazlewood,josh_hazlewood,ffc_to_release_ms,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+kagiso_rabada,kagiso_rabada,shoulder_rot_2d_deg,5,39.615388366281316,15.57867164677208,-24.036716719509236,11.8,-2.0370098914838333,True,False,
+kagiso_rabada,kagiso_rabada,shoulder_rot_3d_deg,5,66.27096000744707,32.26822723607934,-34.00273277136773,28.515737202402228,-1.1924199094001773,False,,
+kagiso_rabada,kagiso_rabada,lat_flex_ffc_deg,5,31.146015950562298,9.917095568079825,-21.22892038248247,21.97960619921013,-0.9658462572111671,False,,
+kagiso_rabada,kagiso_rabada,lat_flex_release_deg,4,42.42839886961172,30.316617207502347,-12.111781662109372,16.45295401416036,-0.7361463267742241,False,,
+kagiso_rabada,kagiso_rabada,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+kagiso_rabada,kagiso_rabada,bfc_to_ffc_ms,5,183.33333333333331,316.6666666666667,133.33333333333337,148.26,0.8993210126354605,False,,
+kagiso_rabada,kagiso_rabada,ffc_to_release_ms,4,16.666666666666668,83.33333333333334,66.66666666666667,133.35,0.49993750781152363,False,,
+lasith_malinga,lasith_malinga,shoulder_rot_2d_deg,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+lasith_malinga,lasith_malinga,shoulder_rot_3d_deg,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+lasith_malinga,lasith_malinga,lat_flex_ffc_deg,4,3.162653985373985,15.179104461317298,12.016450475943312,10.95,1.0973927375290697,False,,
+lasith_malinga,lasith_malinga,lat_flex_release_deg,1,,,,,,False,,"needs 4 deliveries with this metric, has 1"
+lasith_malinga,lasith_malinga,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+lasith_malinga,lasith_malinga,bfc_to_ffc_ms,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+lasith_malinga,lasith_malinga,ffc_to_release_ms,1,,,,,,False,,"needs 4 deliveries with this metric, has 1"
+lockie_furguson,lockie_furguson,shoulder_rot_2d_deg,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+lockie_furguson,lockie_furguson,shoulder_rot_3d_deg,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+lockie_furguson,lockie_furguson,lat_flex_ffc_deg,4,17.719211305975982,23.661205833806395,5.941994527830413,27.106980152941787,0.21920532992995748,False,,
+lockie_furguson,lockie_furguson,lat_flex_release_deg,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+lockie_furguson,lockie_furguson,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+lockie_furguson,lockie_furguson,bfc_to_ffc_ms,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+lockie_furguson,lockie_furguson,ffc_to_release_ms,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+mark_wood,mark_wood,shoulder_rot_2d_deg,4,22.399373215281013,27.833374191274366,5.434000975993353,11.8,0.4605085572875723,False,,
+mark_wood,mark_wood,shoulder_rot_3d_deg,4,18.03102090578676,15.436401220780638,-2.5946196850061227,16.9,-0.15352779201219663,False,,
+mark_wood,mark_wood,lat_flex_ffc_deg,4,12.15007654102252,13.848831529135383,1.6987549881128636,10.95,0.1551374418367912,False,,
+mark_wood,mark_wood,lat_flex_release_deg,4,30.560563371931796,34.4606029578277,3.9000395858959074,8.1,0.48148636862912436,False,,
+mark_wood,mark_wood,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+mark_wood,mark_wood,bfc_to_ffc_ms,4,133.33333333333331,333.3333333333333,200.0,197.67999999999995,1.011736139214893,False,,
+mark_wood,mark_wood,ffc_to_release_ms,4,100.0,116.66666666666667,16.66666666666667,133.35,0.12498437695288094,False,,
+mashrafe_bin_mortaza,mashrafe_bin_mortaza,shoulder_rot_2d_deg,6,25.76595301054326,35.68576145430005,9.91980844375679,23.388443777683356,0.42413289819744276,False,,
+mashrafe_bin_mortaza,mashrafe_bin_mortaza,shoulder_rot_3d_deg,6,18.975400496665756,126.6523975998077,107.67699710314194,41.86064402461768,2.572272825994234,True,True,
+mashrafe_bin_mortaza,mashrafe_bin_mortaza,lat_flex_ffc_deg,6,14.872508167955974,31.344262358248628,16.471754190292653,10.95,1.5042697890678223,False,,
+mashrafe_bin_mortaza,mashrafe_bin_mortaza,lat_flex_release_deg,4,24.937764294216752,13.523743417005544,-11.414020877211208,10.641433270110957,-1.0726018373173707,False,,
+mashrafe_bin_mortaza,mashrafe_bin_mortaza,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+mashrafe_bin_mortaza,mashrafe_bin_mortaza,bfc_to_ffc_ms,6,316.6666666666667,250.0,-66.66666666666669,148.26,-0.44966050631773025,False,,
+mashrafe_bin_mortaza,mashrafe_bin_mortaza,ffc_to_release_ms,4,100.0,0.0,-100.0,133.35,-0.7499062617172854,False,,
+mitchell_johnson,mitchell_johnson,shoulder_rot_2d_deg,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+mitchell_johnson,mitchell_johnson,shoulder_rot_3d_deg,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+mitchell_johnson,mitchell_johnson,lat_flex_ffc_deg,4,6.815019071679272,-9.141189592267049,-15.95620866394632,20.907201593863196,-0.7631919839826808,False,,
+mitchell_johnson,mitchell_johnson,lat_flex_release_deg,1,,,,,,False,,"needs 4 deliveries with this metric, has 1"
+mitchell_johnson,mitchell_johnson,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+mitchell_johnson,mitchell_johnson,bfc_to_ffc_ms,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+mitchell_johnson,mitchell_johnson,ffc_to_release_ms,1,,,,,,False,,"needs 4 deliveries with this metric, has 1"
+mitchell_starc,mitchell_starc,shoulder_rot_2d_deg,5,21.33216437515467,15.716769020721989,-5.61539535443268,16.92381711191841,-0.33180430379846754,False,,
+mitchell_starc,mitchell_starc,shoulder_rot_3d_deg,5,25.31580948704483,41.37221353630314,16.05640404925831,29.087596595096397,0.5520017439998844,False,,
+mitchell_starc,mitchell_starc,lat_flex_ffc_deg,6,10.467491606257816,14.229644996666368,3.7621533904085513,17.325258874473782,0.21714846615951755,False,,
+mitchell_starc,mitchell_starc,lat_flex_release_deg,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+mitchell_starc,mitchell_starc,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+mitchell_starc,mitchell_starc,bfc_to_ffc_ms,5,316.6666666666667,350.0,33.333333333333314,222.39,0.1498868354392433,False,,
+mitchell_starc,mitchell_starc,ffc_to_release_ms,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+mohammed_shami,mohammed_shami,shoulder_rot_2d_deg,6,21.622474826127885,19.961585235702067,-1.6608895904258176,16.630115480336084,-0.09987240271360114,False,,
+mohammed_shami,mohammed_shami,shoulder_rot_3d_deg,6,63.6326343816148,16.1907106476378,-47.441923733977,27.979433788664778,-1.6955998499582576,False,,
+mohammed_shami,mohammed_shami,lat_flex_ffc_deg,6,4.521830630084194,10.196401960099333,5.674571330015139,10.95,0.5182256922388255,False,,
+mohammed_shami,mohammed_shami,lat_flex_release_deg,4,11.775353473543056,20.55512557086856,8.779772097325505,10.254591781521484,0.856179581243442,False,,
+mohammed_shami,mohammed_shami,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+mohammed_shami,mohammed_shami,bfc_to_ffc_ms,6,283.33333333333326,300.0,16.666666666666742,185.32499999999996,0.08993210126354645,False,,
+mohammed_shami,mohammed_shami,ffc_to_release_ms,4,33.33333333333333,66.66666666666667,33.33333333333334,133.35,0.24996875390576187,False,,
+mohammed_siraj,mohammed_siraj,shoulder_rot_2d_deg,5,7.260331695484332,19.7341955841093,12.473863888624969,11.8,1.0571071092055058,False,,
+mohammed_siraj,mohammed_siraj,shoulder_rot_3d_deg,5,15.886286673722312,45.31636909297319,29.43008241925088,16.9,1.7414249952219456,False,,
+mohammed_siraj,mohammed_siraj,lat_flex_ffc_deg,5,14.33208155603773,15.977120456220785,1.6450389001830548,10.95,0.15023186303041597,False,,
+mohammed_siraj,mohammed_siraj,lat_flex_release_deg,5,27.697380330300803,23.967383155851607,-3.7299971744491955,8.1,-0.4604934783270612,False,,
+mohammed_siraj,mohammed_siraj,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+mohammed_siraj,mohammed_siraj,bfc_to_ffc_ms,5,200.0,233.33333333333331,33.333333333333314,133.35,0.24996875390576165,False,,
+mohammed_siraj,mohammed_siraj,ffc_to_release_ms,5,66.66666666666667,66.66666666666667,0.0,133.35,0.0,False,,
+morne_morkel,morne_morkel,shoulder_rot_2d_deg,4,12.75636336708391,14.161258023050497,1.4048946559665865,11.8,0.11905886914971071,False,,
+morne_morkel,morne_morkel,shoulder_rot_3d_deg,4,30.91892974478003,8.918100964356313,-22.000828780423717,16.9,-1.3018241881907526,False,,
+morne_morkel,morne_morkel,lat_flex_ffc_deg,5,23.904860422135872,5.707635081874041,-18.19722534026183,18.927421856641228,-0.9614212372973984,False,,
+morne_morkel,morne_morkel,lat_flex_release_deg,4,25.06222254438533,25.898932322625612,0.8367097782402801,8.1,0.10329750348645435,False,,
+morne_morkel,morne_morkel,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+morne_morkel,morne_morkel,bfc_to_ffc_ms,4,350.0,266.66666666666663,-83.33333333333337,160.61499999999995,-0.5188390457512274,False,,
+morne_morkel,morne_morkel,ffc_to_release_ms,4,83.33333333333334,133.33333333333334,50.0,133.35,0.3749531308586427,False,,
+mustafizur_rahman,mustafizur_rahman,shoulder_rot_2d_deg,4,28.77786439366964,26.28753997746582,-2.490324416203819,19.489210863546287,-0.12777964349812962,False,,
+mustafizur_rahman,mustafizur_rahman,shoulder_rot_3d_deg,4,70.5332939729487,25.59442204641047,-44.938871926538226,37.92612998090602,-1.184905286913344,False,,
+mustafizur_rahman,mustafizur_rahman,lat_flex_ffc_deg,5,7.2401237901076305,3.377193980691934,-3.8629298094156965,10.95,-0.35277897802883074,False,,
+mustafizur_rahman,mustafizur_rahman,lat_flex_release_deg,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+mustafizur_rahman,mustafizur_rahman,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+mustafizur_rahman,mustafizur_rahman,bfc_to_ffc_ms,4,233.3333333333333,116.66666666666667,-116.66666666666661,133.35,-0.8748906386701659,False,,
+mustafizur_rahman,mustafizur_rahman,ffc_to_release_ms,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+nahid_rana,nahid_rana,shoulder_rot_2d_deg,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+nahid_rana,nahid_rana,shoulder_rot_3d_deg,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+nahid_rana,nahid_rana,lat_flex_ffc_deg,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+nahid_rana,nahid_rana,lat_flex_release_deg,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+nahid_rana,nahid_rana,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+nahid_rana,nahid_rana,bfc_to_ffc_ms,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+nahid_rana,nahid_rana,ffc_to_release_ms,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+naseem_shah,naseem_shah,shoulder_rot_2d_deg,5,11.126346008395913,22.134569014970936,11.008223006575022,16.516754238912323,0.6664882728980985,False,,
+naseem_shah,naseem_shah,shoulder_rot_3d_deg,5,7.021761086180277,13.167092134906298,6.145331048726021,16.9,0.3636290561376344,False,,
+naseem_shah,naseem_shah,lat_flex_ffc_deg,6,13.817383531576061,10.983605046212615,-2.833778485363446,10.95,-0.258792555740954,False,,
+naseem_shah,naseem_shah,lat_flex_release_deg,5,18.192346956999273,20.081125438699555,1.8887784817002817,8.1,0.23318252860497307,False,,
+naseem_shah,naseem_shah,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+naseem_shah,naseem_shah,bfc_to_ffc_ms,5,216.66666666666669,200.0,-16.666666666666686,133.35,-0.12498437695288103,False,,
+naseem_shah,naseem_shah,ffc_to_release_ms,5,50.0,116.66666666666667,66.66666666666667,133.35,0.49993750781152363,False,,
+nathan_ellis,nathan_ellis,shoulder_rot_2d_deg,5,10.88231194831707,6.379149970203287,-4.503161978113784,11.8,-0.3816238964503207,False,,
+nathan_ellis,nathan_ellis,shoulder_rot_3d_deg,5,46.431718544860296,36.529972946320484,-9.901745598539812,27.152446294605845,-0.3646723205380913,False,,
+nathan_ellis,nathan_ellis,lat_flex_ffc_deg,6,-8.989440832040486,-0.7514117262705986,8.238029105769888,10.95,0.7523314251844647,False,,
+nathan_ellis,nathan_ellis,lat_flex_release_deg,4,15.811765248630465,20.13185641450518,4.3200911658747145,8.1,0.5333445883795944,False,,
+nathan_ellis,nathan_ellis,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+nathan_ellis,nathan_ellis,bfc_to_ffc_ms,5,300.0,400.0,100.0,133.35,0.7499062617172854,False,,
+nathan_ellis,nathan_ellis,ffc_to_release_ms,4,50.0,116.66666666666667,66.66666666666667,133.35,0.49993750781152363,False,,
+pat_cummins,pat_cummins,shoulder_rot_2d_deg,5,3.5797709744810717,4.303426398926742,0.7236554244456705,11.8,0.06132673088522631,False,,
+pat_cummins,pat_cummins,shoulder_rot_3d_deg,5,0.2713005900141496,8.849807503020614,8.578506913006464,16.9,0.507603959349495,False,,
+pat_cummins,pat_cummins,lat_flex_ffc_deg,5,5.7750140707623965,18.303044080722486,12.52803000996009,10.95,1.1441123296767206,False,,
+pat_cummins,pat_cummins,lat_flex_release_deg,4,28.693780550275534,29.630751804786335,0.9369712545108015,8.1,0.11567546351985204,False,,
+pat_cummins,pat_cummins,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+pat_cummins,pat_cummins,bfc_to_ffc_ms,5,250.0,333.33333333333337,83.33333333333337,133.35,0.6249218847644048,False,,
+pat_cummins,pat_cummins,ffc_to_release_ms,4,100.0,83.33333333333334,-16.666666666666657,133.35,-0.12498437695288082,False,,
+sam_curran,sam_curran,shoulder_rot_2d_deg,4,13.071025592932616,12.934803357826784,-0.13622223510583176,16.553498910823922,-0.00822921098673341,False,,
+sam_curran,sam_curran,shoulder_rot_3d_deg,4,41.948836794883206,51.225032874190376,9.27619607930717,30.786078136847877,0.30131139270397955,False,,
+sam_curran,sam_curran,lat_flex_ffc_deg,5,14.711205638701195,19.61378510157048,4.902579462869284,10.95,0.4477241518602086,False,,
+sam_curran,sam_curran,lat_flex_release_deg,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+sam_curran,sam_curran,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+sam_curran,sam_curran,bfc_to_ffc_ms,4,366.6666666666667,166.66666666666669,-200.0,133.35,-1.4998125234345707,False,,
+sam_curran,sam_curran,ffc_to_release_ms,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+shaheen_afridi,shaheen_afridi,shoulder_rot_2d_deg,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+shaheen_afridi,shaheen_afridi,shoulder_rot_3d_deg,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+shaheen_afridi,shaheen_afridi,lat_flex_ffc_deg,4,19.69346691763488,15.209665515064042,-4.483801402570837,10.95,-0.4094795801434554,False,,
+shaheen_afridi,shaheen_afridi,lat_flex_release_deg,4,25.532724229991935,25.21146432570437,-0.32125990428756523,8.1,-0.03966171657871176,False,,
+shaheen_afridi,shaheen_afridi,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+shaheen_afridi,shaheen_afridi,bfc_to_ffc_ms,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+shaheen_afridi,shaheen_afridi,ffc_to_release_ms,4,33.333333333333336,66.66666666666667,33.333333333333336,133.35,0.24996875390576181,False,,
+shamar_joseph,shamar_joseph,shoulder_rot_2d_deg,5,34.61788970256731,12.645875536968036,-21.972014165599276,12.29004572759534,-1.787789456003782,False,,
+shamar_joseph,shamar_joseph,shoulder_rot_3d_deg,5,30.29699499109553,41.60018769903195,11.303192707936418,16.9,0.6688279708838117,False,,
+shamar_joseph,shamar_joseph,lat_flex_ffc_deg,5,6.568142167818369,6.042996710477742,-0.5251454573406269,10.95,-0.04795848925485177,False,,
+shamar_joseph,shamar_joseph,lat_flex_release_deg,5,26.879135924861586,20.649612924996873,-6.229522999864713,8.1,-0.7690769135635449,False,,
+shamar_joseph,shamar_joseph,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+shamar_joseph,shamar_joseph,bfc_to_ffc_ms,5,200.0,200.0,0.0,133.35,0.0,False,,
+shamar_joseph,shamar_joseph,ffc_to_release_ms,5,100.0,66.66666666666667,-33.33333333333333,133.35,-0.24996875390576176,False,,
+shane_watson,shane_watson,shoulder_rot_2d_deg,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+shane_watson,shane_watson,shoulder_rot_3d_deg,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+shane_watson,shane_watson,lat_flex_ffc_deg,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+shane_watson,shane_watson,lat_flex_release_deg,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+shane_watson,shane_watson,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+shane_watson,shane_watson,bfc_to_ffc_ms,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+shane_watson,shane_watson,ffc_to_release_ms,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+stuart_broad,stuart_broad,shoulder_rot_2d_deg,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+stuart_broad,stuart_broad,shoulder_rot_3d_deg,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+stuart_broad,stuart_broad,lat_flex_ffc_deg,4,32.580632369286576,5.249576220587772,-27.331056148698803,16.7897204194458,-1.6278446255152683,False,,
+stuart_broad,stuart_broad,lat_flex_release_deg,1,,,,,,False,,"needs 4 deliveries with this metric, has 1"
+stuart_broad,stuart_broad,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+stuart_broad,stuart_broad,bfc_to_ffc_ms,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+stuart_broad,stuart_broad,ffc_to_release_ms,1,,,,,,False,,"needs 4 deliveries with this metric, has 1"
+taskin_ahmed,taskin_ahmed,shoulder_rot_2d_deg,4,9.063478645332676,20.32643472782376,11.262956082491083,11.8,0.9544878036009392,False,,
+taskin_ahmed,taskin_ahmed,shoulder_rot_3d_deg,4,11.776243131652336,6.456029703494565,-5.320213428157771,16.9,-0.3148055282933593,False,,
+taskin_ahmed,taskin_ahmed,lat_flex_ffc_deg,5,16.059656087478757,17.479000702750223,1.4193446152714664,10.95,0.12962051281017958,False,,
+taskin_ahmed,taskin_ahmed,lat_flex_release_deg,5,24.943528579922628,24.818327552886608,-0.1252010270360202,8.1,-0.015456916918027187,False,,
+taskin_ahmed,taskin_ahmed,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+taskin_ahmed,taskin_ahmed,bfc_to_ffc_ms,4,183.33333333333331,200.0,16.666666666666686,133.35,0.12498437695288103,False,,
+taskin_ahmed,taskin_ahmed,ffc_to_release_ms,5,66.66666666666667,50.0,-16.66666666666667,133.35,-0.12498437695288094,False,,
+tim_saudi,tim_saudi,shoulder_rot_2d_deg,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+tim_saudi,tim_saudi,shoulder_rot_3d_deg,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+tim_saudi,tim_saudi,lat_flex_ffc_deg,4,9.034741679129977,9.724304381009098,0.6895627018791206,10.95,0.06297376272868682,False,,
+tim_saudi,tim_saudi,lat_flex_release_deg,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+tim_saudi,tim_saudi,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+tim_saudi,tim_saudi,bfc_to_ffc_ms,3,,,,,,False,,"needs 4 deliveries with this metric, has 3"
+tim_saudi,tim_saudi,ffc_to_release_ms,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+trent_boult,trent_boult,shoulder_rot_2d_deg,4,6.130163891048809,17.500420944083675,11.370257053034866,11.8,0.9635811061893954,False,,
+trent_boult,trent_boult,shoulder_rot_3d_deg,4,6.051294260794293,0.5976430844567773,-5.453651176337516,16.9,-0.32270125303772285,False,,
+trent_boult,trent_boult,lat_flex_ffc_deg,5,9.976297257959668,-4.7080339410905845,-14.684331199050252,14.814603421316894,-0.991206499522006,False,,
+trent_boult,trent_boult,lat_flex_release_deg,4,21.220139025150402,17.740727070917647,-3.4794119542327557,8.1,-0.42955703138676,False,,
+trent_boult,trent_boult,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+trent_boult,trent_boult,bfc_to_ffc_ms,4,66.66666666666667,83.33333333333334,16.66666666666667,133.35,0.12498437695288094,False,,
+trent_boult,trent_boult,ffc_to_release_ms,4,133.33333333333334,116.66666666666667,-16.66666666666667,133.35,-0.12498437695288094,False,,
+wahab_riaz,wahab_riaz,shoulder_rot_2d_deg,4,25.270775555627512,22.389333597492747,-2.881441958134765,22.216695765912196,-0.12969714256770154,False,,
+wahab_riaz,wahab_riaz,shoulder_rot_3d_deg,4,87.48035045668003,20.23928917231993,-67.2410612843601,20.02804634077614,-3.3573450021163835,True,False,
+wahab_riaz,wahab_riaz,lat_flex_ffc_deg,4,11.310852907414075,-1.02338108922633,-12.334233996640405,19.743679954192945,-0.6247180882822706,False,,
+wahab_riaz,wahab_riaz,lat_flex_release_deg,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
+wahab_riaz,wahab_riaz,front_knee_ffc_deg,0,,,,,,False,,"needs 4 deliveries with this metric, has 0"
+wahab_riaz,wahab_riaz,bfc_to_ffc_ms,4,300.0,150.0,-150.0,185.325,-0.8093889113719143,False,,
+wahab_riaz,wahab_riaz,ffc_to_release_ms,2,,,,,,False,,"needs 4 deliveries with this metric, has 2"
