@@ -30,13 +30,13 @@
 shoulder_rot_2d_deg:
   region: lower_back
   direction: higher_riskier
-  evidence: B
-  evidence_note: "Weight code only (not a grade). Directly measured in 2D, but the literature on this metric is split (see conflicts)."
+  evidence: C
+  evidence_note: "Weight code only (not a grade). Lowered B -> C in M8: the 2D shoulder-width proxy and MediaPipe's 3D estimate agree only weakly on our 147 deliveries (Spearman 0.41 < 0.5), and event timing error moves it as much as the real spread (ratio 0.68)."
   contested: true
   view: [back, front]
   measurement: direct_2d
-  angle_error_deg: null            # fill from reports/angle_errors.csv (M6)
-  timing_uncertainty: null         # fill from reports/metric_sensitivity.csv (M8)
+  angle_error_deg: null            # M6: not measured against labels (shoulder width ratio has no hand label)
+  timing_uncertainty: 23.6         # M8: median max-min of the metric when all events move by up to 2 frames (reports/metric_sensitivity.csv, back view, 30 FPS)
   convention: >
     App value = absolute difference between apparent shoulder rotation at back-foot contact and at front-foot contact,
     from the shoulder-width / torso-length ratio of one camera (arccos of the ratio). It cannot tell the direction of
@@ -88,8 +88,8 @@ shoulder_rot_3d_deg:
   contested: true
   view: [any]
   measurement: inferred_3d
-  angle_error_deg: null
-  timing_uncertainty: null
+  angle_error_deg: null            # M6: not measured against labels (shoulder width ratio has no hand label)
+  timing_uncertainty: 33.8         # M8: median max-min of the metric when all events move by up to 2 frames (reports/metric_sensitivity.csv, back view, 30 FPS)
   convention: >
     App value = absolute wrapped change of the shoulder-line angle about the vertical axis between BFC and FFC,
     taken from a monocular world-coordinate pose estimate. It is NOT the minimum-based SCR of the papers.
@@ -110,8 +110,8 @@ lat_flex_ffc_deg:
   contested: true
   view: [back, front]
   measurement: direct_2d
-  angle_error_deg: null
-  timing_uncertainty: null
+  angle_error_deg: 3.3            # M6: median |model - my labels| trunk lean, 35 back-view frames (includes my labelling error)
+  timing_uncertainty: 21.9         # M8: median max-min of the metric when all events move by up to 2 frames (reports/metric_sensitivity.csv, back view, 30 FPS)
   convention: >
     App value = tilt of the mid-hip to mid-shoulder line from vertical in the image plane, positive when the trunk leans
     away from the bowling arm (0 = upright). Papers report thorax-relative-to-pelvis or thoracolumbar side flexion in 3D
@@ -144,8 +144,8 @@ lat_flex_release_deg:
   contested: true
   view: [back, front]
   measurement: direct_2d
-  angle_error_deg: null
-  timing_uncertainty: null
+  angle_error_deg: 3.3            # M6: median |model - my labels| trunk lean, 35 back-view frames (includes my labelling error)
+  timing_uncertainty: 16.2         # M8: median max-min of the metric when all events move by up to 2 frames (reports/metric_sensitivity.csv, back view, 30 FPS)
   convention: >
     Same as lat_flex_ffc_deg (image-plane trunk tilt from vertical, positive away from the bowling arm).
     The papers' 40-50 deg figures are thorax-relative-to-pelvis lateral flexion in 3D, so the app's tilt-from-vertical

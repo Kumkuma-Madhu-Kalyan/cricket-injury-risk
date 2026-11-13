@@ -1,0 +1,7 @@
+view,metric,n,median_range_if_events_off_by_2,spread_between_deliveries_p10_p90,ratio
+back,lat_flex_ffc_deg,169,21.9,29.3,0.75
+back,lat_flex_release_deg,169,16.2,15.5,1.04
+back,shoulder_rot_2d_deg,147,23.6,34.6,0.68
+back,shoulder_rot_3d_deg,147,33.8,61.4,0.55
+back,bfc_to_ffc_ms,169,266.7,366.7,0.73
+back,ffc_to_release_ms,169,266.7,133.3,2.0

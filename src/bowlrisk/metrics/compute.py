@@ -88,6 +88,11 @@ def compute(seq: PoseSeq, d: Delivery, view: str, hand: str, *, half_window: int
         res.flags.append("no back-foot contact: shoulder rotation and stride time skipped")
     low = seq.conf[[r_b if r_b is not None else r_f, r_f, r_r]].min(axis=0) < 0.5 if seq.conf is not None else None
     if low is not None and low.any():
-        res.flags.append("some joints had low confidence at an event: " +
-                         ", ".join(n for n, bad in zip(seq.names, low) if bad)[:200])
+        # arm joints are not confidence-checked in M6 (MediaPipe's wrist visibility is low in most frames), and no
+        # kept metric uses them, so only torso and leg joints are flagged here
+        arm = ("elbow", "wrist", "pinky", "index", "thumb")
+        bad_joints = [n for n, bad in zip(seq.names, low) if bad and not any(a in n for a in arm)
+                      and not any(k in n for k in ("eye", "ear", "mouth", "nose"))]
+        if bad_joints:
+            res.flags.append("some joints had low confidence at an event: " + ", ".join(bad_joints)[:200])
     return res
