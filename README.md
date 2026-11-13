@@ -16,7 +16,8 @@ a qualified coach or physiotherapist** (see `DECISIONS.md`).
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-# PyTorch first, CUDA build, from pytorch.org (pip's default Windows build is CPU only); then:
+# PyTorch first, CUDA build (pip's default Windows build is CPU only):
+pip install torch==2.14.1+cu126 torchvision==0.29.1+cu126 --index-url https://download.pytorch.org/whl/cu126
 pip install -r requirements.lock.txt
 pip install -e .
 ```
