@@ -24,3 +24,7 @@
 2026-11-13 M7-M10 done; stopped at the M10 reviewer gate
 - M7 events (183 clips), M8 metrics+sensitivity, M9 load index (descriptive), M10 scores + review package (status pending).
 - Next after the gate: M11 drift, M12/M13, M14 RAG (chroma shim), M15 coach (gate), M16 app, M17 results.
+
+2026-11-13 M11 to M17 done (after the owner said the M10 reviewer had seen the package)
+- M11 drift (K=2), M12 skipped (no expert labels), M13 DTW, M14 Chroma + Ollama hit rate, M15 coach audit (45/47 within 3 tries, wording rule added), M16 app tested in a browser on real clips, M17 results, limitations, README, lock file, clean-clone test, Word status report.
+- App analysis 2 to 9 s per 0.7 to 2.1 s 30 FPS clip (CPU MediaPipe); a coach plan 30 s to 2 min (llama3.1:8b, GPU).

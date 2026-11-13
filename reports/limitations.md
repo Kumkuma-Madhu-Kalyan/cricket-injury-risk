@@ -38,8 +38,13 @@ Every number below was measured in this project on the data named; where somethi
 11. **No learned-model comparison.** M12 (rules versus XGBoost versus baseline against expert labels) was not done: there are no expert
     labels. Nothing is claimed about a learned model.
 12. **Retrieval and coach.** Card search found an expected card in the top 3 for 13 of 13 test queries with real embeddings (11 of 13 at
-    rank 1); the word-matching fallback scores the same, so 13 queries do not separate them. COACH_LINE
-13. **Review.** REVIEW_LINE The thresholds shown on screen are marked unreviewed.
+    rank 1); the word-matching fallback scores the same, so 13 queries do not separate them. The coaching plan is written by `llama3.1:8b` (Ollama, local), checked by seven rules plus a wording rule against preventive claims, and fell back to the exercise library in 2 of 47 audited plans (45 valid within 3 tries, 23 on the first try); only moderate and high deliveries were audited, and in the app 3 of 3 early plans fell back because the server held an old copy of the code (after a restart the model wrote a valid plan in 2 attempts). The citations are checked to exist, not to support the sentence. The 18 exercises are NOT reviewed (reviewed: false).
+13. **Review.** Expert review of the thresholds and the plans was **not done**: the owner reported that the reviewer has seen the M10 package, but no reply was recorded; the M15 package (`reports/review_M15.md`) is pending. The thresholds shown on screen are marked unreviewed.
 14. **Not tested:** side or front views, frame rates other than 30, night footage, phones, bowlers other than these 36 (and any spin
     bowler), women's or junior bowlers, long videos (only 0.5 to 3.5 s clips were run end to end; the coarse-pass code for long videos
     is covered by tests on simulated bowlers only).
+15. **Reproducibility.** The same clip run through the app (re-encoded by ffmpeg, then pose) and through the batch path gave the same overall
+    level in 20 of 24 re-runs (83%) and the same score in 12; the front-foot-contact frame differed on 10. A one-frame event change can change a
+    level (Rauf 05: moderate 60 in the batch, high 100 in the app, because front-foot contact moved from frame 19 to 20).
+16. **Demo and clean install.** The app was driven in a browser by script (no human file dialog). A fresh clone with a new virtual environment
+    passed 190 of 191 tests (the one failure is the demo-mode test, by design). The screen recording is not made.
