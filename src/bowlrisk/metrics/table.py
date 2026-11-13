@@ -9,6 +9,12 @@ from ..pose.types import PoseSeq
 from .compute import ALL_METRICS, compute
 
 
+def _delivery_no(clip_id: str, fallback) -> int:
+    """Delivery number from names like bowler_delivery_03; otherwise the order within the clip."""
+    tail = clip_id.rsplit("_", 1)[-1]
+    return int(tail) if tail.isdigit() else int(fallback)
+
+
 def build_table(records: list[dict], manifest: dict[str, dict], *, with_load: bool = False) -> pd.DataFrame:
     """records come from events.batch.extract_clip; manifest maps clip_id to its manifest row.
 
@@ -36,7 +42,7 @@ def build_table(records: list[dict], manifest: dict[str, dict], *, with_load: bo
         if with_load and r["ffc"] is not None:
             load = landing_load(seq, r["ffc"], r["hand"])
         rows.append({"clip_id": r["clip_id"], "delivery": r["delivery"], "bowler_id": m.get("bowler_id", ""),
-                     "bowler_name": m.get("bowler_name", ""), "delivery_no": int(r["clip_id"].rsplit("_", 1)[-1]),
+                     "bowler_name": m.get("bowler_name", ""), "delivery_no": _delivery_no(r["clip_id"], r["delivery"]),
                      "bfc_frame": r["bfc"], "release_frame": r["release"], "release_ok": release_ok,
                      "view": m.get("view", ""), "hand": r["hand"], "fps": seq.fps, "ffc_frame": r["ffc"],
                      **{k: res.values[k] for k in ALL_METRICS}, **({"load_index": load["load_index"],
