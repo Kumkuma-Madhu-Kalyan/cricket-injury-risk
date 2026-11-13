@@ -1,0 +1,17 @@
+saved reports\clean_chris_woakes_delivery_01_right_wrist.png
+
+fs = 30 Hz, default cutoff 6.0 Hz
+share of keypoints under the confidence limit: 25.2%
+share still missing after filling short gaps:  24.8%
+
+share of frames below the confidence limit, per joint
+  left_shoulder   0.0%
+  right_shoulder  0.0%
+  left_hip        0.0%
+  right_hip       0.0%
+  left_knee       7.8%
+  right_knee      7.8%
+  left_ankle      2.0%
+  right_ankle     21.6%
+  left_wrist      90.2%
+  right_wrist     80.4%

@@ -11,9 +11,15 @@ from ..pose.types import PoseSeq
 ORDER = 4
 
 
+ARM_JOINTS = ("elbow", "wrist", "pinky", "index", "thumb")
+
+
 def default_cutoff(fs: float) -> float:
-    """Starting cutoff in Hz: 10 Hz, but never above 40% of the Nyquist frequency."""
-    return min(10.0, 0.4 * fs / 2)
+    """Cutoff in Hz. The guide's starting rule was 10 Hz but never above 40% of Nyquist (6 Hz at 30 FPS).
+    On our 30 FPS clips the plots (reports/clean_montage_*.png) showed 6 Hz rounding the foot-plant minima while
+    10 and 14 Hz were nearly identical and the raw MediaPipe tracks were already smooth, so M6 chose 10 Hz at
+    every frame rate (67% of Nyquist at 30 FPS). See DECISIONS.md."""
+    return min(10.0, 0.8 * fs / 2)
 
 
 def interpolate_gaps(x: np.ndarray, max_gap: int) -> np.ndarray:
@@ -58,7 +64,7 @@ def lowpass(x: np.ndarray, fs: float, cutoff_hz: float | None = None, order: int
 
 
 def clean(seq: PoseSeq, *, min_conf: float = 0.5, max_gap_s: float = 0.15,
-          cutoff_hz: float | None = None, smooth: bool = True) -> PoseSeq:
+          cutoff_hz: float | None = None, smooth: bool = True, arm_min_conf: float = 0.0) -> PoseSeq:
     """Return a cleaned copy. Records what it did in meta['clean'].
 
     smooth=False skips the low-pass filter. Use that for a coarse pass at a low frame rate,
@@ -67,7 +73,11 @@ def clean(seq: PoseSeq, *, min_conf: float = 0.5, max_gap_s: float = 0.15,
     fs = seq.eff_fps
     max_gap = max(1, int(round(max_gap_s * fs)))
     xy = seq.xy.copy()
-    xy[seq.conf < min_conf] = np.nan
+    limit = np.full(len(seq.names), min_conf)
+    for i, n in enumerate(seq.names):        # MediaPipe gives the raised wrist a visibility below 0.5 in about 70% of
+        if any(a in n for a in ARM_JOINTS):  # frames although the track is smooth, so arm joints use arm_min_conf
+            limit[i] = arm_min_conf          # (they are only used to time the release, never in an angle)
+    xy[seq.conf < limit[None, :]] = np.nan
     masked = float(np.isnan(xy).any(axis=2).mean())
     xy = interpolate_gaps(xy, max_gap)
     still_missing = float(np.isnan(xy).any(axis=2).mean())
@@ -79,7 +89,7 @@ def clean(seq: PoseSeq, *, min_conf: float = 0.5, max_gap_s: float = 0.15,
         world = lowpass(world, fs, cutoff_hz) if smooth else world
     out = copy.copy(seq)
     out.xy, out.world = xy, world
-    out.meta = {**seq.meta, "clean": {"min_conf": min_conf, "max_gap_rows": max_gap,
+    out.meta = {**seq.meta, "clean": {"min_conf": min_conf, "max_gap_rows": max_gap, "arm_min_conf": arm_min_conf,
                                        "cutoff_hz": (cutoff_hz or default_cutoff(fs)) if smooth else None, "fs": fs,
                                        "share_masked": masked, "share_still_missing": still_missing}}
     return out

@@ -34,7 +34,7 @@ def test_lowpass_leaves_short_runs_and_does_not_bridge_gaps():
 
 def test_default_cutoff_depends_on_frame_rate():
     assert clean.default_cutoff(60) == 10.0
-    assert clean.default_cutoff(30) == pytest.approx(6.0)
+    assert clean.default_cutoff(30) == pytest.approx(10.0)  # M6: 10 Hz chosen from plots at 30 FPS (was 6 Hz)
 
 
 def test_clean_masks_weak_points_and_records_what_it_did():

@@ -17,3 +17,6 @@
 2026-11-13 M5 labelling started (Claude Code session)
 - Setup: deps installed in .venv; pytest 186 passed, 1 failed (demo-mode test, expected). chromadb needs the grpc shim (see DECISIONS).
 - 36 crops made, 35 frames labelled (219 joints) before any model ran. Bake-off launched with scripts/bakeoff.py (mp_heavy, mp_full, yolov8m, yolov8x).
+
+2026-11-13 M6 done
+- scripts/plot_clean.py on 6 clips x 2 joints; clean.py cutoff and arm-joint rule changed (see DECISIONS); angle_errors.csv written; thresholds.yaml entries filled in M8.

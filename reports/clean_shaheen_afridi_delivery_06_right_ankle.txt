@@ -1,0 +1,17 @@
+saved reports\clean_shaheen_afridi_delivery_06_right_ankle.png
+
+fs = 30 Hz, default cutoff 6.0 Hz
+share of keypoints under the confidence limit: 14.8%
+share still missing after filling short gaps:  14.6%
+
+share of frames below the confidence limit, per joint
+  left_shoulder   0.0%
+  right_shoulder  0.0%
+  left_hip        0.0%
+  right_hip       0.0%
+  left_knee       0.0%
+  right_knee      0.0%
+  left_ankle      0.0%
+  right_ankle     0.0%
+  left_wrist      57.1%
+  right_wrist     57.1%
