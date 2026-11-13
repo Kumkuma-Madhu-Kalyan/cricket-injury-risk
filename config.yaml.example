@@ -1,0 +1,6 @@
+# Copy to config.yaml to change a setting. Any key you leave out keeps its default (see src/bowlrisk/config.py).
+llm_model: "llama3.1:8b"           # any model you have pulled with: ollama pull <name>
+embed_model: "nomic-embed-text"    # ollama pull nomic-embed-text
+pose_model: "models/pose_landmarker_heavy.task"
+pose_model_name: "mp_heavy"
+max_upload_minutes: 10

@@ -1,0 +1,58 @@
+"""One clip in, one assessment out. The app calls this; so can a script or a test."""
+from __future__ import annotations
+
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from .events import batch
+from .metrics import table
+from .risk import batch as rbatch
+from .risk import drift
+from .risk.score import MetricSpec, assess
+
+MIN_DELIVERIES = 3          # my choice: fewer deliveries than this and the clip-level median is not a pattern
+
+
+def analyse_clip(runner, n_frames: int, fps: float, view: str, hand: str, *, specs: dict[str, MetricSpec], regions: dict,
+                 out_dir, clip_id: str = "upload", bowler_id: str = "user", dataset: pd.DataFrame | None = None,
+                 **extract_kw) -> dict:
+    """runner(start, stop, step) -> PoseSeq. Returns the table of deliveries, the clip-level assessment and the drift table.
+
+    dataset: other deliveries (e.g. your metrics.csv) used as the reference for percentile levels."""
+    records = batch.extract_clip(runner, n_frames, fps, hand, clip_id, out_dir, **extract_kw)
+    if not records:
+        return {"ok": False, "reason": "no deliveries found: the bowling arm never went overhead in this clip",
+                "deliveries": pd.DataFrame(), "assessment": None, "per_delivery": pd.DataFrame(), "drift": pd.DataFrame(),
+                "flags": [], "view": view, "hand": hand, "fps": fps}
+    df = table.build_table(records, {clip_id: {"view": view, "bowler_id": bowler_id}}, with_load=True)
+    ref = pd.concat([dataset, df], ignore_index=True) if dataset is not None and len(dataset) else df
+    per_delivery = rbatch.score_table(df.assign(bowler_id=bowler_id), specs, regions)
+    # clip-level assessment: the median of each metric, with the reference built from the dataset plus this clip
+    med = {k: (float(df[k].median()) if df[k].notna().sum() >= min(MIN_DELIVERIES, len(df)) else float("nan")) for k in specs if k in df}
+    assessment = assess(med, specs, regions, rbatch.build_references(ref, specs, bowler_id), fps=float(df["fps"].min()),
+                        n_deliveries=len(df))
+    dr = drift.drift_table(df, specs)
+    flags = sorted({f for s in df["flags"] for f in str(s).split("; ") if f})
+    return {"ok": True, "reason": "", "deliveries": df, "assessment": assessment, "per_delivery": per_delivery, "drift": dr,
+            "flags": flags, "view": view, "hand": hand, "fps": fps, "n_deliveries": int(len(df)),
+            "metrics_median": {k: (None if not np.isfinite(v) else v) for k, v in med.items()}}
+
+
+def analyse_video(path, view: str, hand: str, *, pose_model: str, model_name: str, specs, regions, out_dir, clip_id="upload",
+                  bowler_id="user", dataset=None, max_minutes: float = 10.0) -> dict:
+    """Normalise the video, run pose on it, and analyse. Needs ffmpeg and the pose model file."""
+    from .ingest import video
+    from .pose import mediapipe_runner
+    info = video.probe(path)
+    if info.duration_s > max_minutes * 60:
+        raise ValueError(f"video is {info.duration_s / 60:.1f} minutes; the limit is {max_minutes:g}")
+    norm = Path(out_dir) / "normalised" / f"{clip_id}.mp4"
+    info = video.normalise(path, norm)
+    fps = info.avg_fps or info.fps
+    n_frames = int(round(info.duration_s * fps))
+    runner = lambda start, stop, step: mediapipe_runner.run(norm, pose_model, model_name=model_name,       # noqa: E731
+                                                            start=start, stop=stop, step=step)
+    return analyse_clip(runner, n_frames, fps, view, hand, specs=specs, regions=regions, out_dir=out_dir, clip_id=clip_id,
+                        bowler_id=bowler_id, dataset=dataset)

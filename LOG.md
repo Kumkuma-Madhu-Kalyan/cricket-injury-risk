@@ -8,3 +8,8 @@
 - Reviewer OK recorded (doc/reviewer_reply_m2.txt). Source note read (data/source_info/dataset.txt.txt).
 - Starter code copied into the repo for adaptation (src/, tests/, scripts/, app/). Starter tests on the real evidence: 183 pass; 1 expected failure (demo-mode check, real evidence now exists); 2 fail only because the test fixtures need ffmpeg 5.1+.
 - data/manifest.csv built for the 259 clips (scripts/make_manifest.py).
+
+2026-11-13 M3 and M4 done
+- Manifest: 259 clips, 50 bowlers (starter schema plus path, bowler_name, bowler_type, camera_motion_px). Source: Kaggle raiyansayeed/cricket-bowling-video-dataset.
+- Intake: all clips 1080x1920 at 30 FPS (flagged low reliability), 0.5 to 3.5 s. 183 accepted (36 pace bowlers, back view); 76 spin clips rejected as out of scope. 183 clips copied to data/interim/clips.
+- Changed from the starter: ffmpeg flag fallback for versions before 5.1, minimum clip length 0.5 s, row `path` support, copy-instead-of-re-encode, camera movement as a flag.

@@ -1,0 +1,2 @@
+[server]
+maxUploadSize = 1000      # megabytes; the default of 200 is too small for a 10-minute phone video
