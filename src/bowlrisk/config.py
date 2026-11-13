@@ -9,8 +9,8 @@ import yaml
 
 @dataclass
 class Config:
-    pose_model: str = "models/pose_landmarker_heavy.task"
-    pose_model_name: str = "mp_heavy"
+    pose_model: str = "models/pose_landmarker_full.task"
+    pose_model_name: str = "mp_full"
     thresholds: str = "evidence/thresholds.yaml"
     regions: str = "evidence/regions.yaml"
     sources: str = "evidence/sources.csv"
