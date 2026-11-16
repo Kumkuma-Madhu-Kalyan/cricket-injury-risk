@@ -163,38 +163,38 @@ Generated from the CSV files in reports/. A missing table means that step has no
 
 ## M15: how often the coach plan passed its checks
 
-47 rows from `coach_audit.csv`.
+67 rows from `coach_audit.csv`.
 
-| clip_id                          | overall   |   n_hits |   tries | source   | first_try_ok   |   seconds | problems                                                                                                                                                                                                                                                                                                     |
-|:---------------------------------|:----------|---------:|--------:|:---------|:---------------|----------:|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| brett_lee_delivery_03            | moderate  |        6 |       3 | fallback | False          |      56.6 | week 1: expected 3 sessions, got 2 | week 2: expected 3 sessions, got 2 | week 2 session 2: nothing for flagged region 'lower_back'                                                                                                                                                                          |
-| brett_lee_delivery_04            | moderate  |        6 |       3 | fallback | False          |      58.8 | week 1 session 1: 3 exercises, expected 4 to 6 | week 1 session 2: 3 exercises, expected 4 to 6 | week 1 session 3: 3 exercises, expected 4 to 6 | week 2 session 1: 3 exercises, expected 4 to 6 | week 2 session 2: 3 exercises, expected 4 to 6 | week 2 session 2: nothing for flagged region 'lower_bac |
-| haris_rauf_delivery_03           | moderate  |        6 |       1 | llm      | True           |      21.9 | nan                                                                                                                                                                                                                                                                                                          |
-| haris_rauf_delivery_05           | moderate  |        6 |       1 | llm      | True           |      20.6 | nan                                                                                                                                                                                                                                                                                                          |
-| haris_rauf_delivery_06           | moderate  |        6 |       1 | llm      | True           |      20.5 | nan                                                                                                                                                                                                                                                                                                          |
-| hasan_mahmud_delivery_01         | high      |        6 |       2 | llm      | False          |      36.3 | nan                                                                                                                                                                                                                                                                                                          |
-| hasan_mahmud_delivery_02         | moderate  |        6 |       1 | llm      | True           |      22.4 | nan                                                                                                                                                                                                                                                                                                          |
-| hasan_mahmud_delivery_05         | moderate  |        6 |       1 | llm      | True           |      19   | nan                                                                                                                                                                                                                                                                                                          |
-| james_anderson_delivery_04       | high      |        6 |       3 | llm      | False          |      53.8 | nan                                                                                                                                                                                                                                                                                                          |
-| james_anderson_delivery_05       | moderate  |        6 |       2 | llm      | False          |      39.3 | nan                                                                                                                                                                                                                                                                                                          |
-| jasprit_bumrah_delivery_03       | moderate  |        6 |       2 | llm      | False          |      40.7 | nan                                                                                                                                                                                                                                                                                                          |
-| jasprit_bumrah_delivery_06       | moderate  |        6 |       1 | llm      | True           |      19.8 | nan                                                                                                                                                                                                                                                                                                          |
-| jofra_archer_delivery_05         | moderate  |        6 |       2 | llm      | False          |      38.1 | nan                                                                                                                                                                                                                                                                                                          |
-| josh_hazlewood_delivery_06       | moderate  |        6 |       2 | llm      | False          |      39.4 | nan                                                                                                                                                                                                                                                                                                          |
-| kagiso_rabada_delivery_02        | high      |        6 |       2 | llm      | False          |      46   | nan                                                                                                                                                                                                                                                                                                          |
-| kagiso_rabada_delivery_03        | high      |        6 |       3 | llm      | False          |      59.9 | nan                                                                                                                                                                                                                                                                                                          |
-| lasith_malinga_delivery_04       | high      |        6 |       1 | llm      | True           |      18.5 | nan                                                                                                                                                                                                                                                                                                          |
-| lockie_furguson_delivery_01      | moderate  |        6 |       1 | llm      | True           |      18.4 | nan                                                                                                                                                                                                                                                                                                          |
-| lockie_furguson_delivery_05      | high      |        6 |       1 | llm      | True           |      19.3 | nan                                                                                                                                                                                                                                                                                                          |
-| mashrafe_bin_mortaza_delivery_05 | moderate  |        6 |       1 | llm      | True           |      20.8 | nan                                                                                                                                                                                                                                                                                                          |
-| mashrafe_bin_mortaza_delivery_06 | high      |        6 |       1 | llm      | True           |      18.2 | nan                                                                                                                                                                                                                                                                                                          |
-| mitchell_johnson_delivery_04     | moderate  |        6 |       2 | llm      | False          |      39.3 | nan                                                                                                                                                                                                                                                                                                          |
-| mitchell_starc_delivery_01       | moderate  |        6 |       2 | llm      | False          |      42.7 | nan                                                                                                                                                                                                                                                                                                          |
-| mitchell_starc_delivery_04       | high      |        6 |       2 | llm      | False          |      36   | nan                                                                                                                                                                                                                                                                                                          |
-| mitchell_starc_delivery_06       | high      |        6 |       1 | llm      | True           |      18.6 | nan                                                                                                                                                                                                                                                                                                          |
+| clip_id                          | overall   |   n_hits |   tries | source   | first_try_ok   |   seconds |   problems |
+|:---------------------------------|:----------|---------:|--------:|:---------|:---------------|----------:|-----------:|
+| brett_lee_delivery_03            | moderate  |        6 |       1 | llm      | True           |       4.9 |        nan |
+| brett_lee_delivery_04            | moderate  |        6 |       1 | llm      | True           |       3.1 |        nan |
+| haris_rauf_delivery_03           | moderate  |        6 |       1 | llm      | True           |       3.9 |        nan |
+| haris_rauf_delivery_05           | moderate  |        6 |       3 | llm      | False          |      12   |        nan |
+| haris_rauf_delivery_06           | moderate  |        6 |       1 | llm      | True           |       3.8 |        nan |
+| hasan_mahmud_delivery_01         | high      |        6 |       1 | llm      | True           |       4.5 |        nan |
+| hasan_mahmud_delivery_02         | moderate  |        6 |       1 | llm      | True           |       3.8 |        nan |
+| hasan_mahmud_delivery_05         | moderate  |        6 |       3 | llm      | False          |      12   |        nan |
+| james_anderson_delivery_04       | high      |        6 |       1 | llm      | True           |       3.8 |        nan |
+| james_anderson_delivery_05       | moderate  |        6 |       1 | llm      | True           |       3.8 |        nan |
+| jasprit_bumrah_delivery_03       | moderate  |        6 |       1 | llm      | True           |       4.7 |        nan |
+| jasprit_bumrah_delivery_06       | moderate  |        6 |       1 | llm      | True           |       3.7 |        nan |
+| jofra_archer_delivery_05         | moderate  |        6 |       3 | llm      | False          |      14   |        nan |
+| josh_hazlewood_delivery_06       | moderate  |        6 |       1 | llm      | True           |       4   |        nan |
+| kagiso_rabada_delivery_02        | high      |        6 |       1 | llm      | True           |       3.9 |        nan |
+| kagiso_rabada_delivery_03        | high      |        6 |       1 | llm      | True           |       4.1 |        nan |
+| lasith_malinga_delivery_04       | high      |        6 |       2 | llm      | False          |       6.7 |        nan |
+| lockie_furguson_delivery_01      | moderate  |        6 |       1 | llm      | True           |       3.7 |        nan |
+| lockie_furguson_delivery_05      | high      |        6 |       1 | llm      | True           |       4.8 |        nan |
+| mashrafe_bin_mortaza_delivery_05 | moderate  |        6 |       1 | llm      | True           |       3.7 |        nan |
+| mashrafe_bin_mortaza_delivery_06 | high      |        6 |       1 | llm      | True           |       3.6 |        nan |
+| mitchell_johnson_delivery_04     | moderate  |        6 |       1 | llm      | True           |       4.7 |        nan |
+| mitchell_starc_delivery_01       | moderate  |        6 |       3 | llm      | False          |      13.7 |        nan |
+| mitchell_starc_delivery_04       | high      |        6 |       1 | llm      | True           |       4.6 |        nan |
+| mitchell_starc_delivery_06       | high      |        6 |       1 | llm      | True           |       3.6 |        nan |
 
 
-## M16: the same clip through the app path and the batch path
+## M16: the same clip through the app path and the batch path (before the fix: the app re-encoded clips)
 
 24 rows from `app_vs_batch.csv`.
 
@@ -226,7 +226,39 @@ Generated from the CSV files in reports/. A missing table means that step has no
 | james_anderson_delivery_03       | low      | low      |             0 |           0 |         -7 |           -2.13 |
 
 
-**Coach audit summary:** 47 plans; valid on the first try 23; valid within 3 tries 45; fell back to the library 2; median 34 s.
+## M16: the same 24 clips after the app stopped re-encoding
+
+24 rows from `app_vs_batch_after_D3.csv`.
+
+| clip                             | batch    | app      |   batch_score |   app_score |   ffc_diff |
+|:---------------------------------|:---------|:---------|--------------:|------------:|-----------:|
+| jasprit_bumrah_delivery_06       | moderate | moderate |            35 |          35 |          0 |
+| mohammed_shami_delivery_02       | moderate | moderate |            50 |          50 |          0 |
+| haris_rauf_delivery_01           | low      | low      |             0 |           0 |          0 |
+| james_faulkner_delivery_01       | low      | low      |             0 |           0 |          0 |
+| pat_cummins_delivery_04          | low      | low      |             0 |           0 |          0 |
+| mohammed_shami_delivery_03       | high     | high     |            70 |          70 |          0 |
+| morne_morkel_delivery_03         | moderate | moderate |            35 |          35 |          0 |
+| dj_bravo_delivery_01             | low      | low      |             0 |           0 |          0 |
+| mohammed_siraj_delivery_04       | low      | low      |            30 |          30 |          0 |
+| naseem_shah_delivery_05          | low      | low      |            20 |          20 |          0 |
+| chris_woakes_delivery_06         | low      | low      |             5 |           5 |          0 |
+| brett_lee_delivery_05            | low      | low      |             0 |           0 |          0 |
+| mashrafe_bin_mortaza_delivery_01 | low      | low      |            25 |          25 |          0 |
+| stuart_broad_delivery_04         | low      | low      |            10 |          10 |          0 |
+| nathan_ellis_delivery_06         | low      | low      |            10 |          10 |          0 |
+| mustafizur_rahman_delivery_03    | high     | high     |            90 |          90 |          0 |
+| nathan_ellis_delivery_04         | moderate | moderate |            35 |          35 |          0 |
+| sam_curran_delivery_03           | high     | high     |           100 |         100 |          0 |
+| trent_boult_delivery_05          | low      | low      |             0 |           0 |          0 |
+| taskin_ahmed_delivery_02         | low      | low      |            20 |          20 |          0 |
+| james_anderson_delivery_01       | low      | low      |             0 |           0 |          0 |
+| jofra_archer_delivery_05         | moderate | moderate |            35 |          35 |          0 |
+| naseem_shah_delivery_02          | low      | low      |            20 |          20 |          0 |
+| james_anderson_delivery_03       | low      | low      |             0 |           0 |          0 |
+
+
+**Coach audit summary:** 67 plans; valid on the first try 57; valid within 3 tries 67; fell back to the library 0; median 4 s.
 
 
 _Not produced: M12 (rules vs learned model vs baseline): no expert labels exist, so it was not run._
@@ -247,5 +279,5 @@ _Not produced: M12 (rules vs learned model vs baseline): no expert labels exist,
 - **Sensitivity:** every metric's event-timing range is 0.55 to 2.0 times the real spread between deliveries; the release-based metrics move the most. All of them are treated with extra caution.
 - **Score distribution:** 122 low, 30 moderate, 17 high, 14 not assessed. They do not all fall in one level, but all "high" come from a percentile (relative) metric, and 84% of deliveries have a borderline metric. Bands were not moved.
 - **Drift:** 36 bowler spells (2 to 6 clips each) with K=2; 6 of 144 spell-metric pairs flagged, none checked in the video.
-- **Coach:** 23 of 47 plans valid on the first try, 45 within 3 tries, 2 fell back; only moderate and high deliveries were tested.
-- **App vs batch:** the same clip gave the same overall level in 20 of 24 re-runs (83%), same score in 12.
+- **Coach (exercises chosen by fixed rules, the model only writes text):** 67 plans (47 moderate or high, 20 low): 57 valid on the first try, all 67 within 3 tries, none fell back to fixed text. An earlier design where the model chose the exercises had 45 of 47 within 3 tries, but quoted angles and cited weakly related cards.
+- **App vs batch:** before the fix the same clip gave the same overall level in 20 of 24 re-runs (83%) and the same score in 12; after the app stopped re-encoding, 24 of 24 give the same level and score. A one-frame event change can still change a level.

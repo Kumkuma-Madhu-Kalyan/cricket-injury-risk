@@ -4,6 +4,7 @@
 # has looked at it. Every item carries the caution "coach/physio supervised; not proven to prevent injury".
 # Where a paper gives sets/reps they are used; otherwise the dose is only a starting suggestion and the item says so.
 # Reading the papers did not show that any of these prevent injury in cricket bowlers.
+# 2026-11-17: min_week / default_plan and some caution text follow advice written by an AI in an expert role (see DECISIONS.md); NOT a human review, every item stays reviewed: false.
 # ---- lower back ----
 - id: front_plank
   name: Front plank
@@ -67,7 +68,8 @@
   reps: "10 to 20 seconds"
   source: forrest2020          # p66: static prone holds to build trunk-extensor endurance
   reviewed: false
-  cautions: "Coach/physio supervised; not proven to prevent injury. Stop if it hurts, particularly with back pain on extension. The dose is a starting suggestion, not from the source."
+  cautions: "Coach/physio supervised; not proven to prevent injury. Stop if it hurts, particularly with back pain on extension. The dose is a starting suggestion, not from the source. Symptom-free bowlers only, with clinician clearance; not for anyone with current or past back pain or known pars stress."
+  default_plan: false     # never in an automatic plan (extension-loaded; needs clinician clearance). Bird-dog is the default.
 - id: pallof_press
   name: Pallof press (anti-rotation)
   regions: [lower_back]
@@ -95,7 +97,8 @@
   reps: "3 repetitions, adding 1 to 2 a week up to 12 to 15"
   source: forrest2020          # p68-70: Nordic hamstring 1x3 rising to 1x15 in the example 8-week programme; wcsmc2015 p23 recommends eccentric hamstring work
   reviewed: false
-  cautions: "Coach/physio supervised; not proven to prevent injury. High-demand eccentric work: not for a bowler with a current hamstring problem."
+  cautions: "Coach/physio supervised; not proven to prevent injury. High-demand eccentric work: not for a bowler with a current hamstring problem. Evidence is from football, not tested in bowlers; start low, build over weeks, keep away from heavy bowling days."
+  min_week: 2             # not in week 1 (start low volume; heavy soreness expected)
 - id: copenhagen_adductor
   name: Copenhagen adductor
   regions: [front_leg]
@@ -131,7 +134,8 @@
   reps: "5"
   source: callaghan2021        # p7-8: eccentric capacity work with double- and single-leg altitude landings; hislen2023thesis p89-90 drop jumps for front-knee control
   reviewed: false
-  cautions: "Coach/physio supervised; not proven to prevent injury. Do not use with knee, ankle or shin pain. The dose is a starting suggestion, not from the source."
+  cautions: "Coach/physio supervised; not proven to prevent injury. Do not use with knee, ankle or shin pain. The dose is a starting suggestion, not from the source. A plyometric: only pain-free, from a low step, supervised; not with shin or foot pain."
+  min_week: 2             # not in week 1; only after good control of split squat and single-leg balance
 - id: calf_raise
   name: Calf raise
   regions: [front_leg, general]
@@ -163,7 +167,7 @@
 - id: dynamic_warmup
   name: Dynamic warm-up
   regions: [general]
-  how: "Easy jogging with arm circles, heel flicks, high knees, side steps and short shuttle runs, building up gradually before bowling."
+  how: "Before bowling: easy jogging, running drills (heel flicks, high knees, side steps, short shuttles), hip and upper-back mobility, light band activation, then build-up deliveries. It is preparation, not treatment."
   sets: 1
   reps: "5 to 10 minutes"
   source: forrest2020          # p69-70: session starts with a dynamic warm-up

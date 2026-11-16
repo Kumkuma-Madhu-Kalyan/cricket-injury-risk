@@ -55,7 +55,7 @@ def analyse_video(path, view: str, hand: str, *, pose_model: str, model_name: st
     if info.duration_s > max_minutes * 60:
         raise ValueError(f"video is {info.duration_s / 60:.1f} minutes; the limit is {max_minutes:g}")
     norm = Path(out_dir) / "normalised" / f"{clip_id}.mp4"
-    info = video.normalise(path, norm)
+    info = video.prepare(path, norm)        # copies an upright constant-rate H.264 clip unchanged, as the batch path does (D3)
     fps = info.avg_fps or info.fps
     n_frames = int(round(info.duration_s * fps))
     runner = lambda start, stop, step: mediapipe_runner.run(norm, pose_model, model_name=model_name,       # noqa: E731

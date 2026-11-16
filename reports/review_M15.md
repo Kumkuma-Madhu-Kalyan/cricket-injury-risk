@@ -1,5 +1,7 @@
 # Review package for M15 (local coach and exercise library)
 
+**UPDATE 2026-11-17: the plan design changed after the owner's decision.** The exercises, weeks, sessions and doses are now chosen by fixed rules in code (warm-up first, one exercise per flagged region taking turns, 5 per session, 3 sessions a week for 2 weeks; the prone trunk-extensor hold is never automatic; Nordic hamstring and drop landing start in week 2). The local model only writes a summary and one finding per flagged region, from levels (no measured values), so the plan text has no angles; citations must list the flagged region and contain a word tied to the flagged metric and appear as "background reading". Every plan opens with "General strength and control work... not treatment... has not been shown to prevent injury". A pain screen comes first; a yes shows "see a physiotherapist or doctor" and no plan. New audit: 67 plans (47 moderate or high, 20 low), 57 valid first try, all 67 within 3 tries, none fell back (`reports/coach_audit.csv`). The sections below describe the earlier version and the readings that led to this change. An AI wrote advice on the 18 exercises (15 approve, 3 change: prone trunk hold, Nordic hamstring, drop landing); that advice is applied as rules but **all 18 stay reviewed: false** until a qualified person answers.
+
 Status: **pending**. No coach or physiotherapist has reviewed the plans or the exercises. All 18 exercises in
 `evidence/exercise_library.yaml` are `reviewed: false`, and the app says so in a warning on every plan.
 

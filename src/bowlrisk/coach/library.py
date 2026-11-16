@@ -31,6 +31,8 @@ class Exercise:
     source: str | None = None
     reviewed: bool = False
     cautions: str = ""
+    min_week: int = 1            # earliest plan week the fixed rules may use it (progression)
+    default_plan: bool = True    # False: never put it in an automatic plan (needs a clinician's clearance)
 
 
 def load_library(path, source_ids: set[str] | None = None, region_ids: set[str] | None = None):
@@ -42,7 +44,8 @@ def load_library(path, source_ids: set[str] | None = None, region_ids: set[str] 
         try:
             e = Exercise(id=str(d["id"]), name=str(d["name"]), regions=[str(r) for r in d["regions"]], how=str(d["how"]),
                          sets=int(d["sets"]), reps=str(d["reps"]), source=d.get("source"), reviewed=bool(d.get("reviewed", False)),
-                         cautions=str(d.get("cautions") or ""))
+                         cautions=str(d.get("cautions") or ""), min_week=int(d.get("min_week", 1)),
+                         default_plan=bool(d.get("default_plan", True)))
         except (KeyError, TypeError, ValueError) as err:
             problems.append(f"{where}: missing or invalid field ({err})")
             continue

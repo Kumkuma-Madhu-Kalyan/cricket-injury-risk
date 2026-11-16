@@ -1,0 +1,16 @@
+clip_id,overall,n_hits,tries,source,first_try_ok,seconds,problems
+brett_lee_delivery_03,moderate,6,3,llm,False,10.6,
+brett_lee_delivery_04,moderate,6,3,fallback,False,16.4,"two findings for region 'lower_back' | number '50' in the text is not allowed (no angles, scores or percentages)"
+haris_rauf_delivery_03,moderate,6,3,fallback,False,14.8,"number '50' in the text is not allowed (no angles, scores or percentages)"
+haris_rauf_delivery_05,moderate,6,2,llm,False,7.5,
+haris_rauf_delivery_06,moderate,6,3,fallback,False,13.3,cites 'alway-internal-oblique-pattern' which does not match the region and metric of 'lower_back' | cites 'orchard-side-of-body' which does not match the region and metric of 'lower_back' | cites 'alway-warning-signs' which does not match the region and metric of 'lower_back' | number '50' in the te
+hasan_mahmud_delivery_01,high,6,3,fallback,False,18.4,"two findings for region 'lower_back' | number '50' in the text is not allowed (no angles, scores or percentages)"
+hasan_mahmud_delivery_02,moderate,6,3,fallback,False,21.6,"two findings for region 'lower_back' | number '50' in the text is not allowed (no angles, scores or percentages)"
+hasan_mahmud_delivery_05,moderate,6,2,llm,False,9.4,
+james_anderson_delivery_04,high,6,3,fallback,False,178.9,"two findings for region 'lower_back' | number '50' in the text is not allowed (no angles, scores or percentages)"
+james_anderson_delivery_05,moderate,6,2,llm,False,7.9,
+jasprit_bumrah_delivery_03,moderate,6,2,llm,False,7.2,
+jasprit_bumrah_delivery_06,moderate,6,3,llm,False,13.5,
+jofra_archer_delivery_05,moderate,6,2,llm,False,8.5,
+josh_hazlewood_delivery_06,moderate,6,3,fallback,False,19.6,"two findings for region 'lower_back' | number '50' in the text is not allowed (no angles, scores or percentages)"
+kagiso_rabada_delivery_02,high,6,3,fallback,False,22.7,"two findings for region 'lower_back' | number '50' in the text is not allowed (no angles, scores or percentages)"

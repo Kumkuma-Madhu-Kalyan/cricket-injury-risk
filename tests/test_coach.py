@@ -1,5 +1,6 @@
 import copy
 import json
+import re
 from types import SimpleNamespace
 
 import pytest
@@ -13,45 +14,71 @@ from bowlrisk.rag.index import Hit
 CFG = plan.PlanConfig()
 
 
-def ex(id, regions, reviewed=False):
-    return Exercise(id, id.title(), regions, "how", 3, "10", None, reviewed, "")
+def ex(id, regions, reviewed=False, min_week=1, default_plan=True):
+    return Exercise(id, id.title(), regions, "how", 3, "10", None, reviewed, "", min_week, default_plan)
 
 
-LIB = [ex("plank", ["lower_back"], True), ex("bridge", ["lower_back", "front_leg"]), ex("squat", ["front_leg"]),
-       ex("bug", ["lower_back", "general"]), ex("calf", ["front_leg", "general"]), ex("hinge", ["lower_back", "general"])]
-HITS = [Hit("c1", "T1", "s1", "review", "text", "limits", ["lumbar"], ["lower_back"], 0.1),
-        Hit("c2", "T2", "s2", "review", "text", "limits", [], ["front_leg"], 0.2)]
+LIB = [ex("dynamic_warmup", ["general"]), ex("plank", ["lower_back"], True), ex("bridge", ["lower_back", "front_leg"]),
+       ex("squat", ["front_leg"]), ex("bug", ["lower_back", "general"]), ex("calf", ["front_leg", "general"]),
+       ex("hinge", ["lower_back", "general"]), ex("bird", ["lower_back"])]
+HITS = [Hit("c1", "T1", "s1", "review", "Lateral trunk flexion note", "limits", ["lumbar"], ["lower_back"], 0.1),
+        Hit("c2", "T2", "s2", "review", "text", "limits", [], ["front_leg"], 0.2),
+        Hit("c3", "T3", "s3", "review", "Hamstring note only", "limits", [], ["lower_back"], 0.3)]
 
 
 def assessment(back="high", leg="moderate"):
-    metrics = {"lat_flex_ffc_deg": {"value": 33.46, "level": "high", "evidence": "B", "borderline": False},
-               "front_knee_ffc_deg": {"value": 152.0, "level": "moderate", "evidence": "C", "borderline": True}}
+    metrics = {"lat_flex_ffc_deg": {"value": 33.46, "level": "high", "evidence": "B", "borderline": False, "basis": "percentile"},
+               "front_knee_ffc_deg": {"value": 152.0, "level": "moderate", "evidence": "C", "borderline": True, "basis": "bands"}}
     return {"score": 85, "overall": back, "confidence": "medium", "notes": [], "metrics": metrics,
-            "regions": {"lower_back": {"label": "Lower back", "level": back, "metrics": ["lat_flex_ffc_deg"], "injury_types": ["lumbar bone stress injury"]},
+            "regions": {"lower_back": {"label": "Lower back", "level": back, "metrics": ["lat_flex_ffc_deg"],
+                                       "injury_types": ["lumbar bone stress injury"]},
                         "front_leg": {"label": "Front leg", "level": leg, "metrics": ["front_knee_ffc_deg"], "injury_types": []}}}
 
 
-def good_plan():
-    sessions = [{"exercises": [{"id": i, "why": "Targets the flagged area."} for i in ["plank", "squat", "bridge", "bug"]]} for _ in range(3)]
-    return {"summary": "Lean at front-foot contact was high at 33.5 degrees.",
-            "findings": [{"region": "lower_back", "what_we_saw": "Lateral lean came out high.", "cites": ["c1"]},
+def good_plan(a=None):
+    return {"summary": "The overall pattern is high with medium confidence.",
+            "findings": [{"region": "lower_back",
+                          "what_we_saw": "Lateral lean came out high, relative to the other deliveries in this project.", "cites": ["c1"]},
                          {"region": "front_leg", "what_we_saw": "Front knee came out moderate.", "cites": ["c2"]}],
-            "weeks": [{"week": 1, "sessions": copy.deepcopy(sessions)}, {"week": 2, "sessions": copy.deepcopy(sessions)}],
-            "cautions": ["Stop if anything hurts."]}
+            "weeks": plan.build_schedule(a or assessment(), LIB, CFG), "cautions": ["Stop if anything hurts."]}
 
 
 def check(p, a=None):
     return plan.validate_plan(p, a or assessment(), HITS, LIB, CFG)
 
 
+def text_only(p):
+    return json.dumps({k: p[k] for k in ("summary", "findings", "cautions")})
+
+
 def test_a_good_plan_passes():
     assert check(good_plan()) == []
 
 
-def test_facts_include_only_flagged_regions_and_round_values():
+def test_facts_have_levels_and_basis_but_no_values_or_score():
     f = plan.facts(assessment(leg="low"))
     assert list(f["flagged_regions"]) == ["lower_back"]
-    assert f["flagged_regions"]["lower_back"]["metrics"][0]["value"] == 33.5
+    m = f["flagged_regions"]["lower_back"]["metrics"][0]
+    assert "value" not in m and "relative" in m["level_basis"] and "indicative_score_0_to_100" not in f
+    assert "33" not in json.dumps(f) and "85" not in json.dumps(f)
+
+
+def test_the_facts_contain_no_digits_so_the_model_cannot_copy_them():
+    a = assessment()
+    a["notes"] = ["frame rate below 50: event timing is coarse", "only 1 deliveries: a pattern needs at least 5", "something 12 else"]
+    f = plan.facts(a)
+    assert not re.search(r"\d", json.dumps(f))
+
+
+def test_citations_must_match_region_and_metric():
+    a = assessment()
+    assert [h.id for h in plan.relevant_hits(a, HITS, "lower_back")] == ["c1"]      # c3 has the region but no lateral/trunk word
+    assert [h.id for h in plan.relevant_hits(a, HITS, "front_leg")] == ["c2"]
+    p = good_plan()
+    p["findings"][0]["cites"] = ["c3"]
+    assert any("is not an allowed card" in b for b in check(p))
+    p["findings"][0]["cites"] = ["c2"]
+    assert any("is not an allowed card" in b for b in check(p))
 
 
 def mutate(fn):
@@ -62,14 +89,15 @@ def mutate(fn):
 
 @pytest.mark.parametrize("fn,msg", [
     (lambda p: p["weeks"][0]["sessions"][0]["exercises"][0].update(id="made_up"), "not in the library"),
-    (lambda p: p["findings"][0].update(cites=["c1", "zzz"]), "not in the evidence list"),
     (lambda p: p["findings"].pop(), "no finding for flagged region 'front_leg'"),
+    (lambda p: p["findings"].append(dict(p["findings"][0])), "two findings for region 'lower_back'"),
     (lambda p: p["findings"][0].update(region="knee"), "not flagged"),
     (lambda p: p["weeks"].pop(), "expected 2 weeks"),
     (lambda p: p["weeks"][0]["sessions"].pop(), "expected 3 sessions"),
-    (lambda p: p["weeks"][0]["sessions"][0]["exercises"].pop(), "3 exercises, expected 4 to 6"),
-    (lambda p: p["weeks"][0]["sessions"][0]["exercises"].append({"id": "plank", "why": "x"}), "repeated"),
+    (lambda p: [p["weeks"][0]["sessions"][0]["exercises"].pop() for _ in range(2)], "exercises, expected 4 to 6"),
+    (lambda p: p["weeks"][0]["sessions"][0]["exercises"].append(dict(p["weeks"][0]["sessions"][0]["exercises"][0])), "repeated"),
     (lambda p: p.update(summary="A 72 percent chance of injury is shown by 72 degrees."), "number '72'"),
+    (lambda p: p.update(summary="Lean was 33.5 degrees."), "number '33.5'"),
     (lambda p: p.update(summary="You will get injured."), "forbidden wording"),
     (lambda p: p.update(summary="Risk is 40%."), "forbidden wording"),
     (lambda p: p.update(cautions=["This is guaranteed to work."]), "forbidden wording"),
@@ -78,33 +106,37 @@ def test_validator_catches_each_kind_of_problem(fn, msg):
     assert any(msg in b for b in check(mutate(fn)))
 
 
-def test_every_session_must_cover_each_flagged_region_the_library_can_cover():
-    cfg = plan.PlanConfig(min_exercises=3)
-    p = good_plan()
-    only_back = [{"id": i, "why": "x"} for i in ["plank", "bug", "hinge"]]            # none of these targets the front leg
-    p["weeks"][0]["sessions"][0]["exercises"] = only_back
-    assert any("nothing for flagged region 'front_leg'" in m for m in plan.validate_plan(p, assessment(), HITS, LIB, cfg))
-    p["weeks"][0]["sessions"][0]["exercises"] = [{"id": i, "why": "x"} for i in ["plank", "bug", "calf"]]   # calf covers the front leg
-    for w in p["weeks"]:
-        for s in w["sessions"]:
-            s["exercises"] = s["exercises"][:3]
-    assert plan.validate_plan(p, assessment(), HITS, LIB, cfg) == []
+def test_preventive_claims_are_rejected():
+    for text in ("This will reduce the risk of injury.", "Strengthening helps prevent lumbar problems.",
+                 "It protects against disc problems.", "to reduce injury risk"):
+        assert any(re.search(p, text, re.I) for p in plan._FORBIDDEN), text
+    assert not any(re.search(p, "A general core exercise that a coach may supervise.", re.I) for p in plan._FORBIDDEN)
 
 
-def test_a_region_the_library_cannot_cover_is_not_demanded():
-    only_back = [e for e in LIB if "front_leg" not in e.regions]
-    p = good_plan()
-    for w in p["weeks"]:
-        for s in w["sessions"]:
-            s["exercises"] = [{"id": i, "why": "x"} for i in ["plank", "bug", "hinge"]]
-    cfg = plan.PlanConfig(min_exercises=3)
-    assert plan.validate_plan(p, assessment(), HITS, only_back, cfg) == []
+def test_schedule_is_fixed_rules_valid_and_varied():
+    a = assessment(leg="low")
+    weeks = plan.build_schedule(a, LIB, CFG)
+    assert len(weeks) == 2 and all(len(w["sessions"]) == 3 for w in weeks)
+    sessions = [tuple(e["id"] for e in s["exercises"]) for w in weeks for s in w["sessions"]]
+    assert all(4 <= len(s) <= 5 and len(set(s)) == len(s) for s in sessions)
+    assert all(s[0] == "dynamic_warmup" for s in sessions)                           # warm-up first
+    assert len(set(sessions)) > 1                                                    # sessions differ
+    assert plan.build_schedule(a, LIB, CFG) == weeks                                 # deterministic: no model, no randomness
+    by_id = {e.id: e for e in LIB}
+    assert all(any("lower_back" in by_id[i].regions for i in s) for s in sessions)   # flagged region covered
 
 
-def test_numbers_that_are_in_the_facts_are_allowed():
-    p = good_plan()
-    p["summary"] = "Score 85. Lean 33.5 degrees, knee 152 degrees."
-    assert check(p) == []
+def test_schedule_respects_progression_and_clinician_only_exercises():
+    library = LIB + [ex("late", ["lower_back"], min_week=2), ex("hold", ["lower_back"], default_plan=False)]
+    weeks = plan.build_schedule(assessment(leg="low"), library, plan.PlanConfig(min_exercises=4, max_exercises=8, target_exercises=8))
+    w1 = {e["id"] for s in weeks[0]["sessions"] for e in s["exercises"]}
+    w2 = {e["id"] for s in weeks[1]["sessions"] for e in s["exercises"]}
+    assert "late" not in w1 and "late" in w2 and "hold" not in w1 | w2
+
+
+def test_schedule_with_nothing_flagged_is_a_general_routine():
+    weeks = plan.build_schedule(assessment(back="low", leg="low"), LIB, CFG)
+    assert all(len(s["exercises"]) >= 4 for w in weeks for s in w["sessions"])
 
 
 def test_shape_errors_do_not_crash_the_validator_caller():
@@ -117,36 +149,39 @@ def test_shape_errors_do_not_crash_the_validator_caller():
     assert out["source"] == "fallback" and len(chat_calls) == 2
 
 
-def test_make_plan_accepts_a_good_first_answer_and_takes_doses_from_the_library():
+def test_the_model_cannot_change_the_exercises_or_doses():
     p = good_plan()
-    p["weeks"][0]["sessions"][0]["exercises"][0].update(sets=99, reps="1000", how="invented")
+    p["weeks"] = [{"week": 1, "sessions": [{"exercises": [{"id": "made_up", "why": "x", "sets": 99}]}]}]
     out = plan.make_plan(assessment(), HITS, LIB, lambda m, s: json.dumps(p), CFG)
     e = out["plan"]["weeks"][0]["sessions"][0]["exercises"][0]
-    assert out["source"] == "llm" and out["tries"] == 1
+    assert out["source"] == "llm" and out["tries"] == 1 and e["id"] != "made_up"
     assert (e["sets"], e["reps"], e["how"]) == (3, "10", "how")
     assert "bridge" in out["unreviewed"] and "plank" not in out["unreviewed"]
-    assert "not a diagnosis" in out["disclaimer"]
+    assert "not a diagnosis" in out["disclaimer"] and "not been shown to prevent injury" in out["note"]
+    assert any("starter routine" in c for c in out["plan"]["cautions"])
 
 
 def test_make_plan_retries_with_the_reasons_then_succeeds():
     bad = good_plan()
-    bad["weeks"][0]["sessions"][0]["exercises"][0]["id"] = "made_up"
-    replies, seen = [json.dumps(bad), "not json at all", json.dumps(good_plan())], []
+    bad["summary"] = "Lean was 33.5 degrees."
+    replies, seen = [text_only(bad), "not json at all", text_only(good_plan())], []
 
     def chat(messages, schema):
         seen.append(messages[-1]["content"])
         return replies.pop(0)
     out = plan.make_plan(assessment(), HITS, LIB, chat, CFG)
     assert out["source"] == "llm" and out["tries"] == 3
-    assert "made_up" in seen[1] and "rejected" in seen[1]
+    assert "33.5" in seen[1] and "rejected" in seen[1]
     assert "not valid JSON" in seen[2]
 
 
 def test_make_plan_falls_back_after_max_tries_and_the_fallback_is_itself_valid():
-    bad = json.dumps({"summary": "You will get injured.", "findings": [], "weeks": [], "cautions": []})
+    bad = json.dumps({"summary": "You will get injured.", "findings": [], "cautions": []})
     out = plan.make_plan(assessment(), HITS, LIB, lambda m, s: bad, CFG, max_tries=3)
     assert out["source"] == "fallback" and out["tries"] == 3 and out["problems"]
-    assert plan.validate_plan(out["plan"], assessment(), HITS, LIB, CFG) == []
+    fb = dict(out["plan"])
+    fb["cautions"] = []
+    assert plan.validate_plan(fb, assessment(), HITS, LIB, CFG) == []
 
 
 def test_make_plan_without_a_model_or_with_a_dead_server_uses_the_library():
@@ -159,21 +194,21 @@ def test_make_plan_without_a_model_or_with_a_dead_server_uses_the_library():
 
 
 def test_fallback_with_a_tiny_library_still_returns_the_right_shape():
-    out = plan.make_plan(assessment(), [], [LIB[0]], None, CFG)
+    out = plan.make_plan(assessment(), [], [LIB[1]], None, CFG)
     assert len(out["plan"]["weeks"]) == 2 and len(out["plan"]["weeks"][0]["sessions"]) == 3
     assert out["plan"]["findings"][0]["cites"] == []
 
 
-def test_prompt_contains_the_facts_the_evidence_and_the_exercise_ids_but_no_unflagged_region():
+def test_prompt_has_levels_and_only_matching_evidence_and_no_unflagged_region_or_numbers():
     msgs = plan.build_messages(assessment(leg="low"), HITS, LIB, CFG)
     text = msgs[1]["content"]
-    assert "33.5" in text and "c1" in text and "plank" in text and "front_leg" in text.split("EXERCISES")[1] and '"Front leg"' not in text.split("EVIDENCE")[0]
-    assert "exactly 2 weeks of 3 sessions" in msgs[0]["content"]
+    assert "c1" in text and "c3" not in text and '"Front leg"' not in text and "33.5" not in text and "plank" not in text
+    assert "Write no digits" in msgs[0]["content"]
 
 
-def test_schema_asks_for_the_fields_the_validator_reads():
+def test_schema_asks_for_text_fields_only():
     s = plan.plan_schema(CFG)
-    assert set(s["required"]) == {"summary", "findings", "weeks", "cautions"}
+    assert set(s["required"]) == {"summary", "findings", "cautions"}
 
 
 def test_library_loader(tmp_path):
@@ -221,13 +256,3 @@ def test_ollama_check_reports_server_down_and_missing_model():
     assert not ok and "ollama pull llama3.1:8b" in msg
     ok, msg = llm.OllamaChat(client=FakeClient(fail=True)).check()
     assert not ok and "not reachable" in msg
-
-
-def test_preventive_claims_are_rejected():
-    """M15: exercises are 'not proven to prevent injury', so the checker rejects wording that says they do."""
-    from bowlrisk.coach import plan
-    for text in ("This will reduce the risk of injury.", "Strengthening helps prevent lumbar problems.",
-                 "It protects against disc problems.", "to reduce injury risk"):
-        assert any(__import__("re").search(p, text, __import__("re").I) for p in plan._FORBIDDEN), text
-    assert not any(__import__("re").search(p, "A general core exercise that a coach may supervise.", __import__("re").I)
-                   for p in plan._FORBIDDEN)

@@ -21,6 +21,7 @@ from bowlrisk.risk import score
 ap = argparse.ArgumentParser()
 ap.add_argument("--all", action="store_true")
 ap.add_argument("--limit", type=int)
+ap.add_argument("--low", type=int, default=0, help="also audit this many low-level deliveries (evenly spread)")
 a = ap.parse_args()
 cfg = load_config()
 regions = score.load_regions(cfg.regions)
@@ -40,6 +41,11 @@ for r in detail:
     d = json.loads(r["detail"]) if isinstance(r["detail"], str) else r["detail"]
     if d["overall"] in ("moderate", "high") or (a.all and d["overall"] == "low"):
         items.append((r["clip_id"], d))
+if a.low:
+    lows = [(r["clip_id"], (json.loads(r["detail"]) if isinstance(r["detail"], str) else r["detail"])) for r in detail]
+    lows = [x for x in lows if x[1]["overall"] == "low"]
+    step = max(1, len(lows) // a.low)
+    items += lows[::step][: a.low]
 if a.limit:
     items = items[: a.limit]
 print(f"{len(items)} deliveries to plan")

@@ -11,7 +11,8 @@ TABLES = [("bakeoff_summary.csv", "M5: pose model comparison"), ("angle_errors.c
           ("metric_sensitivity.csv", "M8: how much event timing moves each metric"), ("drift.csv", "M11: change across spells"),
           ("similar_deliveries.csv", "M13: closest deliveries by DTW (within each bowler)"),
           ("coach_audit.csv", "M15: how often the coach plan passed its checks"),
-          ("app_vs_batch.csv", "M16: the same clip through the app path and the batch path")]
+          ("app_vs_batch.csv", "M16: the same clip through the app path and the batch path (before the fix: the app re-encoded clips)"),
+          ("app_vs_batch_after_D3.csv", "M16: the same 24 clips after the app stopped re-encoding")]
 out = ["# Results\n", "Generated from the CSV files in reports/. A missing table means that step has not been run.\n"]
 for name, title in TABLES:
     p = Path("reports") / name
@@ -43,8 +44,8 @@ out.append("""
 - **Sensitivity:** every metric's event-timing range is 0.55 to 2.0 times the real spread between deliveries; the release-based metrics move the most. All of them are treated with extra caution.
 - **Score distribution:** 122 low, 30 moderate, 17 high, 14 not assessed. They do not all fall in one level, but all "high" come from a percentile (relative) metric, and 84% of deliveries have a borderline metric. Bands were not moved.
 - **Drift:** 36 bowler spells (2 to 6 clips each) with K=2; 6 of 144 spell-metric pairs flagged, none checked in the video.
-- **Coach:** 23 of 47 plans valid on the first try, 45 within 3 tries, 2 fell back; only moderate and high deliveries were tested.
-- **App vs batch:** the same clip gave the same overall level in 20 of 24 re-runs (83%), same score in 12.
+- **Coach (exercises chosen by fixed rules, the model only writes text):** 67 plans (47 moderate or high, 20 low): 57 valid on the first try, all 67 within 3 tries, none fell back to fixed text. An earlier design where the model chose the exercises had 45 of 47 within 3 tries, but quoted angles and cited weakly related cards.
+- **App vs batch:** before the fix the same clip gave the same overall level in 20 of 24 re-runs (83%) and the same score in 12; after the app stopped re-encoding, 24 of 24 give the same level and score. A one-frame event change can still change a level.
 """)
 Path("reports/results.md").write_text("\n".join(out), encoding="utf-8")
 print("wrote reports/results.md")

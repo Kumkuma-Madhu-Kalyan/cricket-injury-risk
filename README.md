@@ -4,12 +4,16 @@ MSc Data Science project (Kumkuma Madhu Kalyan, CHRIST). Everything runs locally
 
 **What it is.** A video of a fast bowler goes in. Out come the detected delivery and its key moments, a few joint-angle metrics, an
 **indicative technique pattern** (a level per body region and a 0 to 100 score), the injury types that some studies link with that
-pattern, a 3D body with coloured regions, and a two-week exercise plan written by a local language model and checked by plain code.
+pattern, a 3D body with coloured regions, and a two-week **starter routine**: the exercises are chosen by fixed rules from an 18-exercise
+library, and a local language model only writes the explanation, checked by plain code.
 
 **What it is not.** It is **not a diagnosis and not a probability of injury**. The data contain no injury outcomes, so nothing here was
 tested against injuries. Injury types are worded "linked in studies to this pattern". The exercises are "coach or physio supervised;
-not proven to prevent injury". A red flag always says "see a clinician". The thresholds and exercises have **not yet been reviewed by
-a qualified coach or physiotherapist** (see `DECISIONS.md`).
+not proven to prevent injury". The app asks a pain and injury-history question first; a "yes" shows "see a physiotherapist or doctor" and no
+plan. Levels marked "relative" are relative to the 183 deliveries in this project, not a sourced limit, and the app shows **confidence: low** as
+large as the level. The data are adult professional pace and medium-pace bowlers on broadcast footage (back view, 30 FPS); it is not validated
+for juniors, women or club bowlers. The thresholds and exercises have **not been reviewed by a qualified coach or physiotherapist** (see
+`DECISIONS.md`; the filled answer sheet was written by an AI and is advice only).
 
 ## Install (what I actually did on Windows 11, Python 3.11)
 
@@ -37,13 +41,14 @@ is made importable without grpc by `src/bowlrisk/rag/_chroma_compat.py`.
 ## Run
 
 ```powershell
-pytest -q                                   # 191 tests, 190 pass; one fails by design (see below)
+pytest -q                                   # 194 tests, 193 pass; one fails by design (see below)
 streamlit run app/streamlit_app.py          # http://localhost:8501
 ```
 
 In the app press **Try a simulated bowler** (no video needed), then **Write a 2-week plan** and **Save this session**; open **History**.
-To analyse a clip choose the view (the whole data set is back view) and the bowling arm, tick the consent box and press **Analyse video**.
-If Ollama is not running the plan is built from the exercise library and the app says so.
+To analyse a clip choose the view (the whole data set is back view) and the bowling arm, answer the pain question, tick the consent box and
+press **Analyse video**. If Ollama is not running the explanation is fixed text and the app says so. Restart Streamlit after editing code (it
+does not reload library modules). Text for the report tables, the viva and the screen recording is in `reports/report_inserts.md`.
 
 ## Pipeline (milestones M0 to M17, see `DECISIONS.md` for every decision and `LOG.md` for each session)
 
@@ -68,12 +73,13 @@ covered by running them (the bake-off and the 183-clip extraction), not by unit 
 `test_app_runs_in_demo_mode...` expects demo mode, but real evidence files now exist.
 
 Run on real clips: pose bake-off (35 hand-labelled frames, 12 clips), events and metrics on all 183 accepted clips (36 pace bowlers),
-scoring, drift, DTW, Chroma retrieval with real embeddings, and the coach audit; the app was exercised in a browser on real clips.
-Not run: any side-view or front-view clip (none in the data), any frame rate other than 30, left-arm versus right-arm checks by a person,
-expert-labelled comparison of rules against a learned model (M12, no expert labels), review by a coach or physiotherapist.
+scoring, drift, DTW, Chroma retrieval with real embeddings, and the coach audit (67 plans); the app was exercised in a browser on real clips,
+and on 24 clips it gives the same level and score as the batch path.
+Not run: any side-view or front-view clip (none in the data), any frame rate other than 30, a human check of the hand labels or the bowling-arm
+list, expert-labelled comparison of rules against a learned model (no expert labels), review by a coach or physiotherapist, long videos.
 
 ## Limitations (details and numbers in `reports/limitations.md`)
 
 30 FPS single-delivery back-view clips from one Kaggle set; event timing 2 to 3 frames (67 to 100 ms) from my labels; event-timing noise
-is as large as the real differences between deliveries; most levels are borderline and confidence is "low" everywhere; front-leg metrics
-need a side view; the hand labels were made by an AI assistant and need spot-checking.
+is as large as the real differences between deliveries (so a one-frame change can change a level); most levels are borderline and confidence is
+"low" everywhere; front-leg metrics need a side view; the hand labels were made by an AI assistant and checked only by an AI.
