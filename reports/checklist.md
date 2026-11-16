@@ -11,4 +11,4 @@
 - [ ] Reviewer replies recorded: none from a qualified human (the filled answer sheet is AI advice); M10 content missing, M15 pending.
 - [~] Spot-check of about 10 hand-labelled frames: done by an AI only (8 good, 2 unsure, 0 wrong); a person should still look at Steyn f12 and Malinga f26.
 - [x] Answer-sheet decisions applied (2026-11-17): pain screen, relative wording, confidence label, scope line, load index hidden, app no longer re-encodes (24 of 24 same), fixed-rule plan with relevant citations; see DECISIONS.md.
-- [ ] Clean clone re-tested after the latest changes (see the last line of DECISIONS.md).
+- [x] Clean clone re-tested at v1.1: 193 of 194 tests pass.
