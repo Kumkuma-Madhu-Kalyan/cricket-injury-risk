@@ -9,6 +9,7 @@ import streamlit as st
 
 from bowlrisk import analyse, synth
 from bowlrisk.app import db, figure
+from bowlrisk.app import body3d
 from bowlrisk.coach import library as exlib
 from bowlrisk.coach import llm, plan
 from bowlrisk.config import load_config
@@ -111,11 +112,40 @@ def show_plan(res):
     st.caption(res["disclaimer"])
 
 
+def heat_body(regions, hand, key):
+    """The still 3D body with the regions coloured. Falls back to the plain chart if the 3D library file is missing."""
+    if body3d.three_available():
+        body3d.heat_view(body3d.regions_payload(regions, ev["regions"]), hand, key=key)
+    else:
+        st.plotly_chart(figure.heat_figure(regions, ev["regions"], hand))
+        st.caption("The smooth 3D body needs app/static/three.module.min.js, which is missing; showing the plain chart.")
+
+
+def show_motion(r):
+    """The whole uploaded video beside a 3D body that repeats the pose found in it."""
+    st.subheader("Your video and the 3D body")
+    if not body3d.three_available():
+        st.info("The 3D body needs app/static/three.module.min.js, which is missing.")
+        return
+    if not r.get("motion"):
+        st.info("No 3D playback for this analysis (no video, or the pose had no 3D points)."
+                + "".join(f" {f}." for f in r["flags"] if f.startswith("3D playback")))
+        return
+    vp = r.get("video_path")
+    url = body3d.publish_video(vp) if vp and Path(vp).exists() else None
+    body3d.motion_view(r["motion"], url, body3d.regions_payload(r["assessment"]["regions"], ev["regions"]), r["hand"], key="motion3d")
+    st.caption("The 3D body repeats the pose the model found in each frame, estimated from one camera. Depth and trunk turn are "
+               "approximate, the body stays in place (no run-up travel), and where no person was found nothing is drawn. "
+               "It is a picture of the data, not a measurement. Drag the body to turn it; use the speed buttons for slow motion.")
+
+
 def show_result(r):
     a = r["assessment"]
+    show_motion(r)
+    st.subheader("Where the pattern sits on the body")
     left, right = st.columns([3, 2])
     with left:
-        st.plotly_chart(figure.heat_figure(a["regions"], ev["regions"], r["hand"]))
+        heat_body(a["regions"], r["hand"], "heat3d")
         st.caption("A generic body, not the bowler's own pose. Colour shows the level for each region; the label says it in words.")
     with right:
         st.metric("Indicative score (0 to 100)", "—" if a["score"] is None else a["score"])
@@ -251,7 +281,7 @@ else:
                 st.warning("Saved from demo mode or simulated data.")
             a = s["assessment"]
             st.write(f"{s['label']} · {s['clip_name']} · overall {a['overall']} · score {a['score']} · confidence {a['confidence']}")
-            st.plotly_chart(figure.heat_figure(a["regions"], ev["regions"], s["hand"] or "right"))
+            heat_body(a["regions"], s["hand"] or "right", f"heat_hist_{int(sid)}")
             if s["plan"]:
                 show_plan(s["plan"])
             if st.button("Delete this session"):

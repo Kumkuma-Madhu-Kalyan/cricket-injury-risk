@@ -41,9 +41,27 @@ def analyse_clip(runner, n_frames: int, fps: float, view: str, hand: str, *, spe
                         n_deliveries=len(df))
     dr = drift.drift_table(df, specs)
     flags = sorted({f for s in df["flags"] for f in str(s).split("; ") if f})
+    motion = _motion(records, n_frames, fps, hand, flags)
     return {"ok": True, "reason": "", "deliveries": df, "assessment": assessment, "per_delivery": per_delivery, "drift": dr,
-            "flags": flags, "view": view, "hand": hand, "fps": fps, "n_deliveries": int(len(df)),
+            "flags": flags, "view": view, "hand": hand, "fps": fps, "n_deliveries": int(len(df)), "motion": motion,
             "metrics_median": {k: (None if not np.isfinite(v) else v) for k, v in med.items()}}
+
+
+def _motion(records: list[dict], n_frames: int, fps: float, hand: str, flags: list[str]) -> dict | None:
+    """The 3D playback data (app/motion.py) from the cleaned pose windows saved for each delivery. It never stops the analysis:
+    if it fails, the app just has no 3D playback and the reason is added to the warnings."""
+    try:
+        from .app import motion
+        from .pose.types import PoseSeq
+        windows, seen = [], set()
+        for r in records:
+            if tuple(r["window"]) not in seen:
+                seen.add(tuple(r["window"]))
+                windows.append(PoseSeq.load(r["pose_file"]))
+        return motion.build_motion(windows, n_frames, fps, records, hand)
+    except Exception as e:                                  # noqa: BLE001
+        flags.append(f"3D playback not available: {e}")
+        return None
 
 
 def analyse_video(path, view: str, hand: str, *, pose_model: str, model_name: str, specs, regions, out_dir, clip_id="upload",
@@ -62,5 +80,7 @@ def analyse_video(path, view: str, hand: str, *, pose_model: str, model_name: st
                                                             start=start, stop=stop, step=step)
     from .ingest.camera import background_shift, bowler_boxes_from_pose
     cam_fn = lambda raw: background_shift(norm, bowler_boxes_from_pose(raw))                            # noqa: E731
-    return analyse_clip(runner, n_frames, fps, view, hand, specs=specs, regions=regions, out_dir=out_dir, clip_id=clip_id,
-                        bowler_id=bowler_id, dataset=dataset, cam_fn=cam_fn)
+    res = analyse_clip(runner, n_frames, fps, view, hand, specs=specs, regions=regions, out_dir=out_dir, clip_id=clip_id,
+                       bowler_id=bowler_id, dataset=dataset, cam_fn=cam_fn)
+    res["video_path"] = str(norm)           # the clip the pose was found in (upright H.264), shown beside the 3D body
+    return res

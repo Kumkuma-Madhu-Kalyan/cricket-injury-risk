@@ -1,2 +1,3 @@
 [server]
 maxUploadSize = 1000      # megabytes; the default of 200 is too small for a 10-minute phone video
+enableStaticServing = true   # serves app/static (the 3D library and a copy of the video being shown) at /app/static

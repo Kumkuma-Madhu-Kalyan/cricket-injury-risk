@@ -32,3 +32,8 @@
 2026-11-17 Applied the answered open-items sheet
 - Sheet was filled by an AI in an expert role (not a human review); decisions D1 to D6 and Part E applied (see DECISIONS.md). App: pain screen, relative wording, large confidence, scope line, load index hidden, no re-encode (24 of 24 same as batch). Coach: fixed-rule exercises, model writes text only, relevance-filtered citations; audit 67 plans, 57 first try, 67 within 3 tries.
 - New: reports/report_inserts.md (tables, viva crib, recording script, future work). Word status report regenerated.
+
+2026-11-18 3D video body and heat-map body
+- Owner asked for: the full uploaded video with a 3D body video showing the performance, the same kind of still 3D body with the heat map, and a clean smooth look like the reference picture.
+- New: src/bowlrisk/app/{motion.py,body3d.py,body3d.js,body3d.css,body3d_*.html}, app/static/three.module.min.js (Three.js r160, MIT), tests/test_body3d.py (11 tests). analyse results now carry `motion` and `video_path`. Checked in a browser on two real clips (Mark Wood 01, Bumrah 06): the video and the body agree at ball release; a Streamlit rerun does not restart playback.
+- Tests: 205, 204 pass (the one failure is the known demo-mode test). Restart Streamlit after pulling this (static serving is a server setting, and library modules are not reloaded).

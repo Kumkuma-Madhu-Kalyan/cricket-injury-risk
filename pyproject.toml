@@ -10,5 +10,8 @@ requires-python = ">=3.11"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+bowlrisk = ["app/*.js", "app/*.css", "app/*.html"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

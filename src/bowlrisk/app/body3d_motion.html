@@ -1,0 +1,24 @@
+<div class="stage">
+  <div class="err" hidden></div>
+  <div class="grid">
+    <div class="pane">
+      <video controls muted playsinline loop preload="auto"></video>
+      <div class="verr" hidden>Your browser could not play this video, so the 3D body plays on its own clock below.</div>
+      <div class="cap">Your video</div>
+    </div>
+    <div class="pane">
+      <div class="gl"></div>
+      <div class="cap">3D body: the pose found in the video</div>
+      <div class="note"></div>
+      <div class="nobody" hidden>No 3D pose here: long videos are analysed only around the deliveries found, or no body was found in this part.</div>
+    </div>
+  </div>
+  <div class="fallback" hidden><button type="button">Play</button><input type="range" min="0" max="1" value="0" step="1" /></div>
+  <div class="bar">
+    <div class="grp"><span>Speed</span><button type="button" data-speed="0.25">0.25×</button><button type="button" data-speed="0.5">0.5×</button><button type="button" data-speed="1" class="on">1×</button></div>
+    <div class="grp"><span>View</span><button type="button" data-view="back">Behind</button><button type="button" data-view="side">Side</button><button type="button" data-view="front">Front</button><button type="button" class="zin">+</button><button type="button" class="zout">−</button></div>
+    <div class="grp"><select class="deliv" aria-label="Delivery"></select><button type="button" data-jump="bfc">Back foot lands</button><button type="button" data-jump="ffc">Front foot lands</button><button type="button" data-jump="release">Release</button></div>
+    <label><input type="checkbox" class="skel" checked /> Skeleton</label>
+    <label><input type="checkbox" class="heatbox" /> Colour by level</label>
+  </div>
+</div>

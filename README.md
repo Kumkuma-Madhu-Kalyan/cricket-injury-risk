@@ -41,14 +41,16 @@ is made importable without grpc by `src/bowlrisk/rag/_chroma_compat.py`.
 ## Run
 
 ```powershell
-pytest -q                                   # 194 tests, 193 pass; one fails by design (see below)
+pytest -q                                   # 205 tests, 204 pass; one fails by design (see below)
 streamlit run app/streamlit_app.py          # http://localhost:8501
 ```
 
 In the app press **Try a simulated bowler** (no video needed), then **Write a 2-week plan** and **Save this session**; open **History**.
 To analyse a clip choose the view (the whole data set is back view) and the bowling arm, answer the pain question, tick the consent box and
-press **Analyse video**. If Ollama is not running the explanation is fixed text and the app says so. Restart Streamlit after editing code (it
-does not reload library modules). Text for the report tables, the viva and the screen recording is in `reports/report_inserts.md`.
+press **Analyse video**. If Ollama is not running the explanation is fixed text and the app says so. Restart Streamlit after editing code or settings (it
+does not reload library modules). The result page shows the video beside a 3D body that repeats the pose found in it (drag to turn, speed buttons
+for slow motion), and a still 3D body with the regions coloured. The 3D library is `app/static/three.module.min.js` (Three.js, MIT licence, shipped
+unchanged; the app fetches nothing from the internet). A copy of the video is kept in `app/static/uploads/` for a day (git-ignored). Text for the report tables, the viva and the screen recording is in `reports/report_inserts.md`.
 
 ## Pipeline (milestones M0 to M17, see `DECISIONS.md` for every decision and `LOG.md` for each session)
 
