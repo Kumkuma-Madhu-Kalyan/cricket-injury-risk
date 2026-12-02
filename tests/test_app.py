@@ -1,5 +1,6 @@
 import os
 import shutil
+import tempfile
 from pathlib import Path
 
 import pytest
@@ -114,6 +115,18 @@ def test_app_runs_in_demo_mode_and_goes_through_analyse_plan_save_history(app_di
     check = db.connect(app_dir / "app.sqlite")
     assert db.list_sessions(check)[0]["demo"] == 1
     check.close()
+
+
+def test_app_leaves_no_working_folder_behind(app_dir, monkeypatch):
+    from streamlit.testing.v1 import AppTest
+    temp = app_dir / "temp"
+    temp.mkdir()
+    monkeypatch.setattr(tempfile, "tempdir", str(temp))
+    at = AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=180).run()
+    next(b for b in at.button if "simulated" in b.label).click()
+    at.run()
+    assert not at.exception and at.metric
+    assert not list(temp.glob("bowlrisk_*"))
 
 
 def test_app_refuses_to_analyse_without_a_video_and_consent(app_dir):

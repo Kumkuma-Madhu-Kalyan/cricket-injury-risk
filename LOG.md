@@ -59,3 +59,9 @@
 2026-12-02 Interview material
 - Owner has an interview tomorrow. Added reports/diagrams/{workflow,architecture}.png and reports/project_manual.md (plain-language manual, score example computed with the real rules, interview answers); Word and PDF copies in ../doc/ ("Project Manual and Interview Guide").
 - Corrected two statements in reports/dissertation_changes.md: the foot-plant share is 40% of peak speed for clips of 20 s or less (25% for longer), and uploads are not deleted from the temporary folder (limitations 19). Not changed in code.
+
+2026-12-02 Upload clean-up
+- The app now deletes the folder holding an upload and its converted copy when the analysis ends or fails (src/bowlrisk/app/tempfiles.py). The 3D view plays the published copy in app/static/uploads/.
+- Tests: 209 pass, coverage 93%. Real clip (adil_rasheed 01, used only as a functional test; that bowler is a spinner and not in the analysed data) in the browser: result shown, plan written, video still playable after the rerun, no bowlrisk_* folder left.
+- Found 22 older temporary folders with videos (147 MB) from testing on 2026-12-02. Not deleted: waiting for the owner.
+- Added reports/diagrams/architecture_prompt.md (the owner did not like the drawn architecture diagram and asked for a prompt).

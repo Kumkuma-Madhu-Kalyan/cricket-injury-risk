@@ -277,7 +277,7 @@ the YOLO comparison and the language model.
 | Same clip twice? | Same level and score in 24 of 24 re-runs | Repeatable |
 | Does the card search work? | Right card in the top 3 for 13 of 13 test questions | A small test |
 | Does the AI text pass the checks? | 67 plans: 57 first time, all 67 within 3 tries | Passes the checks; not proof the advice is good |
-| Do the code tests pass? | 205 of 205 in a fresh installation; 93% of code run by tests | The code behaves as written |
+| Do the code tests pass? | 209 of 209 on this laptop (205 of 205 in the earlier fresh installation); 93% of code run by tests | The code behaves as written |
 | Long videos? | 4 of 6 deliveries found on a joined-up test video | Weak |
 
 **PCK@0.2** means: a point counts as correct if it is within 0.2 of the torso length from the hand-marked point.
@@ -295,7 +295,8 @@ The 35 frames were labelled by an AI assistant and checked by an AI. **No person
 7. No coach or physiotherapist has reviewed the rules or exercises.
 8. Long videos miss deliveries.
 9. The 3D figure is an estimate from one camera, not a measurement.
-10. Uploaded videos stay on the laptop, but the app does not delete its temporary copy of them.
+10. Uploaded videos are not sent to the internet. The working copy is deleted after the analysis, but one copy for playback stays until a
+    later analysis removes it (after a day or more).
 
 ## 11. What was planned and what was built
 
@@ -454,7 +455,7 @@ screenshots as a backup, or record the screen (Windows key + G). Keep the record
 | Results of 183 | 122 low, 30 moderate, 17 high, 14 not assessed |
 | Evidence | 300 papers, 54 cards, 18 exercises |
 | Plan audit | 57 of 67 first try; 67 of 67 within 3 |
-| Tests | 205 pass, 93% coverage |
+| Tests | 209 pass, 93% coverage |
 
 **Three sentences that keep you safe:**
 

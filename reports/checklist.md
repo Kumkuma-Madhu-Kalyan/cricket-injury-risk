@@ -4,6 +4,7 @@ Updated 2026-12-02.
 
 - [x] Clean clone (2026-12-02, commit 7e6f02e): new Python 3.11 venv, `pip install -r requirements.lock.txt`, `pip install -e .`, `pytest`: **205 of 205 tests pass**; one real clip was then analysed end to end with the pose model copied into `models/`. All packages came from the pip cache of this laptop, so this does not prove a first-time download works. Windows Smart App Control blocked `torch` from loading in the new venv (used only for the YOLO pose comparison; the app and the tests ran without it).
 - [x] Coverage 93% (`pytest --cov=bowlrisk`, 2076 statements). Weak: `_chroma_compat.py` 38%, `yolo_runner` 42%, `mediapipe_runner` 51%, `camera.py` 59%, `analyse.py` 68%. The browser code (`body3d.js`) is not covered by any unit test.
+- [x] Upload clean-up added after that clone (2026-12-02): 209 of 209 tests pass on this laptop, coverage 93%; after a real clip no `bowlrisk_*` folder was left and the video still played after a page rerun.
 - [x] reports/results.md exists; M12 not produced because there are no expert labels (said in the file).
 - [x] reports/limitations.md exists and records the long-video misses (item 14) and the 3D body's limits (item 18).
 - [x] requirements.lock.txt committed (LF line endings, PyTorch index line); no video, model file or dataset is tracked by Git.

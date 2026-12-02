@@ -1,7 +1,6 @@
 """Bowling technique check. Run:  streamlit run app/streamlit_app.py
 
 Everything runs on this computer. The result is an INDICATIVE technique pattern, not a diagnosis."""
-import tempfile
 from pathlib import Path
 
 import pandas as pd
@@ -10,6 +9,7 @@ import streamlit as st
 from bowlrisk import analyse, synth
 from bowlrisk.app import db, figure
 from bowlrisk.app import body3d
+from bowlrisk.app.tempfiles import private_folder
 from bowlrisk.coach import library as exlib
 from bowlrisk.coach import llm, plan
 from bowlrisk.config import load_config
@@ -131,9 +131,8 @@ def show_motion(r):
         st.info("No 3D playback for this analysis (no video, or the pose had no 3D points)."
                 + "".join(f" {f}." for f in r["flags"] if f.startswith("3D playback")))
         return
-    vp = r.get("video_path")
-    url = body3d.publish_video(vp) if vp and Path(vp).exists() else None
-    body3d.motion_view(r["motion"], url, body3d.regions_payload(r["assessment"]["regions"], ev["regions"]), r["hand"], key="motion3d")
+    body3d.motion_view(r["motion"], r.get("video_url"), body3d.regions_payload(r["assessment"]["regions"], ev["regions"]), r["hand"],
+                       key="motion3d")
     st.caption("The 3D body repeats the pose the model found in each frame, estimated from one camera. Depth and trunk turn are "
                "approximate, the body stays in place (no run-up travel), and where no person was found nothing is drawn. "
                "It is a picture of the data, not a measurement. Drag the body to turn it; use the speed buttons for slow motion.")
@@ -213,34 +212,39 @@ if page == "Analyse":
         if up is None or not consent or pain == PAIN_OPTIONS[0]:
             st.error("Choose a video, answer the pain question and tick the box first.")
         else:
-            tmp = Path(tempfile.mkdtemp())
-            src = tmp / up.name
-            src.write_bytes(up.getbuffer())
             ds = pd.read_csv(cfg.dataset_metrics) if Path(cfg.dataset_metrics).exists() else None
-            try:
-                with st.status("Finding the deliveries and measuring technique. This can take several minutes.") as s:
-                    r = analyse.analyse_video(src, view, hand, pose_model=cfg.pose_model, model_name=cfg.pose_model_name,
-                                              specs=ev["specs"], regions=ev["regions"], out_dir=tmp, clip_id="upload",
-                                              bowler_id=label, dataset=ds, max_minutes=cfg.max_upload_minutes)
-                    s.update(label="Done", state="complete")
-                st.session_state.update(result=r, clip_name=up.name, label=label, plan=None, demo=demo_mode, pain=pain == PAIN_OPTIONS[2])
-            except Exception as e:
-                if "4551" in str(e) or "Application Control" in str(e):
-                    st.error("Windows is blocking a file the pose model needs (WinError 4551, Smart App Control or an Application Control policy). "
-                             "Nothing is wrong with your video. The block is on `libmediapipe.dll` (an unsigned file), and it can come and go. "
-                             "Try again in a few minutes. If it keeps happening, the only fix is in Windows settings (Windows Security > App and browser "
-                             "control > Smart App Control), which is your decision to make because turning it off cannot be undone without reinstalling Windows. "
-                             "The simulated bowler and the History page do not need this file.")
-                else:
-                    st.error(f"Could not analyse this video: {e}")
+            with private_folder() as tmp:          # the upload and everything made from it are deleted when this block ends
+                src = tmp / up.name
+                src.write_bytes(up.getbuffer())
+                try:
+                    with st.status("Finding the deliveries and measuring technique. This can take several minutes.") as s:
+                        r = analyse.analyse_video(src, view, hand, pose_model=cfg.pose_model, model_name=cfg.pose_model_name,
+                                                  specs=ev["specs"], regions=ev["regions"], out_dir=tmp, clip_id="upload",
+                                                  bowler_id=label, dataset=ds, max_minutes=cfg.max_upload_minutes)
+                        s.update(label="Done", state="complete")
+                    vp = r.pop("video_path", None)          # the one copy that is kept (for a day) is the one the 3D view plays
+                    r["video_url"] = body3d.publish_video(vp) if vp and r.get("motion") and body3d.three_available() else None
+                    st.session_state.update(result=r, clip_name=up.name, label=label, plan=None, demo=demo_mode, pain=pain == PAIN_OPTIONS[2])
+                except Exception as e:
+                    if "4551" in str(e) or "Application Control" in str(e):
+                        st.error("Windows is blocking a file the pose model needs (WinError 4551, Smart App Control or an Application Control policy). "
+                                 "Nothing is wrong with your video. The block is on `libmediapipe.dll` (an unsigned file), and it can come and go. "
+                                 "Try again in a few minutes. If it keeps happening, the only fix is in Windows settings (Windows Security > App and browser "
+                                 "control > Smart App Control), which is your decision to make because turning it off cannot be undone without reinstalling Windows. "
+                                 "The simulated bowler and the History page do not need this file.")
+                    else:
+                        st.error(f"Could not analyse this video: {e}")
+            if tmp.exists():
+                st.warning(f"A temporary copy of your video could not be deleted. Delete this folder yourself: {tmp}")
     if st.button("Try a simulated bowler (no video needed)"):
         spec = synth.Spec(view=view, lat_ffc_deg=30, lat_rel_deg=44, knee_ffc_deg=152)
         gap, parts = synth.idle(spec, 8.0), []
         for k in range(8):
             parts += [synth.delivery(synth.Spec(view=spec.view, lat_ffc_deg=26 + 1.5 * k, lat_rel_deg=40 + 1.5 * k, knee_ffc_deg=152, seed=k))[0], gap]
         full = synth.concat([gap] + parts)
-        r = analyse.analyse_clip(synth.as_runner(full), full.n_frames, 60.0, spec.view, "right", specs=ev["specs"], regions=ev["regions"],
-                                 out_dir=tempfile.mkdtemp(), clip_id="simulated", bowler_id="simulated")
+        with private_folder() as tmp:
+            r = analyse.analyse_clip(synth.as_runner(full), full.n_frames, 60.0, spec.view, "right", specs=ev["specs"], regions=ev["regions"],
+                                     out_dir=tmp, clip_id="simulated", bowler_id="simulated")
         st.session_state.update(result=r, clip_name="simulated bowler", label="simulated", plan=None, demo=True, pain=False)
     r = st.session_state.get("result")
     if r is not None:

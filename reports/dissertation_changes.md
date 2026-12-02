@@ -163,7 +163,7 @@ example event detection (`events/detect.py`), the level rule (`risk/score.py`) a
 
 Delete the "not yet executed" note, the API integration tests, the load tests and the planned test-case tables.
 
-> Automated tests were written with pytest. In a fresh installation all 205 tests passed (2 December 2026), with 93% code coverage. They cover angle calculation, filtering, event detection on simulated bowlers, scoring,
+> Automated tests were written with pytest. All 209 tests passed on the development laptop (2 December 2026), with 93% code coverage; a fresh installation earlier the same day passed all 205 tests that existed then. They cover angle calculation, filtering, event detection on simulated bowlers, scoring,
 > drift, DTW, retrieval, plan checks, the 3D data and the application flow. Real-video model runners are only partly covered. The application
 > was also exercised in a browser on real clips by script. No usability study, load test or test with users was done.
 
@@ -230,10 +230,11 @@ Replace "anticipated" text. **Draft**
 > how such a pipeline behaves and what footage it would need, not for judging a player's risk.
 
 - **Comparison with related work:** remove "no existing system occupies".
-- **Ethics (replace):** video stays on the local computer and is not sent anywhere. Be accurate about copies: the display copy is removed after
-  a day at the next analysis, but the app does **not** delete the uploaded file from the Windows temporary folder. Then: consent box; pain question with referral; no diagnosis wording; unreviewed exercises labelled; footage of identifiable professional players used
+- **Ethics (replace):** video stays on the local computer and is not sent to the internet. Be accurate about copies: the working folder with the
+  upload is deleted when the analysis ends (unless the app is closed or crashes during it); one copy for playback is kept and is removed only
+  when a video is analysed at least a day later. The app can be opened from other computers on the same network if the firewall allows. Then: consent box; pain question with referral; no diagnosis wording; unreviewed exercises labelled; footage of identifiable professional players used
   privately for study only; data are adult male professional bowlers (check this is true of all 36 before you write "male").
-- **Limitations (replace):** summarise `reports/limitations.md` (all 18 items matter; do not drop items 1, 5, 6, 8 and 13).
+- **Limitations (replace):** summarise `reports/limitations.md` (all 19 items matter; do not drop items 1, 5, 6, 8 and 13).
 
 ## 11. Chapter 10: Conclusion and future scope
 
