@@ -25,7 +25,7 @@ Wording rule for the app: "injury types linked in studies to this pattern". No p
 - M6-M17 not started. Order: M6 filtering and angles, M7 events (use heel/toe if MediaPipe wins), M8 view-aware metrics (back-view metrics only), M9 landing load, M10 score (reviewer gate), M11 drift (each bowler's 2-6 clips = a short spell), M12 and M13 stretch, M14 RAG (build the Chroma index with Ollama; `scripts/build_kb.py`), M15 coach (reviewer gate), M16 Streamlit app with 3D heatmap, M17 tests/results/limitations/README.
 
 ## Known gotchas
-- Starter tests: 183 pass on the real evidence; `test_app_runs_in_demo_mode...` fails by design now (real evidence exists); two intake tests need ffmpeg 5.1+.
+- Starter tests: 183 pass on the real evidence; `test_app_runs_in_demo_mode...` was fixed on 2026-12-02 (it removes the real evidence in its temp copy); two intake tests need ffmpeg 5.1+.
 - Spin bowlers are excluded by a name list in `scripts/make_manifest.py` (from general knowledge, not from the dataset). The folder "Tim Saudi" is taken to be Tim Southee.
 - Some clips are interlaced or very soft (sharpness warnings). The bowler can be near the frame edge.
 

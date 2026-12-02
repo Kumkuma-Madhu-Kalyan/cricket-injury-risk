@@ -41,7 +41,7 @@ is made importable without grpc by `src/bowlrisk/rag/_chroma_compat.py`.
 ## Run
 
 ```powershell
-pytest -q                                   # 205 tests, 204 pass; one fails by design (see below)
+pytest -q                                   # 205 tests, all pass when Windows does not block a DLL (see below)
 streamlit run app/streamlit_app.py          # http://localhost:8501
 ```
 
@@ -71,8 +71,9 @@ unchanged; the app fetches nothing from the internet). A copy of the video is ke
 
 Tests (`pytest -q`) cover the library on simulated bowlers and fakes: signal cleaning, angles, events, metrics, scoring, drift, DTW,
 retrieval, the coach checks, the database and the app in demo mode. The real-video runners (`mediapipe_runner`, `yolo_runner`) are only
-covered by running them (the bake-off and the 183-clip extraction), not by unit tests. **One test fails by design**:
-`test_app_runs_in_demo_mode...` expects demo mode, but real evidence files now exist.
+covered by running them (the bake-off and the 183-clip extraction), not by unit tests. The demo-mode app test removes the real evidence files in its temporary copy, so it runs in demo mode (it used to fail by design). If
+Windows Smart App Control blocks a DLL (`WinError 4551`), tests that import scikit-learn (`tests/test_learn.py`) or the app's video analysis
+cannot run until the block clears.
 
 Run on real clips: pose bake-off (35 hand-labelled frames, 12 clips), events and metrics on all 183 accepted clips (36 pace bowlers),
 scoring, drift, DTW, Chroma retrieval with real embeddings, and the coach audit (67 plans); the app was exercised in a browser on real clips,

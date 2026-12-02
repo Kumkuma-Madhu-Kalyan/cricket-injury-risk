@@ -41,3 +41,7 @@
 2026-12-02 App check ("not working")
 - The app starts and the simulated bowler, heat body and History work. Analysing a video failed with WinError 4551: Windows Smart App Control (state 1, on) blocks the unsigned `.venv/.../mediapipe/tasks/c/libmediapipe.dll` (Code Integrity events 3033/3077). It loaded on earlier days; it was blocked on every retry over about 5 minutes today. The file is unchanged since 14 Oct. Not a code fault; nothing was changed in Windows settings.
 - App change: that error now shows a plain explanation instead of the raw message. First page load after a cold start took over a minute.
+
+2026-12-02 Fix all the errors
+- Fixed: `test_app_runs_in_demo_mode...` (removes thresholds.yaml and regions.yaml in its temporary copy so the app really is in demo mode). tests/test_app.py: 10 pass; the rest of the suite: 198 pass.
+- Not fixable in code: WinError 4551. Smart App Control (on) now also blocks scikit-learn's `sparsefuncs_fast` DLL (tests/test_learn.py cannot be collected) as well as `libmediapipe.dll` (video analysis). Retrying for several minutes did not clear it. Only the owner can change that setting.

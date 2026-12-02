@@ -93,6 +93,8 @@ def app_dir(tmp_path, monkeypatch):
 
 def test_app_runs_in_demo_mode_and_goes_through_analyse_plan_save_history(app_dir):
     from streamlit.testing.v1 import AppTest
+    for f in ("thresholds.yaml", "regions.yaml"):          # the real evidence exists now, so take it away to get demo mode
+        (app_dir / "evidence" / f).unlink()
     at = AppTest.from_file(str(ROOT / "app" / "streamlit_app.py"), default_timeout=180).run()
     assert not at.exception
     assert any("DEMO MODE" in w.value for w in at.warning)
