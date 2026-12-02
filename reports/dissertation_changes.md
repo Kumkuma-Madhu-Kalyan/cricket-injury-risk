@@ -135,9 +135,9 @@ Draw a new block diagram and data-flow diagram with exactly these steps. For the
 > *Filtering.* A fourth-order zero-phase Butterworth filter with a 10 Hz cut-off. The planned rule would have given 6 Hz at 30 FPS; plots of
 > ankle and wrist tracks led to 10 Hz (see DECISIONS.md).
 > *Events.* Release is the highest bowling-wrist position, relative to the shoulders, near a point where the arm is clearly overhead. Front-foot
-> and back-foot contact are where the speed of the foot falls below a quarter of its preceding peak. Foot speed is corrected for camera movement
-> estimated from the background. Videos longer than 20 s are first scanned coarsely and then analysed around each delivery found, without the
-> camera correction.
+> and back-foot contact are where the speed of the foot falls below a set share of its preceding peak (40% for clips of 20 s or less, 25% for
+> longer videos). In the short clips, foot speed is corrected for camera movement estimated from the background. Videos longer than 20 s are first
+> scanned coarsely and then analysed around each delivery found, without the camera correction.
 > *Measures (back view).* Trunk lean at front-foot contact and at release, a 2D and a model-3D estimate of shoulder rotation, and two phase
 > durations. Front-knee angle, forward lean and stride length need a side view and were not assessed.
 > *Levels and score.* Each measure is compared with a band taken from published studies where one matches, otherwise with the 50th and 80th
@@ -230,8 +230,8 @@ Replace "anticipated" text. **Draft**
 > how such a pipeline behaves and what footage it would need, not for judging a player's risk.
 
 - **Comparison with related work:** remove "no existing system occupies".
-- **Ethics (replace):** video stays on the local computer; a copy used for display is deleted after a day when the app next runs; consent
-  box; pain question with referral; no diagnosis wording; unreviewed exercises labelled; footage of identifiable professional players used
+- **Ethics (replace):** video stays on the local computer and is not sent anywhere. Be accurate about copies: the display copy is removed after
+  a day at the next analysis, but the app does **not** delete the uploaded file from the Windows temporary folder. Then: consent box; pain question with referral; no diagnosis wording; unreviewed exercises labelled; footage of identifiable professional players used
   privately for study only; data are adult male professional bowlers (check this is true of all 36 before you write "male").
 - **Limitations (replace):** summarise `reports/limitations.md` (all 18 items matter; do not drop items 1, 5, 6, 8 and 13).
 

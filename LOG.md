@@ -55,3 +55,7 @@
 - 3D view: in a narrow window a bent-over body ran off the pane; the camera now stands further back when the pane is narrow (body3d.js). Checked in the browser on the long left-arm video.
 - Clean clone (commit 7e6f02e): new venv from the lock file (all from the pip cache): 205 of 205 tests, coverage 93%; one real clip (Mark Wood 01) analysed after copying the pose model. Smart App Control blocked torch's shm.dll in that venv (YOLO comparison only). The temporary clone was deleted.
 - Updated reports/checklist.md, limitations.md (14, 16, 18), report_inserts.md (technology table, recording script), README. New reports/dissertation_changes.md (draft; the original dissertation is unchanged), with a Word copy in ../doc/. New status report ../doc/Injury Risk Platform Status Report 2026-12-02.docx (the 17 Nov one is kept).
+
+2026-12-02 Interview material
+- Owner has an interview tomorrow. Added reports/diagrams/{workflow,architecture}.png and reports/project_manual.md (plain-language manual, score example computed with the real rules, interview answers); Word and PDF copies in ../doc/ ("Project Manual and Interview Guide").
+- Corrected two statements in reports/dissertation_changes.md: the foot-plant share is 40% of peak speed for clips of 20 s or less (25% for longer), and uploads are not deleted from the temporary folder (limitations 19). Not changed in code.
