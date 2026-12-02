@@ -37,3 +37,7 @@
 - Owner asked for: the full uploaded video with a 3D body video showing the performance, the same kind of still 3D body with the heat map, and a clean smooth look like the reference picture.
 - New: src/bowlrisk/app/{motion.py,body3d.py,body3d.js,body3d.css,body3d_*.html}, app/static/three.module.min.js (Three.js r160, MIT), tests/test_body3d.py (11 tests). analyse results now carry `motion` and `video_path`. Checked in a browser on two real clips (Mark Wood 01, Bumrah 06): the video and the body agree at ball release; a Streamlit rerun does not restart playback.
 - Tests: 205, 204 pass (the one failure is the known demo-mode test). Restart Streamlit after pulling this (static serving is a server setting, and library modules are not reloaded).
+
+2026-12-02 App check ("not working")
+- The app starts and the simulated bowler, heat body and History work. Analysing a video failed with WinError 4551: Windows Smart App Control (state 1, on) blocks the unsigned `.venv/.../mediapipe/tasks/c/libmediapipe.dll` (Code Integrity events 3033/3077). It loaded on earlier days; it was blocked on every retry over about 5 minutes today. The file is unchanged since 14 Oct. Not a code fault; nothing was changed in Windows settings.
+- App change: that error now shows a plain explanation instead of the raw message. First page load after a cold start took over a minute.

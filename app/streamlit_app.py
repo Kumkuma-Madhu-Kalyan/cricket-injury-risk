@@ -225,7 +225,14 @@ if page == "Analyse":
                     s.update(label="Done", state="complete")
                 st.session_state.update(result=r, clip_name=up.name, label=label, plan=None, demo=demo_mode, pain=pain == PAIN_OPTIONS[2])
             except Exception as e:
-                st.error(f"Could not analyse this video: {e}")
+                if "4551" in str(e) or "Application Control" in str(e):
+                    st.error("Windows is blocking a file the pose model needs (WinError 4551, Smart App Control or an Application Control policy). "
+                             "Nothing is wrong with your video. The block is on `libmediapipe.dll` (an unsigned file), and it can come and go. "
+                             "Try again in a few minutes. If it keeps happening, the only fix is in Windows settings (Windows Security > App and browser "
+                             "control > Smart App Control), which is your decision to make because turning it off cannot be undone without reinstalling Windows. "
+                             "The simulated bowler and the History page do not need this file.")
+                else:
+                    st.error(f"Could not analyse this video: {e}")
     if st.button("Try a simulated bowler (no video needed)"):
         spec = synth.Spec(view=view, lat_ffc_deg=30, lat_rel_deg=44, knee_ffc_deg=152)
         gap, parts = synth.idle(spec, 8.0), []
