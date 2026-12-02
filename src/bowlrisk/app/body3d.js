@@ -316,8 +316,9 @@ async function start(root, data, inst) {
   const cam = mode === "heat" ? { az: -0.95, el: 0.10, dist: 5.0 * s, target: V(0, 1.0 * s, 0) }
     : { az: 0.45, el: 0.12, dist: 4.1 * s, target: V(0, 0.88 * s, 0) }
   function placeCamera() {
-    camera.position.set(cam.target.x + cam.dist * Math.sin(cam.az) * Math.cos(cam.el), cam.target.y + cam.dist * Math.sin(cam.el),
-      cam.target.z + cam.dist * Math.cos(cam.az) * Math.cos(cam.el))
+    const d = cam.dist * Math.max(1, 0.8 / camera.aspect)        // a narrow pane: stand further back so a bent body still fits
+    camera.position.set(cam.target.x + d * Math.sin(cam.az) * Math.cos(cam.el), cam.target.y + d * Math.sin(cam.el),
+      cam.target.z + d * Math.cos(cam.az) * Math.cos(cam.el))
     camera.lookAt(cam.target)
   }
   let drag = null
