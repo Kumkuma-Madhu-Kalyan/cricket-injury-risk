@@ -45,3 +45,6 @@
 2026-12-02 Fix all the errors
 - Fixed: `test_app_runs_in_demo_mode...` (removes thresholds.yaml and regions.yaml in its temporary copy so the app really is in demo mode). tests/test_app.py: 10 pass; the rest of the suite: 198 pass.
 - Not fixable in code: WinError 4551. Smart App Control (on) now also blocks scikit-learn's `sparsefuncs_fast` DLL (tests/test_learn.py cannot be collected) as well as `libmediapipe.dll` (video analysis). Retrying for several minutes did not clear it. Only the owner can change that setting.
+
+2026-12-02 After the laptop restart
+- The Windows block cleared: `libmediapipe.dll` loads (numpy's `mtrand` was blocked once, then loaded on retry). pytest: 205 passed. A real clip (Mark Wood 01) went through the app: analysis finished, the video and the 3D body agree at ball release (frame 72, "ball release" badge), no errors in the page. The block is intermittent and may come back.
