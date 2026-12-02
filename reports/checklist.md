@@ -1,14 +1,17 @@
 # Final checklist (M17)
 
-- [x] pytest (2026-11-17): 193 passed, 1 failed by design (earlier measurement: 190 passed; coverage 94% was measured before the coach rework) (demo-mode test); coverage 94% (`pytest -q --cov=bowlrisk`); weak modules: the real-video runners (`mediapipe_runner` 51%, `yolo_runner` 42%) are run by the bake-off, not unit-tested; `camera.py` 59% (`camera_motion_px` is exercised only by intake).
+Updated 2026-12-02.
+
+- [x] Clean clone (2026-12-02, commit 7e6f02e): new Python 3.11 venv, `pip install -r requirements.lock.txt`, `pip install -e .`, `pytest`: **205 of 205 tests pass**; one real clip was then analysed end to end with the pose model copied into `models/`. All packages came from the pip cache of this laptop, so this does not prove a first-time download works. Windows Smart App Control blocked `torch` from loading in the new venv (used only for the YOLO pose comparison; the app and the tests ran without it).
+- [x] Coverage 93% (`pytest --cov=bowlrisk`, 2076 statements). Weak: `_chroma_compat.py` 38%, `yolo_runner` 42%, `mediapipe_runner` 51%, `camera.py` 59%, `analyse.py` 68%. The browser code (`body3d.js`) is not covered by any unit test.
 - [x] reports/results.md exists; M12 not produced because there are no expert labels (said in the file).
-- [x] reports/limitations.md exists, no square brackets left.
-- [x] Fresh clone passes the tests (190 of 191) using the README steps (torch is installed first from the PyTorch index); the app in demo mode was not started in the clone.
+- [x] reports/limitations.md exists and records the long-video misses (item 14) and the 3D body's limits (item 18).
 - [x] requirements.lock.txt committed (LF line endings, PyTorch index line); no video, model file or dataset is tracked by Git.
-- [ ] Demo recording (Xbox Game Bar): for the owner to do.
-- [ ] Report tables (technology, targets, roles): for the owner to update; a status report is in ../doc/.
-- [x] Wording search done: every hit for predict/diagnos/probab/accura is a negation or a rule.
-- [ ] Reviewer replies recorded: none from a qualified human (the filled answer sheet is AI advice); M10 content missing, M15 pending.
+- [x] 3D views: uploaded video beside a moving 3D body, still heat-map body; left-arm and long-video checks done 2026-12-02.
+- [x] Wording search done (2026-11): every hit for predict/diagnos/probab/accura is a negation or a rule.
+- [x] Answer-sheet decisions applied (2026-11-17); see DECISIONS.md.
+- [ ] Long videos: deliveries are missed (4 of 6 on a stitched test). Not fixed; no real long footage with ground truth.
+- [ ] Demo recording (Xbox Game Bar): for the owner. Script in reports/report_inserts.md section 5.
+- [ ] Dissertation: still describes the plan. Draft changes in reports/dissertation_changes.md; the owner must check, rewrite, verify references, state who did what and declare AI help.
+- [ ] Reviewer replies from a qualified human: none (the filled answer sheet is AI advice); M10 content missing, M15 pending.
 - [~] Spot-check of about 10 hand-labelled frames: done by an AI only (8 good, 2 unsure, 0 wrong); a person should still look at Steyn f12 and Malinga f26.
-- [x] Answer-sheet decisions applied (2026-11-17): pain screen, relative wording, confidence label, scope line, load index hidden, app no longer re-encodes (24 of 24 same), fixed-rule plan with relevant citations; see DECISIONS.md.
-- [x] Clean clone re-tested at v1.1: 193 of 194 tests pass.

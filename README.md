@@ -79,7 +79,10 @@ Run on real clips: pose bake-off (35 hand-labelled frames, 12 clips), events and
 scoring, drift, DTW, Chroma retrieval with real embeddings, and the coach audit (67 plans); the app was exercised in a browser on real clips,
 and on 24 clips it gives the same level and score as the batch path.
 Not run: any side-view or front-view clip (none in the data), any frame rate other than 30, a human check of the hand labels or the bowling-arm
-list, expert-labelled comparison of rules against a learned model (no expert labels), review by a coach or physiotherapist, long videos.
+list, expert-labelled comparison of rules against a learned model (no expert labels), review by a coach or physiotherapist, real continuous
+long videos. Long videos made by joining short clips were tried on 2026-12-02 and deliveries were missed (4 of 6 with pauses between them;
+`reports/limitations.md` item 14).
+A fresh clone passed all 205 tests with 93% coverage on 2026-12-02 (`reports/checklist.md`).
 
 ## Limitations (details and numbers in `reports/limitations.md`)
 

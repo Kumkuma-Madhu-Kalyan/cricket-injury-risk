@@ -5,7 +5,7 @@ Drafted 2026-11-17 from `Open items and your answers - filled.docx` (answers wri
 ## 1. Technology table (what was built)
 | Used | Not used |
 |---|---|
-| Python 3.11 library `bowlrisk`, Streamlit app, MediaPipe Pose Landmarker (full), OpenCV and ffmpeg, SciPy filtering, Ollama with `llama3.1:8b` and `nomic-embed-text`, ChromaDB, SQLite, pytest | FastAPI, Celery, Redis, PostgreSQL, S3, GPT-4o, AWS |
+| Python 3.11 library `bowlrisk`, Streamlit app, MediaPipe Pose Landmarker (full), OpenCV and ffmpeg, SciPy filtering, Ollama with `llama3.1:8b` and `nomic-embed-text`, ChromaDB, SQLite, Three.js r160 (3D body in the browser), Plotly, pytest | FastAPI, Celery, Redis, PostgreSQL, S3, GPT-4o, AWS |
 
 ## 2. Targets table (each as measured, not measured, or replaced)
 | Target | Status | Number |
@@ -39,7 +39,25 @@ The repository shows the owner's work only, but the project synopsis names a sec
 - **Why are all clips from behind?** That is the dataset (Kaggle, broadcast footage). Side-view footage is the first piece of future work.
 
 ## 5. Screen recording script (3 to 5 minutes, Windows key + G)
-Restart Streamlit first (`streamlit run app/streamlit_app.py`), then show: the words "indicative" and "not a diagnosis"; the data-scope line; answer the pain question with "No"; upload one clip that came out moderate or high (an "unusual in this sample" case) and one ordinary low clip; the "Confidence: LOW" marker and the "relative to the 183 deliveries" wording; the 3D body; write a plan and point to the unreviewed-exercise warning and the background reading; save the session and open History. Also show that answering "Yes" to the pain question shows "see a physiotherapist or doctor" and no plan.
+Updated 2026-12-02 for the 3D views.
+
+Before recording:
+- Restart Streamlit (`streamlit run app/streamlit_app.py`) and run one clip once to check it works. On this laptop Windows Smart App Control has sometimes blocked the pose library; restarting the laptop cleared it once.
+- Maximise the browser window so the video and the 3D body sit side by side at a good size.
+- Have two short clips ready: one that came out moderate or high ("unusual in this sample") and one ordinary low clip. Check the bowling arm for each. The footage is private academic material: keep the recording private too.
+
+Show, in order:
+1. The words "indicative" and "not a diagnosis", the data-scope line and the "not yet reviewed" notice.
+2. Choose camera view and bowling arm, upload the moderate or high clip, answer the pain question "No current pain and no past stress fracture", tick consent, press **Analyse video**.
+3. **Your video and the 3D body:** press play, then 0.25x; use **Back foot lands**, **Front foot lands** and **Release**; drag the body to turn it, or press Behind, Side and Front. Say: "The body repeats the pose the model estimated from one camera. Depth is approximate. It is a picture of the data, not a measurement."
+4. **Where the pattern sits on the body:** the still heat-map body. Say: "This is a generic body, not the bowler's pose. The colour repeats the region level and adds no evidence."
+5. The score line, the "Confidence: LOW" marker, the "relative to the 183 deliveries" wording and the injury types "linked in studies to this pattern".
+6. **Write a 2-week plan:** point to the unreviewed-exercise warning and the background reading.
+7. **Save this session**, then open **History**.
+8. Upload the low clip and show the difference.
+9. Answer "Yes" to the pain question and show "see a physiotherapist or doctor" with no plan.
+
+Do not demonstrate a long video as a strength: on a stitched 40 s test the app found 4 of 6 deliveries (see limitations).
 
 ## 6. Future work (first item first)
 1. Side-view footage at 100 to 120 FPS (side-on camera at right angles to the run-up plus a rear camera, fast shutter, fixed tripod, a 1 m scale in frame, 5 to 10 bowlers with 6 or more deliveries each, written consent including a parent or guardian and club for under-18s, clips kept private). This is needed for the front-leg region and for better event timing.

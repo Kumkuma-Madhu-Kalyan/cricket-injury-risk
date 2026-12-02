@@ -48,3 +48,10 @@
 
 2026-12-02 After the laptop restart
 - The Windows block cleared: `libmediapipe.dll` loads (numpy's `mtrand` was blocked once, then loaded on retry). pytest: 205 passed. A real clip (Mark Wood 01) went through the app: analysis finished, the video and the 3D body agree at ball release (frame 72, "ball release" badge), no errors in the page. The block is intermittent and may come back.
+
+2026-12-02 Open items: left-arm and long-video test, clean install, documents
+- Left arm (6 Starc clips, hand=left): one delivery each; the left wrist is the higher one in 3D at release.
+- Long videos made by joining short left-arm clips: 5 s pauses (39.8 s, 6 deliveries): app found 4 of 6 (releases at frames 233, 605, 811, 1036; single-clip releases at 38, 223, 417, 596, 811, 1036); the short-clip method on the whole video found 5 of 6. Back to back (34.5 s, 24 deliveries): 6 found (3 s minimum gap between deliveries). A detection limit; not retuned without ground truth.
+- 3D view: in a narrow window a bent-over body ran off the pane; the camera now stands further back when the pane is narrow (body3d.js). Checked in the browser on the long left-arm video.
+- Clean clone (commit 7e6f02e): new venv from the lock file (all from the pip cache): 205 of 205 tests, coverage 93%; one real clip (Mark Wood 01) analysed after copying the pose model. Smart App Control blocked torch's shm.dll in that venv (YOLO comparison only). The temporary clone was deleted.
+- Updated reports/checklist.md, limitations.md (14, 16, 18), report_inserts.md (technology table, recording script), README. New reports/dissertation_changes.md (draft; the original dissertation is unchanged), with a Word copy in ../doc/. New status report ../doc/Injury Risk Platform Status Report 2026-12-02.docx (the 17 Nov one is kept).
